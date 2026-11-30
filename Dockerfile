@@ -13,7 +13,7 @@ WORKDIR /usr/src/app
 ENV YARN_CACHE_FOLDER=/cache/yarn
 COPY package.json yarn.lock .yarnrc.yml ./
 RUN --mount=type=cache,target=/cache/yarn \
-    npm install -g corepack@0.36.0 && corepack enable && yarn install --immutable
+    npm install -g --ignore-scripts corepack@0.36.0 && corepack enable && yarn install --immutable
 COPY . .
 RUN yarn build
 
