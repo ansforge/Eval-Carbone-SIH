@@ -3,7 +3,8 @@
 ## Prérequis
 
 - Docker CE
-- NodeJs
+- NodeJs (version dans `.nvmrc`)
+- Corepack, qui n'est plus fourni avec Node depuis la v25 : `npm install -g corepack && corepack enable` 
 
 ## Installation locale
 
