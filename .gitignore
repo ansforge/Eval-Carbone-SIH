@@ -4,6 +4,7 @@ coverage
 node_modules
 reports
 tsconfig.tsbuildinfo
+.env
 .env.local
 .env.prod
 eval-carbone-sih.esante.gouv.fr.crt
