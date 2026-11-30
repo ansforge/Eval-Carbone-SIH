@@ -16,9 +16,9 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version-file: package.json
+          node-version-file: .nvmrc
 
-      - run: corepack enable && yarn install --immutable
+      - run: npm install -g --ignore-scripts corepack@0.36.0 && corepack enable && yarn install --immutable
 
       - run: yarn prisma:generate
 
@@ -37,6 +37,9 @@ jobs:
       IMAGE_NAME: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v7
+
+      - id: node
+        run: echo "version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
 
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -70,6 +73,7 @@ jobs:
         with:
           context: .
           push: true
+          build-args: NODE_VERSION=${{ steps.node.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           tags: ${{ steps.meta.outputs.tags }}
