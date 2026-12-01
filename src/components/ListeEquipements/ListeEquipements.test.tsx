@@ -96,6 +96,26 @@ describe('page liste d’équipements', () => {
       expect(cellsRow1[3]).toHaveTextContent('24')
     })
 
+    it('quand NumEcoEval n’a pas enregistré de taux d’utilisation alors j’affiche 24 heures, comme son calcul', async () => {
+      // GIVEN
+      jeSuisUnUtilisateur()
+
+      vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory({ tauxUtilisation: null })])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
+
+      renderComponent(await PageListeEquipements(queryParams()))
+
+      // WHEN
+      const boutonOrdinateurPortable = screen.getByRole('tab', { name: 'Ordinateur portable (1)' })
+      fireEvent.click(boutonOrdinateurPortable)
+
+      // THEN
+      const tableModeles = screen.getByRole('table')
+      const rowgroup = within(tableModeles).getAllByRole('rowgroup')
+      const cellsRow1 = within(within(rowgroup[1]).getAllByRole('row')[0]).getAllByRole('cell')
+      expect(cellsRow1[3]).toHaveTextContent('24')
+    })
+
     it('quand je clique sur le bouton de suppression alors l’inventaire est supprimé et ne s’affiche plus', async () => {
       // GIVEN
       jeSuisUnUtilisateur()
