@@ -3,3 +3,4 @@
 .next
 infra
 node_modules
+migrations
