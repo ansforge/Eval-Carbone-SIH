@@ -1,3 +1,8 @@
 allowBuilds:
   '@prisma/engines': false
   prisma: false
+
+peerDependencyRules:
+  allowedVersions:
+    # No release supports ESLint 10 yet (6.10.2 stops at ^9), but its rules run and report on ESLint 10
+    eslint-plugin-jsx-a11y>eslint: '10'
