@@ -10,12 +10,11 @@ RUN apk add --no-cache openssl
 
 WORKDIR /usr/src/app
 
-ENV YARN_CACHE_FOLDER=/cache/yarn
-COPY package.json yarn.lock .yarnrc.yml ./
-RUN --mount=type=cache,target=/cache/yarn \
-    npm install -g --ignore-scripts corepack@0.36.0 && corepack enable && yarn install --immutable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,target=/cache/pnpm \
+    npm install -g --ignore-scripts corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile --store-dir /cache/pnpm
 COPY . .
-RUN yarn build
+RUN pnpm build
 
 FROM node:${NODE_VERSION}-alpine
 

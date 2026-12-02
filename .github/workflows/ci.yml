@@ -18,13 +18,13 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - run: npm install -g --ignore-scripts corepack@0.36.0 && corepack enable && yarn install --immutable
+      - run: npm install -g --ignore-scripts corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile
 
-      - run: yarn prisma:generate
+      - run: pnpm prisma:generate
 
-      - run: yarn amibroken
+      - run: pnpm amibroken
 
-      - run: yarn build
+      - run: pnpm build
 
   publish-image:
     needs: quality-gate
@@ -58,14 +58,15 @@ jobs:
       - uses: actions/cache@v6
         id: cache
         with:
-          path: yarn-cache
-          key: cache-${{ hashFiles('.yarnrc.yml') }}
+          path: pnpm-store
+          key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-
 
       - uses: reproducible-containers/buildkit-cache-dance@5422eac04292c961a382e0f584ea0f03ad9da723 # v3.4.0
         with:
           cache-map: |
             {
-              "yarn-cache": "/cache/yarn"
+              "pnpm-store": "/cache/pnpm"
             }
           skip-extraction: ${{ steps.cache.outputs.cache-hit }}
 

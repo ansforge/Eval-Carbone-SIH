@@ -2,7 +2,7 @@
   "checkers": ["typescript"],
   "disableTypeChecks": true,
   "htmlReporter": { "fileName": "reports/mutation/frontend.html" },
-  "ignorePatterns": [".*", "coverage", "infra", "public", "reports", "yarn.lock"],
+  "ignorePatterns": [".*", "coverage", "infra", "public", "reports", "pnpm-lock.yaml"],
   "ignoreStatic": true,
   "logLevel": "info",
   "mutate": [
@@ -14,7 +14,8 @@
     "!src/**/layout.tsx",
     "!src/repositories/**/*.ts"
   ],
-  "packageManager": "yarn",
+  "packageManager": "pnpm",
+  "plugins": ["@stryker-mutator/typescript-checker", "@stryker-mutator/vitest-runner"],
   "reporters": ["html"],
   "testRunner": "vitest"
 }
