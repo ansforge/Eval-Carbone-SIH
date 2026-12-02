@@ -8,9 +8,8 @@
 
 ## Installation locale
 
-- `pnpm install`
+- `pnpm install` (installe aussi le hook git `pre-push`)
 - `pnpm prisma:generate` (à relancer après une modification de `src/schema.prisma` ou une mise à jour de Prisma)
-- `npx husky init`
 - `cp .env.example .env` (remplir les variables affectées par "A_REMPLIR")
 - `pnpm start:db` (il se peut que le container Kafka ne se lance pas du premier coup, le relancer)
 - `pnpm load_referentiels`
