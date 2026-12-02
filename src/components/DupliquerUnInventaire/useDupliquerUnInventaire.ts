@@ -1,9 +1,9 @@
 import { useRouter } from 'next/navigation'
 import { ChangeEvent, SubmitEvent } from 'react'
 
-import { dupliquerUnInventaireAction } from './action'
 import { isLeNomInventaireExisteAction } from '../sharedComponents/action'
 import { useModifierNouveauNomInventaire } from '../sharedComponents/useModifierNouveauNomInventaire'
+import { dupliquerUnInventaireAction } from './action'
 
 type UseCreerUneSimulation = Readonly<{
   creerUneSimulation: (event: SubmitEvent<HTMLFormElement>) => Promise<void>

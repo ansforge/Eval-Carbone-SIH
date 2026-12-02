@@ -2,9 +2,9 @@
 
 import { ReactElement } from 'react'
 
+import { EquipementAvecSesModelesPresenter } from '../../presenters/inventairePresenter'
 import Modele from './Modele'
 import { useEquipement } from './useEquipement'
-import { EquipementAvecSesModelesPresenter } from '../../presenters/inventairePresenter'
 
 type EquipementProps = Readonly<{
   equipementAvecSesModeles: EquipementAvecSesModelesPresenter

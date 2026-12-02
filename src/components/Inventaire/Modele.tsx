@@ -1,7 +1,7 @@
 import { ChangeEvent, ReactElement } from 'react'
 
-import { ModeleReducer } from './useEquipement'
 import InfoBulle from '../sharedComponents/Infobulle'
+import { ModeleReducer } from './useEquipement'
 
 type ModeleProps = Readonly<{
   id: string

@@ -1,9 +1,9 @@
 import { useRouter } from 'next/navigation'
 import { Dispatch, SetStateAction, SyntheticEvent, useEffect, useState } from 'react'
 
+import { tempsAlerte } from '../../configuration'
 import { creerUnInventaireAction, enregistrerUnInventaireNonCalculeAction } from './action'
 import { modelesSelectionnes } from './modeleStore'
-import { tempsAlerte } from '../../configuration'
 
 type UseInventaire = Readonly<{
   enregistrerUnInventaire: (event: SyntheticEvent<HTMLFormElement, SubmitEvent>) => Promise<void>

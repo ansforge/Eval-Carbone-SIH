@@ -1,9 +1,9 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import * as nextAuth from 'next-auth/react'
 
-import EnTete from './EnTete'
 import { ProfilAtih } from '../../authentification'
 import { renderComponent, spyPasrel } from '../../testShared'
+import EnTete from './EnTete'
 
 describe('en-tête', () => {
   describe('en étant connecté', () => {

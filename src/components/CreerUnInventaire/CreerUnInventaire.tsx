@@ -2,9 +2,9 @@
 
 import { ReactElement } from 'react'
 
-import { useCreerUnInventaire } from './useCreerUnInventaire'
 import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
 import NomInventaire from '../sharedComponents/NomInventaire'
+import { useCreerUnInventaire } from './useCreerUnInventaire'
 
 type CreerUnInventaireProps = Readonly<{
   nomEtablissement: string

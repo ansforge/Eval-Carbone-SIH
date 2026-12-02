@@ -1,7 +1,6 @@
-import { inventaireModel } from '../generated/prisma/client'
-
-import { StatutsInventaire, formaterLaDateEnFrancais } from './sharedPresenter'
 import { ProfilAtih } from '../authentification'
+import { inventaireModel } from '../generated/prisma/client'
+import { StatutsInventaire, formaterLaDateEnFrancais } from './sharedPresenter'
 
 export type InventairePresenter = Readonly<{
   className: string

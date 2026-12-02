@@ -1,7 +1,6 @@
 import { modeleModel } from '../generated/prisma/client'
-
-import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais } from './sharedPresenter'
 import { ReferentielTypeEquipementModel } from '../repositories/typesEquipementsRepository'
+import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais } from './sharedPresenter'
 
 export type EquipementPresenter = Readonly<{
   dateInventaire: Readonly<Date>

@@ -1,11 +1,11 @@
 import { ReactElement } from 'react'
 
-import Equipement from './Equipement'
 import { ListeEquipementsPresenter } from '../../presenters/listeEquipementsPresenter'
 import { formaterEnIdentifiant } from '../../presenters/sharedPresenter'
 import Accordeon from '../sharedComponents/Accordeon'
 import Actions from '../sharedComponents/Actions'
 import Onglets from '../sharedComponents/Onglets'
+import Equipement from './Equipement'
 
 type ListeEquipementsProps = Readonly<{
   nomEtablissement: string

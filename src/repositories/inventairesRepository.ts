@@ -1,10 +1,9 @@
+import { inventairesParPage } from '../configuration'
 import { inventaireModel } from '../generated/prisma/client'
-
+import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation } from '../presenters/sharedPresenter'
 import prisma from './database'
 import { supprimerLesIndicateursImpactsEquipementsRepository } from './indicateursRepository'
 import { Modele, calculerEmpreinteRepository, enregistrerLesModelesRepository, recupererLesModelesRepository, supprimerLesModelesRepository } from './modelesRepository'
-import { inventairesParPage } from '../configuration'
-import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation } from '../presenters/sharedPresenter'
 
 export async function recupererLeTotalInventairesRepository(): Promise<number> {
   return prisma.inventaireModel.count()

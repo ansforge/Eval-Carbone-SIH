@@ -1,6 +1,5 @@
-import { indicateurImpactEquipementModel } from '../generated/prisma/client'
-
 import { separator } from '../configuration'
+import { indicateurImpactEquipementModel } from '../generated/prisma/client'
 
 export type IndicateursImpactsEquipements = Readonly<{
   acidification: number

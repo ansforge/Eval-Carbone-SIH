@@ -5,9 +5,9 @@ import { usePathname } from 'next/navigation'
 import { ClientSafeProvider } from 'next-auth/react'
 import { ReactElement, ReactNode } from 'react'
 
-import Deconnexion from './Deconnexion'
 import { ProfilAtih } from '../../authentification'
 import Connexion from '../Connexion/Connexion'
+import Deconnexion from './Deconnexion'
 
 type EnTeteProps = Readonly<{
   profil: ProfilAtih

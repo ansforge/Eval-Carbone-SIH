@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { ChangeEvent, ReactElement } from 'react'
 
-import ActionSupprimer from './ActionSupprimer'
-import styles from './Inventaires.module.css'
 import { InventairePresenter } from '../../presenters/inventairesPresenter'
 import { StatutsInventaire, formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
 import Pagination from '../sharedComponents/Pagination/Pagination'
+import ActionSupprimer from './ActionSupprimer'
+import styles from './Inventaires.module.css'
 
 type InventairesProps = Readonly<{
   inventaires: ReadonlyArray<InventairePresenter>

@@ -1,5 +1,4 @@
 import { modeleModel } from '../generated/prisma/client'
-
 import prisma from './database'
 import { passerATraiteUnInventaireRepository } from './inventairesRepository'
 import { ApiError, ApiErrorJava, UnsupportedMediaTypeStatus } from './sharedRepository'

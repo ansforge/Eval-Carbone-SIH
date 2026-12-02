@@ -1,7 +1,7 @@
-import { indicateurImpactEquipementModel } from '../../../generated/prisma/client'
 import { notFound } from 'next/navigation'
 
 import { getProfilAtih } from '../../../authentification'
+import { indicateurImpactEquipementModel } from '../../../generated/prisma/client'
 import { recupererTousLesIndicateursImpactsEquipementsRepository } from '../../../repositories/indicateursRepository'
 
 export async function GET(): Promise<Response> {

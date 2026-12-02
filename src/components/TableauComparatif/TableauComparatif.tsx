@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { ReactElement } from 'react'
 
-import styles from './TableauComparatif.module.css'
 import { formaterDeuxChiffresApresLaVirgule } from '../../presenters/sharedPresenter'
 import { TableauComparatifPresenter } from '../../presenters/tableauComparatifPresenter'
 import InfoBulle from '../sharedComponents/Infobulle'
+import styles from './TableauComparatif.module.css'
 
 type TableauComparatifProps = Readonly<{
   presenterCompare: TableauComparatifPresenter

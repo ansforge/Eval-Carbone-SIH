@@ -2,10 +2,10 @@
 
 import { ReactElement } from 'react'
 
-import SoumettreUnReferentiel from './SoumettreUnReferentiel'
-import { useModifierUnReferentiel } from './useModifierUnReferentiel'
 import AlerteErreur from '../sharedComponents/AlerteErreur'
 import AlerteSucces from '../sharedComponents/AlerteSucces'
+import SoumettreUnReferentiel from './SoumettreUnReferentiel'
+import { useModifierUnReferentiel } from './useModifierUnReferentiel'
 
 export default function ModifierUnReferentiel(): ReactElement {
   const {

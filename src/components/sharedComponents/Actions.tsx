@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { ReactElement } from 'react'
 
+import { StatutsInventaire, formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
 import styles from './Action.module.css'
 import SupprimerUnInventaire from './SupprimerUnInventaire'
 import { useModale } from './useModale'
-import { StatutsInventaire, formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
 
 type IndicateursClesProps = Readonly<{
   dateInventaire: string

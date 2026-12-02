@@ -1,9 +1,8 @@
-import { indicateurImpactEquipementModel } from '../generated/prisma/client'
-
-import { EtapesAcv, IndicateursImpactsEquipements, formaterLaDateEnFrancais, indicateursImpactsEquipementsPresenter } from './sharedPresenter'
 import { ProfilAtih } from '../authentification'
+import { indicateurImpactEquipementModel } from '../generated/prisma/client'
 import { IndicateurImpactEquipementSommeModel } from '../repositories/indicateursRepository'
 import { ReferentielTypeEquipementModel } from '../repositories/typesEquipementsRepository'
+import { EtapesAcv, IndicateursImpactsEquipements, formaterLaDateEnFrancais, indicateursImpactsEquipementsPresenter } from './sharedPresenter'
 
 export type IndicateurImpactEquipementSomme = Readonly<{
   etapeAcv: `${EtapesAcv}`

@@ -1,9 +1,8 @@
-import { modeleModel } from '../generated/prisma/client'
-
-import { StatutsInventaire, calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais, genererUnIdentifiantUnique } from './sharedPresenter'
 import { SearchParams } from '../app/(connecte)/(both)/inventaire/page'
 import { ModeleReducer } from '../components/Inventaire/useEquipement'
+import { modeleModel } from '../generated/prisma/client'
 import { ReferentielTypeEquipementModel } from '../repositories/typesEquipementsRepository'
+import { StatutsInventaire, calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais, genererUnIdentifiantUnique } from './sharedPresenter'
 
 export type EquipementAvecSesModelesPresenter = Readonly<{
   modeles: Array<ModeleReducer>

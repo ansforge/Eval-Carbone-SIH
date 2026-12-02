@@ -3,12 +3,12 @@
 import Link from 'next/link'
 import { ReactElement } from 'react'
 
+import { InventairesPresenter } from '../../presenters/inventairesPresenter'
+import InfoBulle from '../sharedComponents/Infobulle'
 import Inventaires from './Inventaires'
 import styles from './Inventaires.module.css'
 import InventairesVide from './InventairesVide'
 import { useInventaires } from './useInventaires'
-import { InventairesPresenter } from '../../presenters/inventairesPresenter'
-import InfoBulle from '../sharedComponents/Infobulle'
 
 type InventairesLayoutProps = Readonly<{
   presenter: InventairesPresenter

@@ -2,9 +2,9 @@
 
 import { ReactElement } from 'react'
 
-import { useModifierLeNomInventaire } from './useModifierLeNomInventaire'
 import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
 import NomInventaire from '../sharedComponents/NomInventaire'
+import { useModifierLeNomInventaire } from './useModifierLeNomInventaire'
 
 type ModifierLeNomInventaireProps = Readonly<{
   ancienNomInventaire: string

@@ -4,16 +4,16 @@ import Link from 'next/link'
 import { ReactElement } from 'react'
 import { Bar, Pie } from 'react-chartjs-2'
 
-import Astuce from './Astuce'
-import { donneesParCycleDeVie, donneesParTypeEquipement, donneesRepartitionParTypeEquipement, optionsCamembert, optionsHistogramme } from './graphiques'
-import Indicateur from './Indicateur'
-import Transcription from './Transcription'
 import { IndicateursClesPresenter } from '../../presenters/indicateursClesPresenter'
 import { EtapesAcv, formaterDeuxChiffresApresLaVirgule } from '../../presenters/sharedPresenter'
 import Accordeon from '../sharedComponents/Accordeon'
 import Actions from '../sharedComponents/Actions'
 import InfoBulle from '../sharedComponents/Infobulle'
 import Onglets from '../sharedComponents/Onglets'
+import Astuce from './Astuce'
+import { donneesParCycleDeVie, donneesParTypeEquipement, donneesRepartitionParTypeEquipement, optionsCamembert, optionsHistogramme } from './graphiques'
+import Indicateur from './Indicateur'
+import Transcription from './Transcription'
 
 type IndicateursClesProps = Readonly<{
   nomEtablissement: string

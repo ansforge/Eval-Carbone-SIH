@@ -1,5 +1,4 @@
 import { indicateurImpactEquipementModel } from '../generated/prisma/client'
-
 import prisma from './database'
 
 export type IndicateurImpactEquipementSommeModel = Readonly<{

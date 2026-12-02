@@ -2,9 +2,9 @@
 
 import { ReactElement } from 'react'
 
-import { useDupliquerUnInventaire } from './useDupliquerUnInventaire'
 import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
 import NomInventaire from '../sharedComponents/NomInventaire'
+import { useDupliquerUnInventaire } from './useDupliquerUnInventaire'
 
 type DupliquerUnInventaireProps = Readonly<{
   ancienNomInventaire: string

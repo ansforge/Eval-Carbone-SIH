@@ -1,4 +1,3 @@
-import { indicateurImpactEquipementModel, inventaireModel, modeleModel } from './generated/prisma/client'
 import { RenderResult, render } from '@testing-library/react'
 import { UserEvent, userEvent } from '@testing-library/user-event'
 import { ClientSafeProvider } from 'next-auth/react'
@@ -6,6 +5,7 @@ import { ReactElement } from 'react'
 
 import * as authentification from './authentification'
 import { separator } from './configuration'
+import { indicateurImpactEquipementModel, inventaireModel, modeleModel } from './generated/prisma/client'
 import { EtapesAcv } from './presenters/sharedPresenter'
 import { IndicateurImpactEquipementSommeModel } from './repositories/indicateursRepository'
 import { ReferentielTypeEquipementModel } from './repositories/typesEquipementsRepository'

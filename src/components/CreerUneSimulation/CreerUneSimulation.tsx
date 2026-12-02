@@ -2,13 +2,13 @@
 
 import { ReactElement } from 'react'
 
+import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
+import NomInventaire from '../sharedComponents/NomInventaire'
 import styles from './CreerUneSimulation.module.css'
 import DureeDeVie from './DureeDeVie'
 import HeureUtilisation from './HeureUtilisation'
 import NombreEquipement from './NombreEquipement'
 import { useCreerUneSimulation } from './useCreerUneSimulation'
-import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
-import NomInventaire from '../sharedComponents/NomInventaire'
 
 type CreerUneSimulationProps = Readonly<{
   ancienNomInventaire: string

@@ -2,12 +2,12 @@
 
 import { ReactElement } from 'react'
 
-import Actions from './Actions'
-import Equipement from './Equipement'
-import { useInventaire } from './useInventaire'
 import { InventairePresenter } from '../../presenters/inventairePresenter'
 import { formaterEnIdentifiant, formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
 import AlerteSucces from '../sharedComponents/AlerteSucces'
+import Actions from './Actions'
+import Equipement from './Equipement'
+import { useInventaire } from './useInventaire'
 
 type InventaireProps = Readonly<{
   nomEtablissement: string

@@ -1,9 +1,9 @@
-import { inventaireModel } from '../../../../generated/prisma/client'
 import { Metadata } from 'next'
 import { ReactElement } from 'react'
 
 import { getProfilAtih } from '../../../../authentification'
 import InventairesLayout from '../../../../components/Inventaires/InventairesLayout'
+import { inventaireModel } from '../../../../generated/prisma/client'
 import { inventairesPresenter } from '../../../../presenters/inventairesPresenter'
 import { recupererLeTotalInventairesRepository, recupererLesInventairesPaginesRepository, recupererLesInventairesRepository } from '../../../../repositories/inventairesRepository'
 

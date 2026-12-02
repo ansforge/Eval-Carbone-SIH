@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 
-import PiedDePage from './PiedDePage'
 import { renderComponent } from '../../testShared'
+import PiedDePage from './PiedDePage'
 
 describe('composant pied de page', () => {
   it('quand j’affiche n’importe quel écran alors j’affiche les liens de pied de page', () => {

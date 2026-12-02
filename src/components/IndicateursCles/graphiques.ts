@@ -64,7 +64,7 @@ export const optionsCamembert: ChartOptions<'pie'> = {
 }
 
 const filtrerParEtapeAcv =
-  (etapeAcv: EtapesAcv) =>
+  (etapeAcv: `${EtapesAcv}`) =>
     (indicateurImpactEquipementSomme: IndicateurImpactEquipementSomme): boolean =>
       indicateurImpactEquipementSomme.etapeAcv === etapeAcv
 
