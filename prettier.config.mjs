@@ -1,0 +1,5 @@
+export default {
+  printWidth: 160,
+  semi: false,
+  singleQuote: true,
+}

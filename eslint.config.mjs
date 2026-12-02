@@ -11,17 +11,10 @@ import unusedImports from 'eslint-plugin-unused-imports'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
+import prettierConfig from './prettier.config.mjs'
+
 export default defineConfig([
-  globalIgnores([
-    '.next',
-    'coverage',
-    'eslint.config.mjs',
-    'next-env.d.ts',
-    'next.config.js',
-    'public',
-    'reports',
-    'src/generated',
-  ]),
+  globalIgnores(['.next', 'coverage', 'eslint.config.mjs', 'next-env.d.ts', 'next.config.js', 'prettier.config.mjs', 'public', 'reports', 'src/generated']),
   nextPlugin.configs['core-web-vitals'],
   reactHooks.configs.flat.recommended,
   tseslint.configs.all,
@@ -50,67 +43,24 @@ export default defineConfig([
       'prefer-const': 'error',
       yoda: 'error',
 
-      // Formatting rules, deprecated in ESLint core and maintained in @stylistic (same options)
-      '@stylistic/arrow-parens': 'error',
-      '@stylistic/arrow-spacing': 'error',
-      '@stylistic/brace-style': 'error',
-      '@stylistic/comma-dangle': [
-        'error',
-        {
-          arrays: 'always-multiline',
-          enums: 'always-multiline',
-          imports: 'always-multiline',
-          objects: 'always-multiline',
-        },
-      ],
-      '@stylistic/comma-spacing': 'error',
-      '@stylistic/eol-last': 'error',
-      // Also indents JSX, which react/jsx-indent used to check
-      '@stylistic/indent': ['error', 2, { SwitchCase: 1 }],
-      '@stylistic/jsx-quotes': 'error',
-      '@stylistic/keyword-spacing': 'error',
-      // Replaces array-bracket-newline, array-bracket-spacing, array-element-newline, function-paren-newline, object-curly-newline,
-      // object-curly-spacing and object-property-newline, deprecated in @stylistic 6. Its default keeps their settings: no spaces inside [] and (),
-      // spaces inside {}, items all on one line or one per line. Generics (<>) were not checked before.
-      '@stylistic/list-style': ['error', { overrides: { '<>': 'off', '{}': { singleLine: { spacing: 'always' } } } }],
+      // Prettier formats the code (prettier.config.mjs). These @stylistic rules only check what it leaves as written:
+      // comments longer than its printWidth, tabs inside comments and strings, template literals without
+      // placeholders, and JSX it does not rewrite.
+      '@stylistic/jsx-pascal-case': 'error',
+      '@stylistic/jsx-self-closing-comp': 'error',
+      '@stylistic/jsx-shorthand-fragment': 'error',
       '@stylistic/max-len': [
         'error',
         {
-          code: 160,
+          code: prettierConfig.printWidth,
           ignoreRegExpLiterals: true,
           ignoreStrings: true,
           ignoreTemplateLiterals: true,
           ignoreUrls: true,
         },
       ],
-      '@stylistic/no-multiple-empty-lines': 'error',
-      // Also between JSX props, which react/jsx-props-no-multi-spaces used to check
-      '@stylistic/no-multi-spaces': 'error',
       '@stylistic/no-tabs': 'error',
-      '@stylistic/no-trailing-spaces': 'error',
-      '@stylistic/no-whitespace-before-property': 'error',
-      '@stylistic/quote-props': ['error', 'as-needed'],
       '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
-      '@stylistic/semi': ['error', 'never'],
-      '@stylistic/space-before-blocks': 'error',
-      '@stylistic/space-infix-ops': 'error',
-
-      // JSX formatting rules of eslint-plugin-react (react/all), maintained in @stylistic with the same defaults
-      '@stylistic/jsx-child-element-spacing': 'error',
-      '@stylistic/jsx-closing-bracket-location': 'error',
-      '@stylistic/jsx-closing-tag-location': 'error',
-      '@stylistic/jsx-curly-newline': 'error',
-      '@stylistic/jsx-curly-spacing': 'error',
-      '@stylistic/jsx-equals-spacing': 'error',
-      '@stylistic/jsx-first-prop-new-line': 'error',
-      '@stylistic/jsx-indent-props': ['error', 2],
-      '@stylistic/jsx-max-props-per-line': 'error',
-      '@stylistic/jsx-one-expression-per-line': 'error',
-      '@stylistic/jsx-pascal-case': 'error',
-      '@stylistic/jsx-self-closing-comp': 'error',
-      '@stylistic/jsx-shorthand-fragment': 'error',
-      '@stylistic/jsx-tag-spacing': 'error',
-      '@stylistic/jsx-wrap-multilines': 'error',
 
       // Rules of eslint-plugin-react without an equivalent in another plugin, written as selectors
       'no-restricted-syntax': [
