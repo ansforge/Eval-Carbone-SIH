@@ -1,4 +1,4 @@
-import { indicateurImpactEquipementModel, modeleModel } from '@prisma/client'
+import { indicateurImpactEquipementModel, modeleModel } from '../generated/prisma/client'
 
 import { IndicateursImpactsEquipements, calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais, formaterLeNomEtablissement, indicateursImpactsEquipementsPresenter } from './sharedPresenter'
 

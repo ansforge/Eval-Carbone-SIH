@@ -1,4 +1,4 @@
-import { modeleModel } from '@prisma/client'
+import { modeleModel } from '../generated/prisma/client'
 
 import { StatutsInventaire, calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais, genererUnIdentifiantUnique } from './sharedPresenter'
 import { SearchParams } from '../app/(connecte)/(both)/inventaire/page'

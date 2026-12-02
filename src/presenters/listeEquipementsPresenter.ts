@@ -1,4 +1,4 @@
-import { modeleModel } from '@prisma/client'
+import { modeleModel } from '../generated/prisma/client'
 
 import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais } from './sharedPresenter'
 import { ReferentielTypeEquipementModel } from '../repositories/typesEquipementsRepository'

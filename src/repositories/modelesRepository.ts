@@ -1,4 +1,4 @@
-import { modeleModel } from '@prisma/client'
+import { modeleModel } from '../generated/prisma/client'
 
 import prisma from './database'
 import { passerATraiteUnInventaireRepository } from './inventairesRepository'

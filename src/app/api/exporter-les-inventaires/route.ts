@@ -1,4 +1,4 @@
-import { indicateurImpactEquipementModel } from '@prisma/client'
+import { indicateurImpactEquipementModel } from '../../../generated/prisma/client'
 import { notFound } from 'next/navigation'
 
 import { getProfilAtih } from '../../../authentification'

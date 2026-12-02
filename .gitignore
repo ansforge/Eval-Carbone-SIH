@@ -11,6 +11,8 @@ tsconfig.tsbuildinfo
 eval-carbone-sih.esante.gouv.fr.crt
 eval-carbone-sih.esante.gouv.fr.key
 
+src/generated
+
 # Prod data pulled for a migration rehearsal: never commit it
 *.dump
 migrations/*/rehearsal/dump/

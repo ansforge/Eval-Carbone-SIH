@@ -4,10 +4,6 @@ ARG NODE_VERSION=26.13.1
 
 FROM node:${NODE_VERSION}-alpine AS build
 
-# Prisma 5 looks for libssl in /lib, which is empty on node:26's Alpine 3.24: without this binary it picks the openssl-1.1.x engine and crashes
-# Can be removed after the Prisma upgrade if it finds libssl in /usr/lib (same for the final image)
-RUN apk add --no-cache openssl
-
 WORKDIR /usr/src/app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -17,8 +13,6 @@ COPY . .
 RUN pnpm build
 
 FROM node:${NODE_VERSION}-alpine
-
-RUN apk add --no-cache openssl
 
 WORKDIR /usr/src/app
 

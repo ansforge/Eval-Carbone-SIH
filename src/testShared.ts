@@ -1,4 +1,4 @@
-import { indicateurImpactEquipementModel, inventaireModel, modeleModel } from '@prisma/client'
+import { indicateurImpactEquipementModel, inventaireModel, modeleModel } from './generated/prisma/client'
 import { RenderResult, render } from '@testing-library/react'
 import { UserEvent, userEvent } from '@testing-library/user-event'
 import { ClientSafeProvider } from 'next-auth/react'

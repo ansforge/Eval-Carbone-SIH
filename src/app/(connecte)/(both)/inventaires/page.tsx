@@ -1,4 +1,4 @@
-import { inventaireModel } from '@prisma/client'
+import { inventaireModel } from '../../../../generated/prisma/client'
 import { Metadata } from 'next'
 import { ReactElement } from 'react'
 

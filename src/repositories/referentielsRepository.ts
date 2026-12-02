@@ -1,4 +1,4 @@
-import { correspondanceTypeEquipementModeleModel } from '@prisma/client'
+import { correspondanceTypeEquipementModeleModel } from '../generated/prisma/client'
 
 import prisma from './database'
 import { ApiError, ApiErrorJava, UnsupportedMediaTypeStatus } from './sharedRepository'
