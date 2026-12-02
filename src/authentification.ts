@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation'
 import NextAuth, { NextAuthOptions, Session, getServerSession } from 'next-auth'
 import { JWT } from 'next-auth/jwt'
-import { OAuthConfig } from 'next-auth/providers'
+import { OAuthConfig } from 'next-auth/providers/oauth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 
 import { separator } from './configuration'
