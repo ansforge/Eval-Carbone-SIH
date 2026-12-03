@@ -5,7 +5,7 @@ import { ReactElement } from 'react'
 
 export default function Deconnexion(): ReactElement {
   return (
-    <button className="nav-link" onClick={async () => signOut()} type="button">
+    <button className="nav-link" onClick={() => void signOut()} type="button">
       Se déconnecter
     </button>
   )
