@@ -1,11 +1,17 @@
 type_equipement_id;equipement_id
+Commutateur reseau;commutateur-1
+Commutateur reseau;commutateur-2
+Ecran;ecran-1
+Ecran;ecran-2
+Ecran;ecran-3
+Modem;modem-1
+Ordinateur fixe sans ecran;ordinateur-fixe-1
 Ordinateur portable;ordinateur-portable-1
 Ordinateur portable;ordinateur-portable-2
-Écran;ecran-1
-Écran;ecran-2
-Écran;ecran-3
-Ordinateur fixe - sans écran;ordinateur-fixe-1
-Serveur rack;serveur-rack-1
-Stockage;baie-stockage-1
+Serveurs;server-blade-1
+Serveurs;server-tower-1
+Serveurs;serveur-rack-1
+Serveurs;vm-1
 Stockage;baie-nas-1
-Commutateur réseau;commutateur-1
+Stockage;baie-stockage-1
+Television;TV-1

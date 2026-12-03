@@ -19,3 +19,7 @@ eval-carbone-sih.esante.gouv.fr.key
 !**/.yarn/sdks
 !**/.yarn/versions
 **/.pnp.*
+
+# Prod data pulled for a migration rehearsal: never commit it
+*.dump
+migrations/*/rehearsal/dump/
