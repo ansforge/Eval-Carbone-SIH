@@ -8,7 +8,9 @@ WORKDIR /usr/src/app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,target=/cache/pnpm \
-    npm install -g --ignore-scripts corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile --store-dir /cache/pnpm
+    npm install -g --ignore-scripts corepack@0.36.0 \
+    && corepack enable \
+    && pnpm install --frozen-lockfile --store-dir /cache/pnpm
 COPY . .
 RUN pnpm build
 
