@@ -61,7 +61,7 @@ export default function TableauComparatif({ presenterCompare, presenterReference
           <div className="col-md-6 border-r pr-4">
             <div className="d-flex justify-content-between mb-4">
               <div className="col-md-3">
-                <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg">
+                <svg aria-hidden height="120" width="120" xmlns="http://www.w3.org/2000/svg">
                   <g fillRule="evenodd">
                     <path
                       d="M55.31 95.511h-.002C34.703 95.511 18 79.078 18 58.806V16c2.917 3.195 8.774 5.916 20.663 6.1H55.31c20.605 0 37.308 16.433 37.308 36.706 0 20.272-16.703 36.705-37.308 36.705"
@@ -190,7 +190,7 @@ export default function TableauComparatif({ presenterCompare, presenterReference
           <div className="col-md-6 border-left pl-4">
             <div className="d-flex justify-content-between mb-4">
               <div className="col-md-3">
-                <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg">
+                <svg aria-hidden height="120" width="120" xmlns="http://www.w3.org/2000/svg">
                   <g fillRule="evenodd">
                     <path
                       d="M55.31 95.511h-.002C34.703 95.511 18 79.078 18 58.806V16c2.917 3.195 8.774 5.916 20.663 6.1H55.31c20.605 0 37.308 16.433 37.308 36.706 0 20.272-16.703 36.705-37.308 36.705"
