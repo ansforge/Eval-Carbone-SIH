@@ -16,7 +16,7 @@ export async function recupererTousLesIndicateursImpactsEquipementsRepository():
 
 export async function recupererLesIndicateursImpactsEquipementsRepository(
   nomEtablissement: string,
-  nomInventaire: string
+  nomInventaire: string,
 ): Promise<ReadonlyArray<indicateurImpactEquipementModel>> {
   return prisma.indicateurImpactEquipementModel.findMany({
     where: {
@@ -29,7 +29,7 @@ export async function recupererLesIndicateursImpactsEquipementsRepository(
 
 export async function recupererLesIndicateursImpactsEquipementsSommesRepository(
   nomEtablissement: string,
-  nomInventaire: string
+  nomInventaire: string,
 ): Promise<ReadonlyArray<IndicateurImpactEquipementSommeModel>> {
   // @ts-expect-error
   return prisma.indicateurImpactEquipementModel.groupBy({

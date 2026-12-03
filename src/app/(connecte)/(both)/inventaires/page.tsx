@@ -5,16 +5,22 @@ import { getProfilAtih } from '../../../../authentification'
 import InventairesLayout from '../../../../components/Inventaires/InventairesLayout'
 import { inventaireModel } from '../../../../generated/prisma/client'
 import { inventairesPresenter } from '../../../../presenters/inventairesPresenter'
-import { recupererLeTotalInventairesRepository, recupererLesInventairesPaginesRepository, recupererLesInventairesRepository } from '../../../../repositories/inventairesRepository'
+import {
+  recupererLeTotalInventairesRepository,
+  recupererLesInventairesPaginesRepository,
+  recupererLesInventairesRepository,
+} from '../../../../repositories/inventairesRepository'
 
 export const metadata: Metadata = {
   title: 'Inventaires',
 }
 
 type PageProps = Readonly<{
-  searchParams: Promise<Readonly<{
-    page?: string
-  }>>
+  searchParams: Promise<
+    Readonly<{
+      page?: string
+    }>
+  >
 }>
 
 export default async function PageInventaires({ searchParams: searchParamsPromise }: PageProps): Promise<ReactElement> {
@@ -32,9 +38,5 @@ export default async function PageInventaires({ searchParams: searchParamsPromis
     inventairesModel = await recupererLesInventairesRepository(profil.nomEtablissement)
   }
 
-  return (
-    <InventairesLayout
-      presenter={inventairesPresenter(inventairesModel, profil, pageCourante, totalInventaires)}
-    />
-  )
+  return <InventairesLayout presenter={inventairesPresenter(inventairesModel, profil, pageCourante, totalInventaires)} />
 }

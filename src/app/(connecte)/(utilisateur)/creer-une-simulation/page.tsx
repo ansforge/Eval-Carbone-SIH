@@ -12,9 +12,11 @@ export const metadata: Metadata = {
 }
 
 type PageProps = Readonly<{
-  searchParams: Promise<Readonly<{
-    nomInventaire?: string
-  }>>
+  searchParams: Promise<
+    Readonly<{
+      nomInventaire?: string
+    }>
+  >
 }>
 
 export default async function PageCreerUneSimulation({ searchParams: searchParamsPromise }: PageProps): Promise<ReactElement> {
@@ -32,10 +34,7 @@ export default async function PageCreerUneSimulation({ searchParams: searchParam
   return (
     <>
       <Breadcrumb label={title} />
-      <CreerUneSimulation
-        ancienNomInventaire={searchParams.nomInventaire}
-        nomEtablissement={profil.nomEtablissement}
-      />
+      <CreerUneSimulation ancienNomInventaire={searchParams.nomInventaire} nomEtablissement={profil.nomEtablissement} />
     </>
   )
 }

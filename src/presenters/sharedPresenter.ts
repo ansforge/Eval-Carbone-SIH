@@ -68,7 +68,7 @@ export function formaterLeNomEtablissement(nomEtablissement: string): string {
 }
 
 export function indicateursImpactsEquipementsPresenter(
-  indicateursImpactsEquipementsModel: ReadonlyArray<indicateurImpactEquipementModel>
+  indicateursImpactsEquipementsModel: ReadonlyArray<indicateurImpactEquipementModel>,
 ): IndicateursImpactsEquipements {
   let radiationIonisantes = 0
   let epuisementDesRessources = 0

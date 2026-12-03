@@ -6,7 +6,10 @@ import { getProfilAtih } from '../../../../authentification'
 import IndicateursCles from '../../../../components/IndicateursCles/IndicateursCles'
 import Breadcrumb from '../../../../components/sharedComponents/Breadcrumb'
 import { indicateursClesPresenter } from '../../../../presenters/indicateursClesPresenter'
-import { recupererLesIndicateursImpactsEquipementsRepository, recupererLesIndicateursImpactsEquipementsSommesRepository } from '../../../../repositories/indicateursRepository'
+import {
+  recupererLesIndicateursImpactsEquipementsRepository,
+  recupererLesIndicateursImpactsEquipementsSommesRepository,
+} from '../../../../repositories/indicateursRepository'
 import { recupererLesReferentielsTypesEquipementsRepository } from '../../../../repositories/typesEquipementsRepository'
 
 const title = 'Indicateurs clés'
@@ -15,10 +18,12 @@ export const metadata: Metadata = {
 }
 
 type PageProps = Readonly<{
-  searchParams: Promise<Readonly<{
-    nomEtablissement?: string
-    nomInventaire?: string
-  }>>
+  searchParams: Promise<
+    Readonly<{
+      nomEtablissement?: string
+      nomInventaire?: string
+    }>
+  >
 }>
 
 export default async function PageIndicateursCles({ searchParams: searchParamsPromise }: PageProps): Promise<ReactElement> {
@@ -35,7 +40,7 @@ export default async function PageIndicateursCles({ searchParams: searchParamsPr
 
   const indicateursImpactsEquipementsModel = await recupererLesIndicateursImpactsEquipementsRepository(
     searchParams.nomEtablissement,
-    searchParams.nomInventaire
+    searchParams.nomInventaire,
   )
 
   if (indicateursImpactsEquipementsModel.length === 0) {
@@ -44,7 +49,7 @@ export default async function PageIndicateursCles({ searchParams: searchParamsPr
 
   const indicateursImpactsEquipementsSommesModel = await recupererLesIndicateursImpactsEquipementsSommesRepository(
     searchParams.nomEtablissement,
-    searchParams.nomInventaire
+    searchParams.nomInventaire,
   )
 
   const referentielsTypesEquipementsModel = await recupererLesReferentielsTypesEquipementsRepository()
@@ -59,7 +64,7 @@ export default async function PageIndicateursCles({ searchParams: searchParamsPr
           referentielsTypesEquipementsModel,
           indicateursImpactsEquipementsSommesModel,
           indicateursImpactsEquipementsModel,
-          profil
+          profil,
         )}
       />
     </>

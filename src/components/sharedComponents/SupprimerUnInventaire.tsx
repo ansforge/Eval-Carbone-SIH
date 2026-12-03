@@ -25,15 +25,8 @@ export default function SupprimerUnInventaire({ fermerLaModale, isOpen, nomInven
   }
 
   return (
-    <Modale
-      fermerLaModale={fermerLaModale}
-      isOpen={isOpen}
-      titre={'Supprimer l’inventaire'}
-      validerLaModale={supprimerInventaire}
-    >
-      <p>
-        Si vous supprimez l’inventaire, celui-ci sera définitivement effacé et ne sera plus accessible dans la liste des inventaires.
-      </p>
+    <Modale fermerLaModale={fermerLaModale} isOpen={isOpen} titre={'Supprimer l’inventaire'} validerLaModale={supprimerInventaire}>
+      <p>Si vous supprimez l’inventaire, celui-ci sera définitivement effacé et ne sera plus accessible dans la liste des inventaires.</p>
     </Modale>
   )
 }

@@ -2,12 +2,14 @@
 
 import { MouseEvent, PropsWithChildren, ReactElement, SyntheticEvent, useId, useLayoutEffect, useRef } from 'react'
 
-type ModaleProps = PropsWithChildren<Readonly<{
-  fermerLaModale: () => void
-  isOpen: boolean
-  titre: string
-  validerLaModale: () => void
-}>>
+type ModaleProps = PropsWithChildren<
+  Readonly<{
+    fermerLaModale: () => void
+    isOpen: boolean
+    titre: string
+    validerLaModale: () => void
+  }>
+>
 
 export default function Modale({ children, fermerLaModale, isOpen, titre, validerLaModale }: ModaleProps): ReactElement {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -46,65 +48,29 @@ export default function Modale({ children, fermerLaModale, isOpen, titre, valide
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- Escape is handled by onCancel
-    <dialog
-      aria-labelledby={idTitre}
-      className="modale"
-      onCancel={fermerAvecEchap}
-      onClick={fermerEnCliquantDehors}
-      ref={dialog}
-    >
+    <dialog aria-labelledby={idTitre} className="modale" onCancel={fermerAvecEchap} onClick={fermerEnCliquantDehors} ref={dialog}>
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content">
           <div className="modal-header">
-            <h1
-              className="modal-title"
-              id={idTitre}
-            >
-              <svg
-                aria-hidden
-                className="svg-icon"
-                focusable="false"
-              >
+            <h1 className="modal-title" id={idTitre}>
+              <svg aria-hidden className="svg-icon" focusable="false">
                 <use xlinkHref="/svg-icons/icon-sprite.svg#circle-alert" />
-              </svg>
-              {' '}
+              </svg>{' '}
               {titre}
             </h1>
-            <button
-              className="btn btn--close btn--icon-only"
-              onClick={fermerLaModale}
-              type="button"
-            >
-              <svg
-                aria-hidden
-                className="svg-icon svg-close"
-                focusable="false"
-              >
+            <button className="btn btn--close btn--icon-only" onClick={fermerLaModale} type="button">
+              <svg aria-hidden className="svg-icon svg-close" focusable="false">
                 <use xlinkHref="svg-icons/icon-sprite.svg#close" />
               </svg>
-              <span className="sr-only">
-                Fermer :
-                {' '}
-                {titre}
-              </span>
+              <span className="sr-only">Fermer : {titre}</span>
             </button>
           </div>
-          <div className="modal-body">
-            {children}
-          </div>
+          <div className="modal-body">{children}</div>
           <div className="btn-group">
-            <button
-              className="btn btn--ghost btn--default"
-              onClick={fermerLaModale}
-              type="button"
-            >
+            <button className="btn btn--ghost btn--default" onClick={fermerLaModale} type="button">
               Annuler
             </button>
-            <button
-              className="btn btn--plain btn--primary"
-              onClick={validerLaModale}
-              type="button"
-            >
+            <button className="btn btn--plain btn--primary" onClick={validerLaModale} type="button">
               {titre}
             </button>
           </div>

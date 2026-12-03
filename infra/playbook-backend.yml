@@ -1,4 +1,4 @@
-- hosts : evalcarbone
+- hosts: evalcarbone
   become: true
-  roles :
+  roles:
     - backend

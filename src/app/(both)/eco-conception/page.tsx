@@ -9,7 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page(): ReactElement {
-  return (
-    <EcoConception />
-  )
+  return <EcoConception />
 }

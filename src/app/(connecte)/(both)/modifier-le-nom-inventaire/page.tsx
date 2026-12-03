@@ -11,10 +11,12 @@ export const metadata: Metadata = {
 }
 
 type PageProps = Readonly<{
-  searchParams: Promise<Readonly<{
-    nomEtablissement?: string
-    nomInventaire?: string
-  }>>
+  searchParams: Promise<
+    Readonly<{
+      nomEtablissement?: string
+      nomInventaire?: string
+    }>
+  >
 }>
 
 export default async function PageModifierLeNomInventaire({ searchParams: searchParamsPromise }: PageProps): Promise<ReactElement> {
@@ -26,10 +28,7 @@ export default async function PageModifierLeNomInventaire({ searchParams: search
   return (
     <>
       <Breadcrumb label={title} />
-      <ModifierLeNomInventaire
-        ancienNomInventaire={searchParams.nomInventaire}
-        nomEtablissement={searchParams.nomEtablissement}
-      />
+      <ModifierLeNomInventaire ancienNomInventaire={searchParams.nomInventaire} nomEtablissement={searchParams.nomEtablissement} />
     </>
   )
 }

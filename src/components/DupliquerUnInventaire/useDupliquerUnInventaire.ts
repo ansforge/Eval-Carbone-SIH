@@ -16,7 +16,10 @@ type UseCreerUneSimulation = Readonly<{
 export function useDupliquerUnInventaire(ancienNomInventaire: string): UseCreerUneSimulation {
   const date = new Date()
   const router = useRouter()
-  const { modifierNouveauNomInventaire, setState, state } = useModifierNouveauNomInventaire(`${ancienNomInventaire} - duplication ${date.toLocaleString('fr-FR')}`, false)
+  const { modifierNouveauNomInventaire, setState, state } = useModifierNouveauNomInventaire(
+    `${ancienNomInventaire} - duplication ${date.toLocaleString('fr-FR')}`,
+    false,
+  )
 
   const creerUneSimulation = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -49,5 +52,3 @@ export function useDupliquerUnInventaire(ancienNomInventaire: string): UseCreerU
     nouveauNomInventaire: state.nouveauNomInventaire,
   }
 }
-
-

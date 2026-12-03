@@ -13,28 +13,12 @@ type OngletsProps = Readonly<{
 export default function Onglets({ isSelected, nomEtablissement, nomInventaire }: OngletsProps): ReactElement {
   const pathname = usePathname()
 
-  let titreIndicateursCles: ReactElement = (
-    <span className="h5">
-      Indicateurs clés
-    </span>
-  )
-  let titreListeEquipements: ReactElement = (
-    <h1 className="h5">
-      Liste d’équipements
-    </h1>
-  )
+  let titreIndicateursCles: ReactElement = <span className="h5">Indicateurs clés</span>
+  let titreListeEquipements: ReactElement = <h1 className="h5">Liste d’équipements</h1>
 
   if (pathname === '/indicateurs-cles') {
-    titreIndicateursCles = (
-      <h1 className="h5">
-        Indicateurs clés
-      </h1>
-    )
-    titreListeEquipements = (
-      <span className="h5">
-        Liste d’équipements
-      </span>
-    )
+    titreIndicateursCles = <h1 className="h5">Indicateurs clés</h1>
+    titreListeEquipements = <span className="h5">Liste d’équipements</span>
   }
 
   return (

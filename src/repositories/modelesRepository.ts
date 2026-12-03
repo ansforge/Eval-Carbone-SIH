@@ -19,7 +19,7 @@ export async function enregistrerLesModelesRepository(
   dateInventaire: Readonly<Date>,
   nomEtablissement: string,
   nomInventaire: string,
-  modeles: ReadonlyArray<Modele>
+  modeles: ReadonlyArray<Modele>,
 ): Promise<boolean> {
   const dateRetrait = new Date().toISOString().split('T')[0]
   const urlEntrees = new URL(`${process.env.EXPOSITION_DONNEES_ENTREES_URL}/entrees/csv`)
@@ -28,12 +28,16 @@ export async function enregistrerLesModelesRepository(
   urlEntrees.searchParams.append('dateLot', dateInventaire.toISOString().split('T')[0])
 
   // NumEcoEval calcule la durée de vie en mode FIXE (dureeUsageInterne) ; dateAchat ne sert qu'à relire la durée de vie côté front
-  const data = ['nomEquipementPhysique;modele;quantite;nomCourtDatacenter;dateAchat;dateRetrait;dureeUsageInterne;type;statut;paysDUtilisation;consoElecAnnuelle;utilisateur;nomSourceDonnee;nomEntite;nbCoeur;modeUtilisation;tauxUtilisation']
+  const data = [
+    'nomEquipementPhysique;modele;quantite;nomCourtDatacenter;dateAchat;dateRetrait;dureeUsageInterne;type;statut;paysDUtilisation;consoElecAnnuelle;utilisateur;nomSourceDonnee;nomEntite;nbCoeur;modeUtilisation;tauxUtilisation',
+  ]
   for (const modele of modeles) {
     const dateAchat = new Date()
     dateAchat.setFullYear(dateAchat.getFullYear() - modele.dureeDeVie)
 
-    data.push(`;${modele.modele};${modele.quantite};;${dateAchat.toISOString().split('T')[0]};${dateRetrait};${modele.dureeDeVie};${modele.type};;France;;;;;;;${modele.heureUtilisation / 24}`)
+    data.push(
+      `;${modele.modele};${modele.quantite};;${dateAchat.toISOString().split('T')[0]};${dateRetrait};${modele.dureeDeVie};${modele.type};;France;;;;;;;${modele.heureUtilisation / 24}`,
+    )
   }
   const fichierCsv = new File([data.join('\n')], 'EquipementPhysique.csv', { type: 'text/csv' })
 
@@ -47,10 +51,10 @@ export async function enregistrerLesModelesRepository(
 
   if (!responseEntrees.ok) {
     if (responseEntrees.status === UnsupportedMediaTypeStatus) {
-      const error = await responseEntrees.json() as ApiErrorJava
+      const error = (await responseEntrees.json()) as ApiErrorJava
       throw new Error(`Status: ${responseEntrees.status}, Status text: ${error.detail}`)
     } else {
-      const error = await responseEntrees.json() as ApiError
+      const error = (await responseEntrees.json()) as ApiError
       throw new Error(`Status: ${responseEntrees.status}, Status text: ${error.message}`)
     }
   } else {
@@ -74,10 +78,10 @@ export async function calculerEmpreinteRepository(nomEtablissement: string, nomI
 
   if (!responseCalculs.ok) {
     if (responseCalculs.status === UnsupportedMediaTypeStatus) {
-      const error = await responseCalculs.json() as ApiErrorJava
+      const error = (await responseCalculs.json()) as ApiErrorJava
       throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.detail}`)
     } else {
-      const error = await responseCalculs.json() as ApiError
+      const error = (await responseCalculs.json()) as ApiError
       throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.message}`)
     }
   } else {

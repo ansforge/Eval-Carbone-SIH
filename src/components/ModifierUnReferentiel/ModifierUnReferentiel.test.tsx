@@ -56,7 +56,10 @@ describe('page modifier un référentiel', () => {
       const alerteTitreSucces = await screen.findByText('Référentiel mis à jour avec succès', { selector: 'h2' })
       expect(alerteTitreSucces).toBeInTheDocument()
 
-      const alerteMessageSucces = screen.getByText('L’ancien référentiel a été mis à jour. Assurez-vous que d’autres référentiels ne nécessitent pas de mise à jour et que le parcours est fonctionnel.', { selector: 'p' })
+      const alerteMessageSucces = screen.getByText(
+        'L’ancien référentiel a été mis à jour. Assurez-vous que d’autres référentiels ne nécessitent pas de mise à jour et que le parcours est fonctionnel.',
+        { selector: 'p' },
+      )
       expect(alerteMessageSucces).toBeInTheDocument()
 
       const formData = new FormData()

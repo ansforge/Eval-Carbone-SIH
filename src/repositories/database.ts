@@ -47,7 +47,7 @@ declare global {
 
 // @ts-expect-error
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-const prisma = globalThis.prismaGlobal as PrismaClient ?? prismaClientSingleton()
+const prisma = (globalThis.prismaGlobal as PrismaClient) ?? prismaClientSingleton()
 
 export default prisma
 

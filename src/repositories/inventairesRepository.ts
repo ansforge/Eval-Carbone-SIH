@@ -3,7 +3,13 @@ import { inventaireModel } from '../generated/prisma/client'
 import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation } from '../presenters/sharedPresenter'
 import prisma from './database'
 import { supprimerLesIndicateursImpactsEquipementsRepository } from './indicateursRepository'
-import { Modele, calculerEmpreinteRepository, enregistrerLesModelesRepository, recupererLesModelesRepository, supprimerLesModelesRepository } from './modelesRepository'
+import {
+  Modele,
+  calculerEmpreinteRepository,
+  enregistrerLesModelesRepository,
+  recupererLesModelesRepository,
+  supprimerLesModelesRepository,
+} from './modelesRepository'
 
 export async function recupererLeTotalInventairesRepository(): Promise<number> {
   return prisma.inventaireModel.count()
@@ -27,13 +33,13 @@ async function recupererUnInventaireRepository(nomEtablissement: string, nomInve
 
 // NumEcoEval 2.x identifie un inventaire par son seul nom_lot (findByNomLot) : un nom doit être unique tous établissements confondus
 export async function isLeNomInventaireUtiliseRepository(nomInventaire: string): Promise<boolean> {
-  return await prisma.inventaireModel.count({ where: { nomInventaire } }) > 0
+  return (await prisma.inventaireModel.count({ where: { nomInventaire } })) > 0
 }
 
 export async function enregistrerUnInventaireNonCalculeRepository(
   nomEtablissement: string,
   nomInventaire: string,
-  modeles: ReadonlyArray<Modele>
+  modeles: ReadonlyArray<Modele>,
 ): Promise<void> {
   const dateInventaire = await supprimerUnInventaireRepository(nomEtablissement, nomInventaire)
 
@@ -50,11 +56,7 @@ export async function creerUnInventaireRepository(nomEtablissement: string, nomI
   }
 }
 
-export async function dupliquerUnInventaireRepository(
-  nomEtablissement: string,
-  ancienNomInventaire: string,
-  nouveauNomInventaire: string
-): Promise<void> {
+export async function dupliquerUnInventaireRepository(nomEtablissement: string, ancienNomInventaire: string, nouveauNomInventaire: string): Promise<void> {
   const modeles = await recupererLesModelesRepository(nomEtablissement, ancienNomInventaire)
   const modelesDupliques = modeles.map((modele): Modele => {
     return {
@@ -89,11 +91,7 @@ export async function passerATraiteUnInventaireRepository(nomEtablissement: stri
   })
 }
 
-export async function modifierLeNomInventaireRepository(
-  nomEtablissement: string,
-  ancienNomInventaire: string,
-  nouveauNomInventaire: string
-): Promise<void> {
+export async function modifierLeNomInventaireRepository(nomEtablissement: string, ancienNomInventaire: string, nouveauNomInventaire: string): Promise<void> {
   await prisma.$transaction(async (prisma) => {
     await prisma.inventaireModel.updateMany({
       data: {

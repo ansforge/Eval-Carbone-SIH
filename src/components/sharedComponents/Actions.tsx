@@ -27,16 +27,10 @@ export default function Actions({ dateInventaire, nomEtablissement, nomInventair
             href={encodeURI(`/modifier-le-nom-inventaire?nomEtablissement=${nomEtablissement}&nomInventaire=${nomInventaire}`)}
             title="Modifier le nom de l’inventaire"
           >
-            <svg
-              aria-hidden
-              className="svg-icon svg-edit"
-              focusable="false"
-            >
+            <svg aria-hidden className="svg-icon svg-edit" focusable="false">
               <use xlinkHref="/svg-icons/icon-sprite.svg#edit" />
             </svg>
-            <span className="sr-only">
-              Modifier le nom de l’inventaire
-            </span>
+            <span className="sr-only">Modifier le nom de l’inventaire</span>
           </Link>
         </div>
         <div>
@@ -46,11 +40,7 @@ export default function Actions({ dateInventaire, nomEtablissement, nomInventair
         </div>
       </div>
       <div className="btn-group">
-        <button
-          className="btn btn--ghost btn--default"
-          onClick={ouvrirLaModale}
-          type="button"
-        >
+        <button className="btn btn--ghost btn--default" onClick={ouvrirLaModale} type="button">
           Supprimer l’inventaire
         </button>
         <Link
@@ -59,12 +49,7 @@ export default function Actions({ dateInventaire, nomEtablissement, nomInventair
         >
           Modifier l’inventaire
         </Link>
-        <SupprimerUnInventaire
-          fermerLaModale={fermerLaModale}
-          isOpen={isOpen}
-          nomEtablissement={nomEtablissement}
-          nomInventaire={nomInventaire}
-        />
+        <SupprimerUnInventaire fermerLaModale={fermerLaModale} isOpen={isOpen} nomEtablissement={nomEtablissement} nomInventaire={nomInventaire} />
       </div>
     </div>
   )

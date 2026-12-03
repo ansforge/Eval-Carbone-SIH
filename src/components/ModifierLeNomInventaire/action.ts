@@ -6,9 +6,5 @@ import { modifierLeNomInventaireRepository } from '../../repositories/inventaire
 export async function modifierLeNomInventaireAction(ancienNomInventaire: string, nouveauNomInventaire: string, nomEtablissement: string): Promise<void> {
   const profil = await getProfilAtih()
 
-  await modifierLeNomInventaireRepository(
-    profil.isAdmin ? nomEtablissement : profil.nomEtablissement,
-    ancienNomInventaire,
-    nouveauNomInventaire
-  )
+  await modifierLeNomInventaireRepository(profil.isAdmin ? nomEtablissement : profil.nomEtablissement, ancienNomInventaire, nouveauNomInventaire)
 }

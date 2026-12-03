@@ -20,7 +20,7 @@ export type ListeEquipementsPresenter = Readonly<{
 
 export function listeEquipementsPresenter(
   referentielsTypesEquipementsModel: ReadonlyArray<ReferentielTypeEquipementModel>,
-  modelesModel: ReadonlyArray<modeleModel>
+  modelesModel: ReadonlyArray<modeleModel>,
 ): ListeEquipementsPresenter {
   const equipements: ListeEquipementsPresenter['equipements'] = {}
 

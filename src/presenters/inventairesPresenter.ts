@@ -24,7 +24,7 @@ export function inventairesPresenter(
   inventairesModel: ReadonlyArray<inventaireModel>,
   profil: ProfilAtih,
   pageCourante: number,
-  totalInventaires: number
+  totalInventaires: number,
 ): InventairesPresenter {
   const inventaires = inventairesModel.map((inventaireModel): InventairePresenter => {
     const statut = StatutsInventaire[inventaireModel.statut as keyof typeof StatutsInventaire]
@@ -37,7 +37,9 @@ export function inventairesPresenter(
       dateInventaire: formaterLaDateEnFrancais(inventaireModel.dateInventaire),
       id: inventaireModel.id,
       lienDupliquer,
-      lienIndicateursCles: encodeURI(`${path}?nomEtablissement=${inventaireModel.nomEtablissement}&nomInventaire=${inventaireModel.nomInventaire}${statusParam}`),
+      lienIndicateursCles: encodeURI(
+        `${path}?nomEtablissement=${inventaireModel.nomEtablissement}&nomInventaire=${inventaireModel.nomInventaire}${statusParam}`,
+      ),
       nomEtablissement: inventaireModel.nomEtablissement,
       nomInventaire: inventaireModel.nomInventaire,
       statut,

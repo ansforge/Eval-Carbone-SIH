@@ -1,14 +1,14 @@
 .indicateur {
-  background-color: #EFF4FD;
+  background-color: #eff4fd;
   color: var(--black);
 }
 
 .differencePositive {
-  color: #017803
+  color: #017803;
 }
 
 .differenceNegative {
-  color: #D20050
+  color: #d20050;
 }
 
 .hauteur {

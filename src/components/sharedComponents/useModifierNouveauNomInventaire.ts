@@ -10,7 +10,7 @@ type State = Readonly<{
 
 type UseModifierNouveauNomInventaire = Readonly<{
   modifierNouveauNomInventaire: (event: ChangeEvent<HTMLInputElement>) => void
-  setState: Dispatch<SetStateAction<State>>,
+  setState: Dispatch<SetStateAction<State>>
   state: State
 }>
 

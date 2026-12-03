@@ -16,7 +16,10 @@ type UseCreerUneSimulation = Readonly<{
 export function useCreerUneSimulation(ancienNomInventaire: string): UseCreerUneSimulation {
   const date = new Date()
   const router = useRouter()
-  const { modifierNouveauNomInventaire, setState, state } = useModifierNouveauNomInventaire(`${ancienNomInventaire} - simulation ${date.toLocaleString('fr-FR')}`, false)
+  const { modifierNouveauNomInventaire, setState, state } = useModifierNouveauNomInventaire(
+    `${ancienNomInventaire} - simulation ${date.toLocaleString('fr-FR')}`,
+    false,
+  )
 
   const creerUneSimulation = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -58,5 +61,3 @@ export function useCreerUneSimulation(ancienNomInventaire: string): UseCreerUneS
     nouveauNomInventaire: state.nouveauNomInventaire,
   }
 }
-
-

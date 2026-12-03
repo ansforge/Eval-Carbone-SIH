@@ -15,10 +15,12 @@ export const metadata: Metadata = {
 }
 
 type PageProps = Readonly<{
-  searchParams: Promise<Readonly<{
-    nomEtablissement?: string
-    nomInventaire?: string
-  }>>
+  searchParams: Promise<
+    Readonly<{
+      nomEtablissement?: string
+      nomInventaire?: string
+    }>
+  >
 }>
 
 export default async function PageListeEquipements({ searchParams: searchParamsPromise }: PageProps): Promise<ReactElement> {

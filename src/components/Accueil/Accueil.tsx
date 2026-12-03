@@ -16,18 +16,11 @@ export default function Accueil({ isAdmin, isConnected, providers }: AccueilProp
       <div className="container">
         <div className="d-flex justify-content-between">
           <div className="col-md-6 o-banner__content mt-6">
-            <p className="subtitle">
-              POUR COMMENCER
-            </p>
-            <h1 className="fw-bold">
-              Bienvenue sur EvalCarbone SIH
-            </h1>
+            <p className="subtitle">POUR COMMENCER</p>
+            <h1 className="fw-bold">Bienvenue sur EvalCarbone SIH</h1>
             <p>
-              Fruit de la collaboration entre la DNS, l’ANS et le MTE,
-              {' '}
-              <span className="fw-bold">
-                EvalCarbone SIH vise à soutenir les établissements de santé à réduire leur empreinte environnementale
-              </span>
+              Fruit de la collaboration entre la DNS, l’ANS et le MTE,{' '}
+              <span className="fw-bold">EvalCarbone SIH vise à soutenir les établissements de santé à réduire leur empreinte environnementale</span>
               .
               <br />
               <br />
@@ -36,47 +29,24 @@ export default function Accueil({ isAdmin, isConnected, providers }: AccueilProp
               <br />
               Rejoignez-nous pour une gestion plus éclairée.
             </p>
-            {
-              isConnected && !isAdmin ? (
-                <div>
-                  <Link
-                    className="btn btn--plain btn--primary"
-                    href="creer-un-inventaire"
-                  >
-                    Créer un inventaire
-                  </Link>
-                </div>
-              ) : null
-            }
-            {
-              isConnected && isAdmin ? (
-                <div>
-                  <Link
-                    className="btn btn--plain btn--primary"
-                    href="inventaires"
-                  >
-                    Accéder aux inventaires
-                  </Link>
-                </div>
-              ) : null
-            }
-            {
-              !isConnected && providers ? (
-                <Connexion
-                  providers={providers}
-                  styleDuBouton="bouton"
-                />
-              ) : null
-            }
+            {isConnected && !isAdmin ? (
+              <div>
+                <Link className="btn btn--plain btn--primary" href="creer-un-inventaire">
+                  Créer un inventaire
+                </Link>
+              </div>
+            ) : null}
+            {isConnected && isAdmin ? (
+              <div>
+                <Link className="btn btn--plain btn--primary" href="inventaires">
+                  Accéder aux inventaires
+                </Link>
+              </div>
+            ) : null}
+            {!isConnected && providers ? <Connexion providers={providers} styleDuBouton="bouton" /> : null}
           </div>
           <div className="col-md-5">
-            <svg
-              aria-hidden
-              height="500"
-              viewBox="0 0 120 120"
-              width="500"
-              xmlns="http://www.w3.org/2000/svg"
-            >
+            <svg aria-hidden height="500" viewBox="0 0 120 120" width="500" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M44.435 87.852h-.002c-21.02 0-38.061-16.764-38.061-37.445V6.737c2.976 3.26 8.95 6.036 21.08 6.223h16.983c21.02 0 38.06 16.765 38.06 37.447 0 20.68-17.04 37.445-38.06 37.445"
                 fill="#F2F3F7"
@@ -89,10 +59,7 @@ export default function Accueil({ isAdmin, isConnected, providers }: AccueilProp
                 d="M62.892 85.742v10.782c0 .562-.457 1.018-1.018 1.018H58.74a1.165 1.165 0 0 1-1.164-1.165V85.742m-17.037 0-4.624 15.284c0 .924.522 1.673 1.165 1.673h3.133c.562 0 1.019-.655 1.019-1.464l4.624-15.493m28.295 0 4.625 15.493c0 .809.456 1.464 1.018 1.464h3.134c.643 0 1.164-.75 1.164-1.673l-4.624-15.284"
                 fill="#C5C8DA"
               />
-              <path
-                d="M23.062 33.893v50.9c0 .337.274.61.61.61h70.896a.61.61 0 0 0 .611-.61v-50.9z"
-                fill="#FFF"
-              />
+              <path d="M23.062 33.893v50.9c0 .337.274.61.61.61h70.896a.61.61 0 0 0 .611-.61v-50.9z" fill="#FFF" />
               <path
                 d="M94.126 34.946V84.35H24.117V34.947zm2.772-10.063H21.344c-.92 0-1.666.746-1.666 1.665v6.734c0 .92.747 1.665 1.665 1.665h.665v49.846c0 .92.745 1.665 1.665 1.665H39.22l-4.314 14.262q-.045.15-.045.305c0 1.53.973 2.728 2.217 2.728h3.134c1.114 0 2-1.02 2.068-2.35l4.462-14.945h9.779v9.918a2.22 2.22 0 0 0 2.218 2.22h3.134c1.143 0 2.074-.93 2.074-2.074V86.458h9.316l4.462 14.945c.067 1.33.953 2.35 2.069 2.35h3.132c1.244 0 2.22-1.199 2.22-2.728q-.001-.155-.046-.305l-4.315-14.262H94.57c.92 0 1.665-.746 1.665-1.665V34.947h.665c.918 0 1.664-.745 1.664-1.665v-6.734c0-.919-.746-1.665-1.665-1.665m-75.11 7.955v-5.846h74.667v5.846H21.787m58.135 68.806a.85.85 0 0 1-.094-.41q0-.154-.043-.3l-4.321-14.476h3.117l4.45 14.702c-.028.3-.14.471-.105.484zM58.74 96.488a.11.11 0 0 1-.11-.112v-9.918h3.21l.034 10.03zm-21.565 5.18c-.047-.034-.17-.208-.198-.508l4.447-14.702h3.119l-4.321 14.475a1 1 0 0 0-.045.301.83.83 0 0 1-.095.41z"
                 fill="#343852"
@@ -101,14 +68,8 @@ export default function Accueil({ isAdmin, isConnected, providers }: AccueilProp
                 d="M89.051 81.5h-60.03a1.664 1.664 0 0 1-1.664-1.664V39.459c0-.92.745-1.664 1.664-1.664h60.03c.92 0 1.665.745 1.665 1.664v40.377c0 .92-.746 1.665-1.665 1.665"
                 fill="#F2F3F7"
               />
-              <path
-                d="M50.593 53.522a8.366 8.366 0 1 1-8.365-8.365v8.365z"
-                fill="#D20050"
-              />
-              <path
-                d="M55.434 48.733a8.365 8.365 0 0 0-8.365-8.365v8.365z"
-                fill="#C5C8DA"
-              />
+              <path d="M50.593 53.522a8.366 8.366 0 1 1-8.365-8.365v8.365z" fill="#D20050" />
+              <path d="M55.434 48.733a8.365 8.365 0 0 0-8.365-8.365v8.365z" fill="#C5C8DA" />
               <path
                 d="M42.228 62.942c-5.195 0-9.42-4.226-9.42-9.42s4.225-9.42 9.42-9.42c.583 0 1.054.472 1.054 1.054v7.311h7.31c.584 0 1.055.471 1.055 1.055 0 5.194-4.225 9.42-9.42 9.42m-1.054-16.654c-3.533.511-6.257 3.561-6.257 7.234 0 4.031 3.279 7.311 7.31 7.311 3.674 0 6.723-2.723 7.236-6.257h-7.235a1.053 1.053 0 0 1-1.054-1.054zm14.26 3.5H47.07a1.053 1.053 0 0 1-1.055-1.055v-8.366c0-.582.47-1.055 1.055-1.055 5.193 0 9.419 4.226 9.419 9.421 0 .583-.472 1.054-1.054 1.054m-7.31-2.11h6.179a7.32 7.32 0 0 0-6.18-6.18zM85.073 75.832h-18.17V64.066a1.055 1.055 0 0 0-2.11 0v12.82c0 .583.472 1.055 1.055 1.055h19.225a1.054 1.054 0 1 0 0-2.11"
                 fill="#343852"

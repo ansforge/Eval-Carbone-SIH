@@ -9,30 +9,19 @@ export default function PiedDePage(): ReactElement {
           <div className="footer-contentinfo">
             <ul className="footer-list footer-list--inline">
               <li className="footer-list__item">
-                <Link href="/accessibilite">
-                  Accessibilité : non conforme
-                </Link>
+                <Link href="/accessibilite">Accessibilité : non conforme</Link>
               </li>
               <li className="footer-list__item">
-                <Link href="/eco-conception">
-                  Éco-conception
-                </Link>
+                <Link href="/eco-conception">Éco-conception</Link>
               </li>
               <li className="footer-list__item">
-                <Link href="/mentions-legales">
-                  Mentions légales
-                </Link>
+                <Link href="/mentions-legales">Mentions légales</Link>
               </li>
               <li className="footer-list__item">
-                <Link href="/cgu">
-                  CGU
-                </Link>
+                <Link href="/cgu">CGU</Link>
               </li>
               <li className="footer-list__item">
-                <Link
-                  className="external-link"
-                  href="mailto:eval-carbone-sih@esante.gouv.fr"
-                >
+                <Link className="external-link" href="mailto:eval-carbone-sih@esante.gouv.fr">
                   Nous contacter
                 </Link>
               </li>

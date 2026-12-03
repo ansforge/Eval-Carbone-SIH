@@ -10,18 +10,9 @@ export default async function Layout({ children }: PropsWithChildren): Promise<R
   return (
     <>
       <AccesRapide />
-      <EnTete
-        profil={await getProfilAtih()}
-        providers={await getProviders() as Record<'pasrel', ClientSafeProvider>}
-      />
-      <main
-        className="main pt-4"
-        id="main"
-        tabIndex={-1}
-      >
-        <div className="container">
-          {children}
-        </div>
+      <EnTete profil={await getProfilAtih()} providers={(await getProviders()) as Record<'pasrel', ClientSafeProvider>} />
+      <main className="main pt-4" id="main" tabIndex={-1}>
+        <div className="container">{children}</div>
       </main>
       <PiedDePage />
     </>

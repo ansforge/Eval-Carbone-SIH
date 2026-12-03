@@ -51,5 +51,3 @@ export function useModifierLeNomInventaire(ancienNomInventaire: string): UseModi
     nouveauNomInventaire: state.nouveauNomInventaire,
   }
 }
-
-

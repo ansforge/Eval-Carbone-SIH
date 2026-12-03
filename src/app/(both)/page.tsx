@@ -14,14 +14,8 @@ export default async function PageAccueil(): Promise<ReactElement> {
 
   let providers = undefined
   if (!profil.isConnected) {
-    providers = await getProviders() as Record<'pasrel', ClientSafeProvider>
+    providers = (await getProviders()) as Record<'pasrel', ClientSafeProvider>
   }
 
-  return (
-    <Accueil
-      isAdmin={profil.isAdmin}
-      isConnected={profil.isConnected}
-      providers={providers}
-    />
-  )
+  return <Accueil isAdmin={profil.isAdmin} isConnected={profil.isConnected} providers={providers} />
 }

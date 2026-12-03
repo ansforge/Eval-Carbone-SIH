@@ -5,7 +5,14 @@ import PageListeEquipements from '../../app/(connecte)/(both)/liste-equipements/
 import * as repositoryInventaires from '../../repositories/inventairesRepository'
 import * as repositoryModeles from '../../repositories/modelesRepository'
 import * as repositoryTypesEquipements from '../../repositories/typesEquipementsRepository'
-import { jeSuisUnAdmin, jeSuisUnUtilisateur, modeleModelFactory, referentielTypeEquipementModelFactory, renderComponent, spyNextNavigation } from '../../testShared'
+import {
+  jeSuisUnAdmin,
+  jeSuisUnUtilisateur,
+  modeleModelFactory,
+  referentielTypeEquipementModelFactory,
+  renderComponent,
+  spyNextNavigation,
+} from '../../testShared'
 
 describe('page liste d’équipements', () => {
   describe('en tant qu’utilisateur', () => {
@@ -50,17 +57,29 @@ describe('page liste d’équipements', () => {
       expect(titre).toBeInTheDocument()
 
       const lienModifierNomInventaire = screen.getByRole('link', { name: 'Modifier le nom de l’inventaire' })
-      expect(lienModifierNomInventaire).toHaveAttribute('href', '/modifier-le-nom-inventaire?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier')
+      expect(lienModifierNomInventaire).toHaveAttribute(
+        'href',
+        '/modifier-le-nom-inventaire?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
+      )
 
       const lienModifierInventaire = screen.getByRole('link', { name: 'Modifier l’inventaire' })
-      expect(lienModifierInventaire).toHaveAttribute('href', '/inventaire?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier&statut=CALCUL%C3%89')
+      expect(lienModifierInventaire).toHaveAttribute(
+        'href',
+        '/inventaire?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier&statut=CALCUL%C3%89',
+      )
 
       const lienIndicateursCles = screen.getByRole('link', { name: 'Indicateurs clés' })
-      expect(lienIndicateursCles).toHaveAttribute('href', 'indicateurs-cles?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier')
+      expect(lienIndicateursCles).toHaveAttribute(
+        'href',
+        'indicateurs-cles?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
+      )
       expect(lienIndicateursCles).toHaveAttribute('aria-selected', 'false')
 
       const lienListeEquipements = screen.getByRole('link', { name: 'Liste d’équipements' })
-      expect(lienListeEquipements).toHaveAttribute('href', 'liste-equipements?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier')
+      expect(lienListeEquipements).toHaveAttribute(
+        'href',
+        'liste-equipements?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
+      )
       expect(lienListeEquipements).toHaveAttribute('aria-selected', 'true')
 
       const listeTypesEquipements = screen.getAllByRole('tab')
@@ -75,7 +94,9 @@ describe('page liste d’équipements', () => {
       jeSuisUnUtilisateur()
 
       vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()])
-      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
+        referentielTypeEquipementModelFactory(),
+      ])
 
       renderComponent(await PageListeEquipements(queryParams()))
 
@@ -101,7 +122,9 @@ describe('page liste d’équipements', () => {
       jeSuisUnUtilisateur()
 
       vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory({ tauxUtilisation: null })])
-      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
+        referentielTypeEquipementModelFactory(),
+      ])
 
       renderComponent(await PageListeEquipements(queryParams()))
 
@@ -122,10 +145,10 @@ describe('page liste d’équipements', () => {
 
       const date = new Date()
       vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()])
-      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
-      vi.spyOn(navigation, 'useRouter')
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
+        referentielTypeEquipementModelFactory(),
+      ])
+      vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
       vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce(date)
 
       renderComponent(await PageListeEquipements(queryParams()))
@@ -163,7 +186,9 @@ describe('page liste d’équipements', () => {
       }
 
       vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()])
-      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
+        referentielTypeEquipementModelFactory(),
+      ])
 
       // WHEN
       renderComponent(await PageListeEquipements(queryParams))

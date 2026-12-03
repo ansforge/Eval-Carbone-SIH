@@ -10,10 +10,10 @@ services:
       - VIRTUAL_HOST=eval-carbone-sih.esante.gouv.fr
       - VIRTUAL_PORT=3000
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "100m"
-        max-file: "5"
+        max-size: '100m'
+        max-file: '5'
     restart: unless-stopped
 
 networks:

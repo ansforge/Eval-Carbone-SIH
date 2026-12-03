@@ -1,10 +1,6 @@
 {
-  "extends": [
-    "stylelint-config-standard"
-  ],
-  "plugins": [
-    "stylelint-order"
-  ],
+  "extends": ["stylelint-config-standard"],
+  "plugins": ["stylelint-order"],
   "rules": {
     "property-disallowed-list": ["margin-block", "margin-inline", "padding-block", "padding-inline"],
     "selector-class-pattern": null,

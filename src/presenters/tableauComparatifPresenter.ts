@@ -1,5 +1,12 @@
 import { indicateurImpactEquipementModel, modeleModel } from '../generated/prisma/client'
-import { IndicateursImpactsEquipements, calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais, formaterLeNomEtablissement, indicateursImpactsEquipementsPresenter } from './sharedPresenter'
+import {
+  IndicateursImpactsEquipements,
+  calculerLaDureeDeVie,
+  convertirLeTauxUtilisationEnHeureUtilisation,
+  formaterLaDateEnFrancais,
+  formaterLeNomEtablissement,
+  indicateursImpactsEquipementsPresenter,
+} from './sharedPresenter'
 
 export type TableauComparatifPresenter = Readonly<{
   dateInventaire: string
@@ -16,7 +23,7 @@ export function tableauComparatifPresenter(
   indicateursImpactsEquipementsModel: ReadonlyArray<indicateurImpactEquipementModel>,
   modelesCompareModel: ReadonlyArray<modeleModel>,
   nomEtablissement: string,
-  nomInventaire: string
+  nomInventaire: string,
 ): TableauComparatifPresenter {
   const dateInventaire = formaterLaDateEnFrancais(indicateursImpactsEquipementsModel[0].dateInventaire)
 
@@ -27,12 +34,14 @@ export function tableauComparatifPresenter(
   }, 0)
 
   const dureeDeVieTotale = modelesCompareModel.reduce((dureeDeVieAccumulee, modeleCompareModel): number => {
-    return dureeDeVieAccumulee + (modeleCompareModel.quantite * calculerLaDureeDeVie(modeleCompareModel.dateAchat) / quantiteTotale)
+    return dureeDeVieAccumulee + (modeleCompareModel.quantite * calculerLaDureeDeVie(modeleCompareModel.dateAchat)) / quantiteTotale
   }, 0)
 
   const tauxUtilisationTotale = modelesCompareModel.reduce((tauxUtilisationAccumulee, modeleCompareModel): number => {
-    return tauxUtilisationAccumulee +
-      (modeleCompareModel.quantite * convertirLeTauxUtilisationEnHeureUtilisation(modeleCompareModel.tauxUtilisation) / quantiteTotale)
+    return (
+      tauxUtilisationAccumulee +
+      (modeleCompareModel.quantite * convertirLeTauxUtilisationEnHeureUtilisation(modeleCompareModel.tauxUtilisation)) / quantiteTotale
+    )
   }, 0)
 
   return {
@@ -46,4 +55,3 @@ export function tableauComparatifPresenter(
     tauxUtilisationTotale,
   }
 }
-

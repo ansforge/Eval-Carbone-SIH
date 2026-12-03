@@ -4,7 +4,7 @@
 
 - Docker CE
 - NodeJs (version dans `.nvmrc`)
-- Corepack, qui n'est plus fourni avec Node depuis la v25 : `npm install -g corepack && corepack enable` 
+- Corepack, qui n'est plus fourni avec Node depuis la v25 : `npm install -g corepack && corepack enable`
 
 ## Installation locale
 
@@ -26,7 +26,7 @@ Les scripts d'installation des dépendances ne s'exécutent pas : pnpm les bloqu
 
 ## Installation OVH
 
->Demander à Nathalie Baudiniere pour avoir accès à la VM OVH, il faudra donner une clé SSH publique.
+> Demander à Nathalie Baudiniere pour avoir accès à la VM OVH, il faudra donner une clé SSH publique.
 
 Pour se connecter sur la VM OVH :
 
@@ -35,6 +35,7 @@ Pour se connecter sur la VM OVH :
 ## Procédure de secours pour relancer les conteneurs
 
 En étant connecté sur la VM OVH avec `ssh`, il suffit de lancer les commandes suivantes :
+
 ```shell
 # se placer dans le bon répertoire
 cd /home/ubuntu/

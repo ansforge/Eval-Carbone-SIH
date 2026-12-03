@@ -67,9 +67,7 @@ describe('page modifier le nom de l’inventaire', () => {
       // GIVEN
       jeSuisUnUtilisateur()
 
-      vi.spyOn(navigation, 'useRouter')
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
+      vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
       vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockResolvedValueOnce(false)
 
       renderComponent(await PageCreerUnInventaire())
@@ -83,7 +81,9 @@ describe('page modifier le nom de l’inventaire', () => {
 
       // THEN
       await waitFor(() => {
-        expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith('http://localhost:3000/inventaire?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=nom+inventaire+correct')
+        expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith(
+          'http://localhost:3000/inventaire?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=nom+inventaire+correct',
+        )
       })
     })
   })

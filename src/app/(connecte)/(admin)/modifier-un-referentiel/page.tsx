@@ -17,7 +17,5 @@ export default async function PageModifierUnReferentiel(): Promise<ReactElement>
     notFound()
   }
 
-  return (
-    <ModifierUnReferentiel />
-  )
+  return <ModifierUnReferentiel />
 }

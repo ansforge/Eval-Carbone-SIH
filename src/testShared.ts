@@ -17,9 +17,11 @@ export function renderComponent(component: ReactElement): RenderResult & { user:
   }
 }
 
-export const textMatcher = (wording: string) => (_: string, element: Element | null): boolean => {
-  return element?.textContent === wording
-}
+export const textMatcher =
+  (wording: string) =>
+  (_: string, element: Element | null): boolean => {
+    return element?.textContent === wording
+  }
 
 export const nomEtablissementFake = 'Hopital de Paris'
 

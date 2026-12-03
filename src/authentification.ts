@@ -37,9 +37,10 @@ const mockAuth = process.env.NODE_ENV !== 'production' ? process.env.MOCK_AUTH :
 const mockPasrelProvider = CredentialsProvider({
   authorize: () => ({
     id: 'mock-user',
-    profile_atih: mockAuth === 'admin'
-      ? { entite: { libelle: 'ATIH' }, niveau: 'NATIONAL' }
-      : { entite: { finess: '000000000', libelle: 'Hôpital Mock' }, niveau: 'ETABLISSEMENT' },
+    profile_atih:
+      mockAuth === 'admin'
+        ? { entite: { libelle: 'ATIH' }, niveau: 'NATIONAL' }
+        : { entite: { finess: '000000000', libelle: 'Hôpital Mock' }, niveau: 'ETABLISSEMENT' },
   }),
   credentials: {},
   id: 'pasrel',
@@ -52,7 +53,7 @@ const authOptions = {
       if (profile !== undefined) {
         // @ts-expect-error
         token.profile_atih = profile.profile_atih.profils[profile.profile_atih.idProfilSelectionne]
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- user is only set at sign-in, despite its type
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- user is only set at sign-in, despite its type
       } else if (user !== undefined && 'profile_atih' in user) {
         token.profile_atih = user.profile_atih
       }

@@ -2,11 +2,13 @@
 
 import { PropsWithChildren, ReactElement, useState } from 'react'
 
-type AccordeonProps = PropsWithChildren<Readonly<{
-  idSection: string
-  idAccordion: string
-  label: string
-}>>
+type AccordeonProps = PropsWithChildren<
+  Readonly<{
+    idSection: string
+    idAccordion: string
+    label: string
+  }>
+>
 
 export default function Accordeon({ children, idSection, idAccordion, label }: AccordeonProps): ReactElement {
   const [isToggle, setIsToggle] = useState(false)
@@ -37,11 +39,7 @@ export default function Accordeon({ children, idSection, idAccordion, label }: A
           type="button"
         >
           {label}
-          <svg
-            aria-hidden
-            className="svg-icon svg-angle-down"
-            focusable="false"
-          >
+          <svg aria-hidden className="svg-icon svg-angle-down" focusable="false">
             <use xlinkHref="/svg-icons/icon-sprite.svg#angle-down" />
           </svg>
         </button>

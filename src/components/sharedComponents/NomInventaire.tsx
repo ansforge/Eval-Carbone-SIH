@@ -19,9 +19,7 @@ export default function NomInventaire({
 }: NomInventaireProps): ReactElement {
   return (
     <div className={`form-group text-left${isInvalid ? ' is-invalid' : ''}`}>
-      <label htmlFor="nouveauNomInventaire">
-        {`Nom de l’inventaire ${hasAsterisque ? '*' : ''} (minimum 4 caractères)`}
-      </label>
+      <label htmlFor="nouveauNomInventaire">{`Nom de l’inventaire ${hasAsterisque ? '*' : ''} (minimum 4 caractères)`}</label>
       <InfoBulle label="Le nom de l’inventaire permet de différencier facilement les différents inventaires au sein d’une organisation et peut être composé de plusieurs éléments (nom de l’entité, référence temporelle)." />
       <input
         aria-describedby={isInvalid ? 'formInputError-error' : ''}
@@ -34,21 +32,12 @@ export default function NomInventaire({
         type="text"
         value={nouveauNomInventaire}
       />
-      {
-        isInvalid ? (
-          <p
-            className="description"
-            id="formInputError-error"
-          >
-            Cet inventaire existe déjà. Modifiez le nom de l’inventaire pour continuer.
-          </p>
-        ) : null
-      }
-      <input
-        name="nomEtablissement"
-        type="hidden"
-        value={nomEtablissement}
-      />
+      {isInvalid ? (
+        <p className="description" id="formInputError-error">
+          Cet inventaire existe déjà. Modifiez le nom de l’inventaire pour continuer.
+        </p>
+      ) : null}
+      <input name="nomEtablissement" type="hidden" value={nomEtablissement} />
     </div>
   )
 }
