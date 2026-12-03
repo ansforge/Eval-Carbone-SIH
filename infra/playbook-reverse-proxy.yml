@@ -1,4 +1,0 @@
-- hosts: evalcarbone
-  become: true
-  roles:
-    - reverse-proxy

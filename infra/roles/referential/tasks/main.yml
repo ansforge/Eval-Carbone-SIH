@@ -1,9 +1,0 @@
-- name: Copy data
-  copy:
-    src: ../files
-    dest: .
-
-- name: Install referentials
-  shell: bash load_referentiels_prod.sh
-  args:
-    chdir: files

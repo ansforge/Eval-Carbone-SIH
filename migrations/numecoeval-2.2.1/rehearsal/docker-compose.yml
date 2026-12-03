@@ -1,13 +1,16 @@
 # Local copy of the NumEcoEval prod DB, to rehearse the 1.3.0 → 2.2.1 migration on real data.
 # How to use it: ../README.md, section "Répétition locale".
 # ⚠️ Prod data: dump/ is gitignored, migrations/ is dockerignored, every port binds 127.0.0.1 only.
-# Same services as local dev (infra/roles/backend/files/docker-compose.yml), values from the root .env.example:
+# Same services as local dev (root docker-compose.yml, its host ports reset below), values from the root .env.example:
 # export COMPOSE_ENV_FILES=../../../.env.example before any docker compose command.
+# The port isolation relies on !reset/!override: `docker compose --profile numecoeval config` must show
+# host_ip 127.0.0.1 on every published port before the first `up`.
 name: numecoeval-prod-check
 
 x-rehearsal: &rehearsal
   container_name: !reset null # the dev stack's fixed names would collide
   restart: "no"
+  ports: !reset [] # the dev stack publishes on every interface; prod data must not
 
 x-numecoeval: &numecoeval
   <<: *rehearsal
@@ -18,13 +21,13 @@ x-numecoeval: &numecoeval
 
 services:
   postgresdb:
-    extends: { file: ../../../infra/roles/backend/files/docker-compose.yml, service: postgresdb }
+    extends: { file: ../../../docker-compose.yml, service: postgresdb }
     <<: *rehearsal
     volumes:
       - ./dump:/dump:ro
       - ../scripts:/migrations:ro
       - ./restore.sh:/docker-entrypoint-initdb.d/restore.sh:ro
-    ports: ["127.0.0.1:5433:5432"]
+    ports: !override ["127.0.0.1:5433:5432"]
     healthcheck:
       # -h: the init-time server listens on the socket only, so this stays red until the restore ends
       test: pg_isready -h 127.0.0.1 -U $POSTGRES_USER
@@ -32,7 +35,6 @@ services:
 
   pgweb:
     image: sosedoff/pgweb:0.16.2
-    networks: [eval-carbone]
     environment:
       PGWEB_DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgresdb:5432/postgres?sslmode=disable
     ports: ["127.0.0.1:8081:8081"]
@@ -41,34 +43,31 @@ services:
 
   # NumEcoEval 2.2.1 — only with --profile numecoeval: their schema.sql runs at startup, after 1-before-upgrade.sql
   zookeeper:
-    extends: { file: ../../../infra/roles/backend/files/docker-compose.yml, service: zookeeper }
+    extends: { file: ../../../docker-compose.yml, service: zookeeper }
     <<: *numecoeval
 
   kafka:
-    extends: { file: ../../../infra/roles/backend/files/docker-compose.yml, service: kafka }
+    extends: { file: ../../../docker-compose.yml, service: kafka }
     <<: *numecoeval
 
   api-rest-referentiels:
-    extends: { file: ../../../infra/roles/backend/files/docker-compose.yml, service: api-rest-referentiels }
+    extends: { file: ../../../docker-compose.yml, service: api-rest-referentiels }
     <<: *numecoeval
-    ports: ["127.0.0.1:18080:8080"]
+    ports: !override ["127.0.0.1:18080:8080"]
 
   api-rest-expositiondonneesentrees:
-    extends: { file: ../../../infra/roles/backend/files/docker-compose.yml, service: api-rest-expositiondonneesentrees }
+    extends: { file: ../../../docker-compose.yml, service: api-rest-expositiondonneesentrees }
     <<: *numecoeval
-    ports: ["127.0.0.1:18081:8080"]
+    ports: !override ["127.0.0.1:18081:8080"]
 
   api-event-donneesentrees:
-    extends: { file: ../../../infra/roles/backend/files/docker-compose.yml, service: api-event-donneesentrees }
+    extends: { file: ../../../docker-compose.yml, service: api-event-donneesentrees }
     <<: *numecoeval
 
   api-event-calculs:
-    extends: { file: ../../../infra/roles/backend/files/docker-compose.yml, service: api-event-calculs }
+    extends: { file: ../../../docker-compose.yml, service: api-event-calculs }
     <<: *numecoeval
-    ports: ["127.0.0.1:18085:8080"]
-
-networks:
-  eval-carbone:
+    ports: !override ["127.0.0.1:18085:8080"]
 
 volumes:
   numecoeval_zookeeper_data:

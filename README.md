@@ -24,40 +24,15 @@ Les scripts d'installation des dépendances ne s'exécutent pas : pnpm les bloqu
 - [Swagger api-rest-expositiondonneesentrees](http://localhost:18081/swagger-ui/index.html)
 - [Swagger api-event-calculs](http://localhost:18085/swagger-ui/index.html)
 
-## Installation OVH
+## Déploiement
 
-> Demander à Nathalie Baudiniere pour avoir accès à la VM OVH, il faudra donner une clé SSH publique.
+Chaque push sur `main` publie l'image `ghcr.io/ansforge/eval-carbone-sih:<sha court>` (`.github/workflows/ci.yml`).
+Le déploiement sur Kubernetes passe par le [chart Helm](https://gitlab.esante.gouv.fr/ans/deploiement/helmchart/eval-carbone-helm-chart) : le tag déployé est `frontend.image.tag` dans ses fichiers de valeurs (`values.yaml`, et `values-dev.yaml` qui le surcharge), ArgoCD synchronise la branche `deploy/3az`.
 
-Pour se connecter sur la VM OVH :
+Les variables d'environnement du frontend se règlent dans ce chart :
 
-- `ssh ubuntu@eval-carbone-sih.esante.gouv.fr`
-
-## Procédure de secours pour relancer les conteneurs
-
-En étant connecté sur la VM OVH avec `ssh`, il suffit de lancer les commandes suivantes :
-
-```shell
-# se placer dans le bon répertoire
-cd /home/ubuntu/
-
-# relancer le reverse proxy (nginx)
-docker compose --file docker-compose-reverse-proxy.yml up -d --force-recreate
-
-# relancer les conteneurs du front NumEcoEval
-docker compose --file docker-compose-front.yml --env-file .env.prod --env-file .env.version up -d --force-recreate
-
-# relancer les conteneurs du backend NumEcoEval
-docker compose --env-file .env.prod --env-file .env.version up -d --force-recreate
-```
-
-## Debugger Next-Auth
-
-Pour débugger Next-Auth, il faut ajouter modifier la variable d'environnement `NODE_ENV` avec une valeur `development` dans le fichier `.env.prod` et relancer les conteneurs.
-
-## Certificats non vérifiés
-
-Pour indiquer à NodeJS de ne pas vérifier les certificats, il faut ajouter la variable d'environnement `NODE_TLS_REJECT_UNAUTHORIZED=0` dans le fichier `.env.prod` et relancer les conteneurs.
-Cette variable permet d'indiquer à NodeJS de ne pas vérifier les certificats SSL lors des appels API.
+- Debugger Next-Auth : passer `frontend.env.NODE_ENV` à `development`.
+- Certificats non vérifiés : le chart positionne `NODE_TLS_REJECT_UNAUTHORIZED=0`, NodeJS ne vérifie donc pas les certificats SSL lors des appels API.
 
 ### Schéma de la production
 
@@ -67,9 +42,9 @@ title EvalCarbone SIH
 
 Person(dsi, "DSI hospitalier")
 
-Boundary(ovh, "VM OVH") {
-  Boundary(reverse-proxy, "Reverse proxy") {
-    Container(reverse-proxy, "Reverse proxy", "Nginx")
+Boundary(kube, "Cluster Kubernetes") {
+  Boundary(ingress, "Ingress") {
+    Container(ingress, "Ingress")
   }
 
   Boundary(eval-carbone-sih, "EvalCarbone SIH") {
@@ -77,7 +52,6 @@ Boundary(ovh, "VM OVH") {
   }
 
   Boundary(num-eco-eval, "NumEcoEval") {
-    ContainerDb(db, "Database", "PostgreSQL")
     Container(expositiondonneesentrees, "api-rest-expositiondonneesentrees", "Java")
     Container(referentiels, "api-rest-referentiels", "Java")
     Container(donneesentrees, "api-event-donneesentrees", "Java")
@@ -87,14 +61,16 @@ Boundary(ovh, "VM OVH") {
   }
 }
 
-BiRel(dsi, reverse-proxy, "")
+ContainerDb(db, "Database", "PostgreSQL", "Hors chart Helm")
+
+BiRel(dsi, ingress, "")
 
 BiRel(kafka, zookeeper, "")
 
 Rel(expositiondonneesentrees, db, "write")
 
 BiRel(front, db, "write and read")
-BiRel(reverse-proxy, front, "")
+BiRel(ingress, front, "")
 Rel(front, expositiondonneesentrees, "use", "Lancer le calcul et ajouter les équipements physiques")
 ```
 
@@ -106,6 +82,8 @@ Plage est le service d'authentification.
 - [Documentation technique](https://atih.atlassian.net/wiki/external/YjE4MTQzOGU0YTNmNDFjNDg3MDcxMjY4NThkMzYzNGE)
 
 ## Les référentiels
+
+Les CSV de `referentiels/` ne servent qu'au local (`pnpm load_referentiels`). En prod, les référentiels se mettent à jour depuis la page d'admin `/modifier-un-referentiel`.
 
 A savoir lors d'une mise à jour des référentiels au format CSV :
 
@@ -120,4 +98,4 @@ A savoir lors d'une mise à jour des référentiels au format CSV :
   - il se peut que la base de données aura changé donc il faudra réécrire le front
 - Idéalement, il faudrait utiliser le SaaS du Ministère de la Transition Ecologique (qui n'est pas encore en ligne à ce jour) et retirer la brique NumEcoEval mais voir le point numéro 1
 - Avoir un système de monitoring de la base de données pour pouvoir la mettre à l'échelle s'il y a trop de données et pourrait faire ralentir l'application à long terme
-- La base de données doit avoir un système de sauvegarde régulier au cas où la VM d'OVH doit être reconstruite
+- La base de données doit avoir un système de sauvegarde régulier
