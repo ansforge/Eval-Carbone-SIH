@@ -28,7 +28,8 @@ model modeleModel {
   nom String @map("modele")
   quantite Float
   type String
-  tauxUtilisation Float @map("taux_utilisation")
+  // NumEcoEval enregistre NULL quand le taux reçu n'est pas un nombre entre 0 et 1
+  tauxUtilisation Float? @map("taux_utilisation")
 
   @@map("en_equipement_physique")
 }
@@ -39,7 +40,8 @@ model indicateurImpactEquipementModel {
   etapeAcv String @map("etapeacv")
   critere String
   statutIndicateur String @map("statut_indicateur")
-  impactUnitaire Float @map("impact_unitaire")
+  // NULL quand statutIndicateur vaut 'ERREUR'
+  impactUnitaire Float? @map("impact_unitaire")
   typeEquipement String @map("type_equipement")
   nomEtablissement String @map("nom_organisation")
 

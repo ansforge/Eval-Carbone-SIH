@@ -81,6 +81,7 @@ export default function Modele({ id, ligneModele, modifierUnModele, nomEquipemen
           min={1}
           name={`heure-${id}`}
           onChange={modifierUneValeurDuModele('heureUtilisation')}
+          required={true}
           type="number"
           value={ligneModele.heureUtilisation}
         />

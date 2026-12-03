@@ -35,8 +35,9 @@ export enum EtapesAcv {
   finDeVie = 'FIN_DE_VIE',
 }
 
-export function convertirLeTauxUtilisationEnHeureUtilisation(tauxUtilisation: number): number {
-  return Math.round(tauxUtilisation * 24)
+export function convertirLeTauxUtilisationEnHeureUtilisation(tauxUtilisation: number | null): number {
+  // Sans taux, NumEcoEval calcule à 100 % d'utilisation
+  return Math.round((tauxUtilisation ?? 1) * 24)
 }
 
 export function calculerLaDureeDeVie(dateAchat: Readonly<Date>): number {
@@ -84,26 +85,27 @@ export function indicateursImpactsEquipementsPresenter(
   for (const indicateurImpactEquipementModel of indicateursImpactsEquipementsModel) {
     const critere = indicateurImpactEquipementModel.critere as Criteres
     const etapeacv = indicateurImpactEquipementModel.etapeAcv as EtapesAcv
+    const impact = indicateurImpactEquipementModel.impactUnitaire ?? 0
 
     if (critere === Criteres.radiationIonisantes) {
-      radiationIonisantes += indicateurImpactEquipementModel.impactUnitaire
+      radiationIonisantes += impact
     } else if (critere === Criteres.epuisementDesRessources) {
-      epuisementDesRessources += indicateurImpactEquipementModel.impactUnitaire
+      epuisementDesRessources += impact
     } else if (critere === Criteres.emissionsDeParticulesFines) {
-      emissionsDeParticulesFines += indicateurImpactEquipementModel.impactUnitaire
+      emissionsDeParticulesFines += impact
     } else if (critere === Criteres.acidification) {
-      acidification += indicateurImpactEquipementModel.impactUnitaire
+      acidification += impact
     } else {
-      empreinteCarbone += indicateurImpactEquipementModel.impactUnitaire / 1000
+      empreinteCarbone += impact / 1000
 
       if (etapeacv === EtapesAcv.fabrication) {
-        fabrication += indicateurImpactEquipementModel.impactUnitaire / 1000
+        fabrication += impact / 1000
       } else if (etapeacv === EtapesAcv.distribution) {
-        distribution += indicateurImpactEquipementModel.impactUnitaire / 1000
+        distribution += impact / 1000
       } else if (etapeacv === EtapesAcv.utilisation) {
-        utilisation += indicateurImpactEquipementModel.impactUnitaire / 1000
+        utilisation += impact / 1000
       } else {
-        finDeVie += indicateurImpactEquipementModel.impactUnitaire / 1000
+        finDeVie += impact / 1000
       }
     }
   }

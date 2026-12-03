@@ -40,6 +40,22 @@ describe('page inventaires', () => {
       const titre = screen.getByRole('heading', { level: 2, name: 'Renseigner les équipements' })
       expect(titre).toBeInTheDocument()
     })
+
+    it('quand j’affiche la page alors les heures d’utilisation sont obligatoires', async () => {
+      // GIVEN
+      jeSuisUnUtilisateur()
+
+      vi.stubGlobal('Date', FrozenDate)
+      vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
+
+      // WHEN
+      renderComponent(await PageInventaire(queryParams()))
+
+      // THEN
+      const champHeure = screen.getByLabelText('Heures d’utilisation par jour')
+      expect(champHeure).toBeRequired()
+    })
   })
 
   it('quand il n’y a pas le nom d’inventaire dans l’URL alors je n’y ai pas accès', async () => {
