@@ -11,9 +11,7 @@ export default function NombreEquipement(): ReactElement {
 
   return (
     <>
-      <label htmlFor="nombreEquipement">
-        Nombre d’équipements en %
-      </label>
+      <label htmlFor="nombreEquipement">Nombre d’équipements en %</label>
       <InfoBulle label="Par exemple, en inscrivant le chiffre 10, chaque équipement verra son nombre augmenter de 10 %." />
       <input
         aria-describedby="nombreEquipementDescription"
@@ -26,10 +24,7 @@ export default function NombreEquipement(): ReactElement {
         type="number"
         value={nombreEquipement}
       />
-      <p
-        className="description mb-2"
-        id="nombreEquipementDescription"
-      >
+      <p className="description mb-2" id="nombreEquipementDescription">
         Valeur limitée de -100 % à 100 %
       </p>
     </>

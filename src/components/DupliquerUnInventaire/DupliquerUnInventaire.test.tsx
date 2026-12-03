@@ -71,9 +71,7 @@ describe('page créer une simulation', () => {
       // GIVEN
       jeSuisUnUtilisateur()
 
-      vi.spyOn(navigation, 'useRouter')
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
+      vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
       vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockResolvedValueOnce(false)
       vi.spyOn(repositoryInventaires, 'dupliquerUnInventaireRepository').mockResolvedValueOnce()
 
@@ -88,7 +86,11 @@ describe('page créer une simulation', () => {
 
       // THEN
       await waitFor(() => {
-        expect(repositoryInventaires.dupliquerUnInventaireRepository).toHaveBeenCalledWith('Hopital de Paris$$00000001K', 'Centre hospitalier', 'nom inventaire correct')
+        expect(repositoryInventaires.dupliquerUnInventaireRepository).toHaveBeenCalledWith(
+          'Hopital de Paris$$00000001K',
+          'Centre hospitalier',
+          'nom inventaire correct',
+        )
       })
       expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith('/inventaires')
       expect(spyNextNavigation.useRouter.refresh).toHaveBeenCalledWith()

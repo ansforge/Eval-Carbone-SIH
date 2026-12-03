@@ -3,14 +3,7 @@ import { Chart, CategoryScale, LinearScale, BarElement, Tooltip, Legend, ArcElem
 import { IndicateurImpactEquipementSomme } from '../../presenters/indicateursClesPresenter'
 import { EtapesAcv, mettreEnBasDeCasse } from '../../presenters/sharedPresenter'
 
-Chart.register(
-  ArcElement,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Tooltip,
-  Legend
-)
+Chart.register(ArcElement, CategoryScale, LinearScale, BarElement, Tooltip, Legend)
 
 const colors = [
   'rgba(22, 91, 170, 1)',
@@ -64,34 +57,26 @@ export const optionsCamembert: ChartOptions<'pie'> = {
 }
 
 const filtrerParEtapeAcv =
-  (etapeAcv: EtapesAcv) =>
-    (indicateurImpactEquipementSomme: IndicateurImpactEquipementSomme): boolean =>
-      indicateurImpactEquipementSomme.etapeAcv === etapeAcv
+  (etapeAcv: `${EtapesAcv}`) =>
+  (indicateurImpactEquipementSomme: IndicateurImpactEquipementSomme): boolean =>
+    indicateurImpactEquipementSomme.etapeAcv === etapeAcv
 
 const filtrerParTypeEquipement =
   (typeEquipement: string) =>
-    (indicateurImpactEquipementSomme: IndicateurImpactEquipementSomme): boolean =>
-      indicateurImpactEquipementSomme.typeEquipement === typeEquipement
-
-const cumulerParImpact = (impactAccumule: Array<number>, indicateurImpactEquipementSomme: IndicateurImpactEquipementSomme): Array<number> => {
-  impactAccumule.push(indicateurImpactEquipementSomme.impact)
-  return impactAccumule
-}
+  (indicateurImpactEquipementSomme: IndicateurImpactEquipementSomme): boolean =>
+    indicateurImpactEquipementSomme.typeEquipement === typeEquipement
 
 export function donneesParTypeEquipement(indicateursImpactsEquipementsSommes: ReadonlyArray<IndicateurImpactEquipementSomme>): ChartData<'bar'> {
-  const nomTypesEquipement = indicateursImpactsEquipementsSommes.reduce(
-    (quantiteAccumulee, indicateurImpactEquipementSomme): Set<string> => {
-      return quantiteAccumulee.add(indicateurImpactEquipementSomme.typeEquipement + ` (${indicateurImpactEquipementSomme.quantite})`)
-    },
-    new Set<string>()
-  )
+  const nomTypesEquipement = indicateursImpactsEquipementsSommes.reduce((quantiteAccumulee, indicateurImpactEquipementSomme): Set<string> => {
+    return quantiteAccumulee.add(indicateurImpactEquipementSomme.typeEquipement + ` (${indicateurImpactEquipementSomme.quantite})`)
+  }, new Set<string>())
 
   const impactsParCycleDeVie = Object.values(EtapesAcv).map((etapeAcv, index): ChartDataset<'bar', Array<number | [number, number] | null>> => {
     return {
       backgroundColor: colors[index],
       data: indicateursImpactsEquipementsSommes
         .filter(filtrerParEtapeAcv(etapeAcv))
-        .reduce(cumulerParImpact, Array<number>()),
+        .map((indicateurImpactEquipementSomme): number => indicateurImpactEquipementSomme.impact),
       label: mettreEnBasDeCasse(etapeAcv),
     }
   })
@@ -102,13 +87,13 @@ export function donneesParTypeEquipement(indicateursImpactsEquipementsSommes: Re
   }
 }
 
-export function donneesParCycleDeVie(indicateursImpactsEquipementsSommes: ReadonlyArray<IndicateurImpactEquipementSomme>, referentielsTypesEquipements: ReadonlyArray<string>): ChartData<'bar'> {
-  const etapesAcv = indicateursImpactsEquipementsSommes.reduce(
-    (quantiteAccumulee, indicateurImpactEquipementSomme): Set<string> => {
-      return quantiteAccumulee.add(mettreEnBasDeCasse(indicateurImpactEquipementSomme.etapeAcv))
-    },
-    new Set<string>()
-  )
+export function donneesParCycleDeVie(
+  indicateursImpactsEquipementsSommes: ReadonlyArray<IndicateurImpactEquipementSomme>,
+  referentielsTypesEquipements: ReadonlyArray<string>,
+): ChartData<'bar'> {
+  const etapesAcv = indicateursImpactsEquipementsSommes.reduce((quantiteAccumulee, indicateurImpactEquipementSomme): Set<string> => {
+    return quantiteAccumulee.add(mettreEnBasDeCasse(indicateurImpactEquipementSomme.etapeAcv))
+  }, new Set<string>())
 
   const impactsParTypeEquipement = referentielsTypesEquipements
     .map((referentielTypeEquipement, index): ChartDataset<'bar', Array<number | [number, number] | null>> => {
@@ -118,7 +103,7 @@ export function donneesParCycleDeVie(indicateursImpactsEquipementsSommes: Readon
         backgroundColor: colors[index],
         data: indicateursImpactsEquipementsSommes
           .filter(filtrerParTypeEquipement(referentielTypeEquipement))
-          .reduce(cumulerParImpact, Array<number>()),
+          .map((indicateurImpactEquipementSomme): number => indicateurImpactEquipementSomme.impact),
         label: referentielTypeEquipement + ` (${quantite})`,
       }
     })
@@ -133,21 +118,18 @@ export function donneesParCycleDeVie(indicateursImpactsEquipementsSommes: Readon
 export function donneesRepartitionParTypeEquipement(
   indicateursImpactsEquipementsSommes: ReadonlyArray<IndicateurImpactEquipementSomme>,
   referentielsTypesEquipements: ReadonlyArray<string>,
-  etapeAcv: EtapesAcv
+  etapeAcv: EtapesAcv,
 ): ChartData<'pie'> {
-  const nomTypesEquipement = indicateursImpactsEquipementsSommes.reduce(
-    (quantiteAccumulee, indicateurImpactEquipementSomme): Set<string> => {
-      return quantiteAccumulee.add(indicateurImpactEquipementSomme.typeEquipement + ` (${indicateurImpactEquipementSomme.quantite})`)
-    },
-    new Set<string>()
-  )
+  const nomTypesEquipement = indicateursImpactsEquipementsSommes.reduce((quantiteAccumulee, indicateurImpactEquipementSomme): Set<string> => {
+    return quantiteAccumulee.add(indicateurImpactEquipementSomme.typeEquipement + ` (${indicateurImpactEquipementSomme.quantite})`)
+  }, new Set<string>())
 
   const impactsParTypeEquipement = referentielsTypesEquipements
     .map((referentielTypeEquipement): ReadonlyArray<number> => {
       return indicateursImpactsEquipementsSommes
         .filter(filtrerParTypeEquipement(referentielTypeEquipement))
         .filter(filtrerParEtapeAcv(etapeAcv))
-        .reduce(cumulerParImpact, Array<number>())
+        .map((indicateurImpactEquipementSomme): number => indicateurImpactEquipementSomme.impact)
     })
     .filter((data): boolean => data.length !== 0)
 

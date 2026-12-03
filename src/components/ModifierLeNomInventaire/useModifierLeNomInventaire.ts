@@ -1,9 +1,9 @@
 import { useRouter } from 'next/navigation'
 import { ChangeEvent, SubmitEvent } from 'react'
 
-import { modifierLeNomInventaireAction } from './action'
 import { isLeNomInventaireExisteAction } from '../sharedComponents/action'
 import { useModifierNouveauNomInventaire } from '../sharedComponents/useModifierNouveauNomInventaire'
+import { modifierLeNomInventaireAction } from './action'
 
 type UseModifierLeNomInventaire = Readonly<{
   isDisabled: boolean
@@ -51,5 +51,3 @@ export function useModifierLeNomInventaire(ancienNomInventaire: string): UseModi
     nouveauNomInventaire: state.nouveauNomInventaire,
   }
 }
-
-

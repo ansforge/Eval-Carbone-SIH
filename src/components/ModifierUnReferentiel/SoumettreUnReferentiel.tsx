@@ -8,10 +8,7 @@ type ModaleModifierUnReferentielProps = Readonly<{
   validerLeformulaire: () => void
 }>
 
-export default function SoumettreUnReferentiel({
-  isDisabled,
-  validerLeformulaire,
-}: ModaleModifierUnReferentielProps): ReactElement {
+export default function SoumettreUnReferentiel({ isDisabled, validerLeformulaire }: ModaleModifierUnReferentielProps): ReactElement {
   const { fermerLaModale, isOpen, ouvrirLaModale } = useModale()
 
   const validerLaModale = () => {
@@ -21,20 +18,10 @@ export default function SoumettreUnReferentiel({
 
   return (
     <>
-      <button
-        className="btn btn--plain btn--primary"
-        disabled={isDisabled}
-        onClick={ouvrirLaModale}
-        type="button"
-      >
+      <button className="btn btn--plain btn--primary" disabled={isDisabled} onClick={ouvrirLaModale} type="button">
         Modifier
       </button>
-      <Modale
-        fermerLaModale={fermerLaModale}
-        isOpen={isOpen}
-        titre={'Modifier un référentiel'}
-        validerLaModale={validerLaModale}
-      >
+      <Modale fermerLaModale={fermerLaModale} isOpen={isOpen} titre={'Modifier un référentiel'} validerLaModale={validerLaModale}>
         <p>
           Si vous modifiez le référentiel, il sera définitivement remplacé et deviendra inaccessible. Veillez à conserver une copie du référentiel d’origine.
         </p>

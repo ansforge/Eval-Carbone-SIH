@@ -12,14 +12,8 @@ export default async function Layout({ children }: PropsWithChildren): Promise<R
     <>
       <AccesRapide />
       <EnTete profil={await getProfilAtih()} />
-      <main
-        className="main pt-4"
-        id="main"
-        tabIndex={-1}
-      >
-        <div className="container">
-          {children}
-        </div>
+      <main className="main pt-4" id="main" tabIndex={-1}>
+        <div className="container">{children}</div>
       </main>
       <PiedDePage />
     </>

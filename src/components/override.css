@@ -68,7 +68,7 @@ body:has(.modale[open]) {
 }
 
 .header-principal__nav .nav-lvl--1 > .nav-item > .nav-link {
-  border-bottom: .3rem solid transparent;
+  border-bottom: 0.3rem solid transparent;
 }
 
 .header-principal__nav .nav-lvl--1 > li {

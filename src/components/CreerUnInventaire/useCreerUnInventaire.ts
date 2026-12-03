@@ -48,5 +48,3 @@ export function useCreerUnInventaire(): UseCreerUnInventaire {
     nouveauNomInventaire: state.nouveauNomInventaire,
   }
 }
-
-

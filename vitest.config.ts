@@ -15,12 +15,7 @@ export default defineConfig({
         'src/components/MentionsLegales',
         'src/components/NousContacter',
       ],
-      include: [
-        'src/app/(connecte)/**/*',
-        'src/app/(deconnecte)/**/*',
-        'src/components/**/*',
-        'src/presenters/**/*',
-      ],
+      include: ['src/app/(connecte)/**/*', 'src/app/(deconnecte)/**/*', 'src/components/**/*', 'src/presenters/**/*'],
       provider: 'istanbul',
       skipFull: true,
     },

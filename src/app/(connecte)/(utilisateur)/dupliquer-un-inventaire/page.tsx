@@ -12,9 +12,11 @@ export const metadata: Metadata = {
 }
 
 type PageProps = Readonly<{
-  searchParams: Promise<Readonly<{
-    nomInventaire?: string
-  }>>
+  searchParams: Promise<
+    Readonly<{
+      nomInventaire?: string
+    }>
+  >
 }>
 
 export default async function PageDupliquerUnInventaire({ searchParams: searchParamsPromise }: PageProps): Promise<ReactElement> {
@@ -32,10 +34,7 @@ export default async function PageDupliquerUnInventaire({ searchParams: searchPa
   return (
     <>
       <Breadcrumb label={title} />
-      <DupliquerUnInventaire
-        ancienNomInventaire={searchParams.nomInventaire}
-        nomEtablissement={profil.nomEtablissement}
-      />
+      <DupliquerUnInventaire ancienNomInventaire={searchParams.nomInventaire} nomEtablissement={profil.nomEtablissement} />
     </>
   )
 }

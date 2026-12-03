@@ -12,11 +12,7 @@ export default function Connexion({ providers, styleDuBouton }: ConnexionProps):
   const classe = styleDuBouton === 'bouton' ? 'btn btn--plain btn--primary' : 'nav-link'
 
   return (
-    <button
-      className={classe}
-      onClick={async () => signIn(providers.pasrel.id)}
-      type="button"
-    >
+    <button className={classe} onClick={() => void signIn(providers.pasrel.id)} type="button">
       Se connecter
     </button>
   )

@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 
-import AccesRapide from './AccesRapide'
 import { renderComponent } from '../../testShared'
+import AccesRapide from './AccesRapide'
 
 describe('composant accès rapide', () => {
   it('quand j’affiche n’importe quel écran alors j’affiche le menu d’accès rapide pour des raisons d’accessibilité', () => {

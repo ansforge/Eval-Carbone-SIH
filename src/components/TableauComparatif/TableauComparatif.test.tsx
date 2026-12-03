@@ -14,9 +14,7 @@ describe('page tableau comparatif', () => {
       vi.spyOn(repositoryIndicateurs, 'recupererLesIndicateursImpactsEquipementsRepository')
         .mockResolvedValueOnce([indicateurImpactEquipementModelFactory()])
         .mockResolvedValueOnce([indicateurImpactEquipementModelFactory()])
-      vi.spyOn(repositoryModeles, 'recupererLesModelesRepository')
-        .mockResolvedValueOnce([modeleModelFactory()])
-        .mockResolvedValueOnce([modeleModelFactory()])
+      vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()]).mockResolvedValueOnce([modeleModelFactory()])
 
       // WHEN
       renderComponent(await PageTableauComparatif(queryParams()))

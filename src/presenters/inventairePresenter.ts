@@ -1,9 +1,14 @@
-import { modeleModel } from '@prisma/client'
-
-import { StatutsInventaire, calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais, genererUnIdentifiantUnique } from './sharedPresenter'
 import { SearchParams } from '../app/(connecte)/(both)/inventaire/page'
 import { ModeleReducer } from '../components/Inventaire/useEquipement'
+import { modeleModel } from '../generated/prisma/client'
 import { ReferentielTypeEquipementModel } from '../repositories/typesEquipementsRepository'
+import {
+  StatutsInventaire,
+  calculerLaDureeDeVie,
+  convertirLeTauxUtilisationEnHeureUtilisation,
+  formaterLaDateEnFrancais,
+  genererUnIdentifiantUnique,
+} from './sharedPresenter'
 
 export type EquipementAvecSesModelesPresenter = Readonly<{
   modeles: Array<ModeleReducer>
@@ -19,7 +24,7 @@ export type InventairePresenter = Readonly<{
 export function inventairePresenter(
   referentielsTypesEquipementsModel: ReadonlyArray<ReferentielTypeEquipementModel>,
   modelesModel: ReadonlyArray<modeleModel>,
-  searchParams: SearchParams
+  searchParams: SearchParams,
 ): InventairePresenter {
   const dateInventaire = modelesModel.length === 0 || searchParams.nouveauNomInventaire !== undefined ? new Date() : modelesModel[0].dateInventaire
 
@@ -27,30 +32,29 @@ export function inventairePresenter(
 
   const equipementsAvecSesModeles = referentielsTypesEquipementsModel.map((referentielTypeEquipementModel): EquipementAvecSesModelesPresenter => {
     return {
-      modeles: referentielTypeEquipementModel.modeles
-        .map((modele): ModeleReducer => {
-          let quantite = 0
-          let dureeDeVie = referentielTypeEquipementModel.dureeDeVie
-          let heureUtilisation = 24
-          const equipementsModelFiltre = modelesModel.filter((modeleModel): boolean => modeleModel.nom === modele.relationModeles.nom)
+      modeles: referentielTypeEquipementModel.modeles.map((modele): ModeleReducer => {
+        let quantite = 0
+        let dureeDeVie = referentielTypeEquipementModel.dureeDeVie
+        let heureUtilisation = 24
+        const equipementsModelFiltre = modelesModel.filter((modeleModel): boolean => modeleModel.nom === modele.relationModeles.nom)
 
-          if (equipementsModelFiltre.length > 0) {
-            quantite = modifierQuantite(equipementsModelFiltre[0].quantite, searchParams.nombreEquipement)
-            dureeDeVie = modifierDureeDeVie(calculerLaDureeDeVie(equipementsModelFiltre[0].dateAchat), searchParams.dureeDeVie)
-            heureUtilisation = modifierHeureUtilisation(
-              convertirLeTauxUtilisationEnHeureUtilisation(equipementsModelFiltre[0].tauxUtilisation),
-              searchParams.heureUtilisation
-            )
-          }
+        if (equipementsModelFiltre.length > 0) {
+          quantite = modifierQuantite(equipementsModelFiltre[0].quantite, searchParams.nombreEquipement)
+          dureeDeVie = modifierDureeDeVie(calculerLaDureeDeVie(equipementsModelFiltre[0].dateAchat), searchParams.dureeDeVie)
+          heureUtilisation = modifierHeureUtilisation(
+            convertirLeTauxUtilisationEnHeureUtilisation(equipementsModelFiltre[0].tauxUtilisation),
+            searchParams.heureUtilisation,
+          )
+        }
 
-          return {
-            dureeDeVie,
-            heureUtilisation,
-            id: genererUnIdentifiantUnique(),
-            nomModele: modele.relationModeles.nom,
-            quantite,
-          }
-        }),
+        return {
+          dureeDeVie,
+          heureUtilisation,
+          id: genererUnIdentifiantUnique(),
+          nomModele: modele.relationModeles.nom,
+          quantite,
+        }
+      }),
       type: referentielTypeEquipementModel.type,
     }
   })
@@ -63,7 +67,7 @@ export function inventairePresenter(
 }
 
 function modifierQuantite(quantite: number, pourcentage?: string): number {
-  return pourcentage !== undefined ? Math.round(quantite + quantite * Number(pourcentage) / 100) : quantite
+  return pourcentage !== undefined ? Math.round(quantite + (quantite * Number(pourcentage)) / 100) : quantite
 }
 
 function modifierDureeDeVie(dureeDeVie: number, ajout?: string): number {

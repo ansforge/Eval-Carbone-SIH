@@ -1,9 +1,8 @@
-import { indicateurImpactEquipementModel } from '@prisma/client'
-
-import { EtapesAcv, IndicateursImpactsEquipements, formaterLaDateEnFrancais, indicateursImpactsEquipementsPresenter } from './sharedPresenter'
 import { ProfilAtih } from '../authentification'
+import { indicateurImpactEquipementModel } from '../generated/prisma/client'
 import { IndicateurImpactEquipementSommeModel } from '../repositories/indicateursRepository'
 import { ReferentielTypeEquipementModel } from '../repositories/typesEquipementsRepository'
+import { EtapesAcv, IndicateursImpactsEquipements, formaterLaDateEnFrancais, indicateursImpactsEquipementsPresenter } from './sharedPresenter'
 
 export type IndicateurImpactEquipementSomme = Readonly<{
   etapeAcv: `${EtapesAcv}`
@@ -24,13 +23,13 @@ export function indicateursClesPresenter(
   referentielsTypesEquipementsModel: ReadonlyArray<ReferentielTypeEquipementModel>,
   indicateursImpactsEquipementsSommesModel: ReadonlyArray<IndicateurImpactEquipementSommeModel>,
   indicateursImpactsEquipementsModel: ReadonlyArray<indicateurImpactEquipementModel>,
-  profil: ProfilAtih
+  profil: ProfilAtih,
 ): IndicateursClesPresenter {
   const dateInventaire = formaterLaDateEnFrancais(indicateursImpactsEquipementsModel[0].dateInventaire)
   const referentielsTypesEquipements = referentielsTypesEquipementsPresenter(referentielsTypesEquipementsModel)
   const indicateursImpactsEquipementsSommes = indicateursImpactsEquipementsSommesPresenter(
     indicateursImpactsEquipementsSommesModel,
-    referentielsTypesEquipements
+    referentielsTypesEquipements,
   )
   const indicateursImpactsEquipements = indicateursImpactsEquipementsPresenter(indicateursImpactsEquipementsModel)
 
@@ -45,7 +44,7 @@ export function indicateursClesPresenter(
 
 function indicateursImpactsEquipementsSommesPresenter(
   indicateursImpactsEquipementsSommesModel: ReadonlyArray<IndicateurImpactEquipementSommeModel>,
-  referentielsEquipements: ReadonlyArray<string>
+  referentielsEquipements: ReadonlyArray<string>,
 ): ReadonlyArray<IndicateurImpactEquipementSomme> {
   return indicateursImpactsEquipementsSommesModel
     .map((indicateurImpactEquipementSommeModel): IndicateurImpactEquipementSomme => {
@@ -68,12 +67,7 @@ function trierParTypeEquipementEtEtapeAcv(referentielsEquipements: ReadonlyArray
     let etapeAcvA = '0'
     let etapeAcvB = '0'
 
-    const cyclesDeVie = [
-      'FABRICATION',
-      'DISTRIBUTION',
-      'UTILISATION',
-      'FIN_DE_VIE',
-    ]
+    const cyclesDeVie = ['FABRICATION', 'DISTRIBUTION', 'UTILISATION', 'FIN_DE_VIE']
 
     for (let poids = 0; poids < referentielsEquipements.length; poids++) {
       if (a.typeEquipement === referentielsEquipements[poids]) {

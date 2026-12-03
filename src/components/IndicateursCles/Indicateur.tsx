@@ -17,12 +17,8 @@ export default function Indicateur({ coin, texteInfoBulle, titre, valeur, unite 
         {titre}
         <InfoBulle label={texteInfoBulle} />
       </h2>
-      <div className="h1 fw-bold">
-        {valeur}
-      </div>
-      <div>
-        {unite}
-      </div>
+      <div className="h1 fw-bold">{valeur}</div>
+      <div>{unite}</div>
     </section>
   )
 }

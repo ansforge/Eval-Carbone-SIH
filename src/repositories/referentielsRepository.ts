@@ -1,5 +1,4 @@
-import { correspondanceTypeEquipementModeleModel } from '@prisma/client'
-
+import { correspondanceTypeEquipementModeleModel } from '../generated/prisma/client'
 import prisma from './database'
 import { ApiError, ApiErrorJava, UnsupportedMediaTypeStatus } from './sharedRepository'
 
@@ -32,10 +31,10 @@ export async function modifierUnReferentielRepository(formData: FormData): Promi
 
     if (!responseCalculs.ok) {
       if (responseCalculs.status === UnsupportedMediaTypeStatus) {
-        const error = await responseCalculs.json() as ApiErrorJava
+        const error = (await responseCalculs.json()) as ApiErrorJava
         throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.detail}`)
       } else {
-        const error = await responseCalculs.json() as ApiError
+        const error = (await responseCalculs.json()) as ApiError
         throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.message}`)
       }
     }
@@ -43,7 +42,7 @@ export async function modifierUnReferentielRepository(formData: FormData): Promi
 }
 
 async function enregistrerCorrespondancesTypeEquipementRepository(
-  correspondancesTypeEquipement: Array<correspondanceTypeEquipementModeleModel>
+  correspondancesTypeEquipement: Array<correspondanceTypeEquipementModeleModel>,
 ): Promise<void> {
   if (correspondancesTypeEquipement.length === 0) return
 

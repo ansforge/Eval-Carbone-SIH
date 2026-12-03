@@ -69,30 +69,20 @@ export default function InfoBulle({ label }: InfoBulleProps): ReactElement {
         ref={declencheur}
         type="button"
       >
-        <svg
-          aria-hidden
-          className="svg-icon svg-question-circle"
-          focusable="false"
-        >
+        <svg aria-hidden className="svg-icon svg-question-circle" focusable="false">
           <use xlinkHref="/svg-icons/icon-sprite.svg#question-circle" />
         </svg>
-        <span className="sr-only">
-          Aide
-        </span>
+        <span className="sr-only">Aide</span>
       </button>
-      {isMonte ? createPortal(
-        // Always in the DOM, hidden while closed: aria-describedby then resolves as soon as the button gets focus.
-        <span
-          className="infobulle"
-          hidden={!isVisible}
-          id={id}
-          role="tooltip"
-          style={position ?? undefined}
-        >
-          {label}
-        </span>,
-        document.body
-      ) : null}
+      {isMonte
+        ? createPortal(
+            // Always in the DOM, hidden while closed: aria-describedby then resolves as soon as the button gets focus.
+            <span className="infobulle" hidden={!isVisible} id={id} role="tooltip" style={position ?? undefined}>
+              {label}
+            </span>,
+            document.body,
+          )
+        : null}
     </>
   )
 }

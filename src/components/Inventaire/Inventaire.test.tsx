@@ -31,7 +31,9 @@ describe('page inventaires', () => {
 
       vi.stubGlobal('Date', FrozenDate)
       vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()])
-      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
+        referentielTypeEquipementModelFactory(),
+      ])
 
       // WHEN
       renderComponent(await PageInventaire(queryParams()))
@@ -47,7 +49,9 @@ describe('page inventaires', () => {
 
       vi.stubGlobal('Date', FrozenDate)
       vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()])
-      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([referentielTypeEquipementModelFactory()])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
+        referentielTypeEquipementModelFactory(),
+      ])
 
       // WHEN
       renderComponent(await PageInventaire(queryParams()))

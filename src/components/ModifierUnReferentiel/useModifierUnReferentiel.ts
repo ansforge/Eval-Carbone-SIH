@@ -1,7 +1,7 @@
 import { ChangeEvent, SubmitEvent, useState } from 'react'
 
-import { modifierUnReferentielAction } from './action'
 import { tempsAlerte } from '../../configuration'
+import { modifierUnReferentielAction } from './action'
 
 type State = Readonly<{
   isDisabled: boolean

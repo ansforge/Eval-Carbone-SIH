@@ -14,17 +14,9 @@ export default function Page({ nombreDeResultat, pageCourante }: PageProps): Rea
   return pages.map((page): ReactElement => {
     if (pageCourante === page - 1) {
       return (
-        <li
-          aria-current="page"
-          className="page-item active"
-          key={page}
-        >
+        <li aria-current="page" className="page-item active" key={page}>
           <span className="page-link">
-            <span className="sr-only">
-              Page courante
-            </span>
-            {' '}
-            {page}
+            <span className="sr-only">Page courante</span> {page}
           </span>
         </li>
       )
@@ -40,11 +32,7 @@ export default function Page({ nombreDeResultat, pageCourante }: PageProps): Rea
               },
             }}
           >
-            <span className="sr-only">
-              Page
-            </span>
-            {' '}
-            {page}
+            <span className="sr-only">Page</span> {page}
           </Link>
         </li>
       )

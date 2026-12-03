@@ -1,7 +1,6 @@
-import { modeleModel } from '@prisma/client'
-
-import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais } from './sharedPresenter'
+import { modeleModel } from '../generated/prisma/client'
 import { ReferentielTypeEquipementModel } from '../repositories/typesEquipementsRepository'
+import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation, formaterLaDateEnFrancais } from './sharedPresenter'
 
 export type EquipementPresenter = Readonly<{
   dateInventaire: Readonly<Date>
@@ -21,7 +20,7 @@ export type ListeEquipementsPresenter = Readonly<{
 
 export function listeEquipementsPresenter(
   referentielsTypesEquipementsModel: ReadonlyArray<ReferentielTypeEquipementModel>,
-  modelesModel: ReadonlyArray<modeleModel>
+  modelesModel: ReadonlyArray<modeleModel>,
 ): ListeEquipementsPresenter {
   const equipements: ListeEquipementsPresenter['equipements'] = {}
 

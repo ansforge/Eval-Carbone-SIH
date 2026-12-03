@@ -116,9 +116,7 @@ describe('page créer une simulation', () => {
       // GIVEN
       jeSuisUnUtilisateur()
 
-      vi.spyOn(navigation, 'useRouter')
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
+      vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
       vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockResolvedValueOnce(false)
 
       renderComponent(await PageCreerUneSimulation(queryParams()))
@@ -138,7 +136,9 @@ describe('page créer une simulation', () => {
 
       // THEN
       await waitFor(() => {
-        expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith('http://localhost:3000/inventaire?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=Centre+hospitalier&nouveauNomInventaire=nom+inventaire+correct&nombreEquipement=10&dureeDeVie=10&heureUtilisation=10&statut=CALCUL%C3%89')
+        expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith(
+          'http://localhost:3000/inventaire?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=Centre+hospitalier&nouveauNomInventaire=nom+inventaire+correct&nombreEquipement=10&dureeDeVie=10&heureUtilisation=10&statut=CALCUL%C3%89',
+        )
       })
     })
   })

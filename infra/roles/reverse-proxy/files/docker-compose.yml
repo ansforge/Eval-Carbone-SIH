@@ -17,10 +17,10 @@ services:
       - ./eval-carbone-sih.esante.gouv.fr.key:/etc/nginx/certs/eval-carbone-sih.esante.gouv.fr.key
     restart: unless-stopped
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "100m"
-        max-file: "5"
+        max-size: '100m'
+        max-file: '5'
 
 networks:
   eval-carbone:

@@ -15,20 +15,11 @@ export default function ActionSupprimer({ inventaire }: InventairesProps): React
 
   return (
     <>
-      <button
-        onClick={ouvrirLaModale}
-        type="button"
-      >
-        <svg
-          aria-hidden
-          className="svg-icon"
-          focusable="false"
-        >
+      <button onClick={ouvrirLaModale} type="button">
+        <svg aria-hidden className="svg-icon" focusable="false">
           <use xlinkHref="/svg-icons/icon-sprite.svg#trash" />
         </svg>
-        <span className="sr-only">
-          Supprimer l’inventaire
-        </span>
+        <span className="sr-only">Supprimer l’inventaire</span>
       </button>
       <SupprimerUnInventaire
         fermerLaModale={fermerLaModale}

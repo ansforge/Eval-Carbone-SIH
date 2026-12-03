@@ -1,6 +1,5 @@
-import { indicateurImpactEquipementModel } from '@prisma/client'
-
 import { separator } from '../configuration'
+import { indicateurImpactEquipementModel } from '../generated/prisma/client'
 
 export type IndicateursImpactsEquipements = Readonly<{
   acidification: number
@@ -69,7 +68,7 @@ export function formaterLeNomEtablissement(nomEtablissement: string): string {
 }
 
 export function indicateursImpactsEquipementsPresenter(
-  indicateursImpactsEquipementsModel: ReadonlyArray<indicateurImpactEquipementModel>
+  indicateursImpactsEquipementsModel: ReadonlyArray<indicateurImpactEquipementModel>,
 ): IndicateursImpactsEquipements {
   let radiationIonisantes = 0
   let epuisementDesRessources = 0

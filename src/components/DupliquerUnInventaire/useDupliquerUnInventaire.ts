@@ -1,9 +1,9 @@
 import { useRouter } from 'next/navigation'
 import { ChangeEvent, SubmitEvent } from 'react'
 
-import { dupliquerUnInventaireAction } from './action'
 import { isLeNomInventaireExisteAction } from '../sharedComponents/action'
 import { useModifierNouveauNomInventaire } from '../sharedComponents/useModifierNouveauNomInventaire'
+import { dupliquerUnInventaireAction } from './action'
 
 type UseCreerUneSimulation = Readonly<{
   creerUneSimulation: (event: SubmitEvent<HTMLFormElement>) => Promise<void>
@@ -16,7 +16,10 @@ type UseCreerUneSimulation = Readonly<{
 export function useDupliquerUnInventaire(ancienNomInventaire: string): UseCreerUneSimulation {
   const date = new Date()
   const router = useRouter()
-  const { modifierNouveauNomInventaire, setState, state } = useModifierNouveauNomInventaire(`${ancienNomInventaire} - duplication ${date.toLocaleString('fr-FR')}`, false)
+  const { modifierNouveauNomInventaire, setState, state } = useModifierNouveauNomInventaire(
+    `${ancienNomInventaire} - duplication ${date.toLocaleString('fr-FR')}`,
+    false,
+  )
 
   const creerUneSimulation = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -49,5 +52,3 @@ export function useDupliquerUnInventaire(ancienNomInventaire: string): UseCreerU
     nouveauNomInventaire: state.nouveauNomInventaire,
   }
 }
-
-

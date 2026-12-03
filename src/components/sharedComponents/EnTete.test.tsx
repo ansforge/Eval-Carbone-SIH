@@ -1,9 +1,9 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import * as nextAuth from 'next-auth/react'
 
-import EnTete from './EnTete'
 import { ProfilAtih } from '../../authentification'
 import { renderComponent, spyPasrel } from '../../testShared'
+import EnTete from './EnTete'
 
 describe('en-tête', () => {
   describe('en étant connecté', () => {
@@ -68,12 +68,7 @@ describe('en-tête', () => {
       // GIVEN
       vi.spyOn(nextAuth, 'signIn').mockImplementationOnce(vi.fn())
 
-      renderComponent(
-        <EnTete
-          profil={jeSuiDeconnecte()}
-          providers={spyPasrel}
-        />
-      )
+      renderComponent(<EnTete profil={jeSuiDeconnecte()} providers={spyPasrel} />)
       const menuItems = screen.getAllByRole('listitem')
       const boutonSeConnecter = within(menuItems[2]).getByRole('button', { name: 'Se connecter' })
 
@@ -87,12 +82,7 @@ describe('en-tête', () => {
 
     it('quand j’affiche une page quelconque alors je n’ai pas accès à la déconnexion', () => {
       // WHEN
-      renderComponent(
-        <EnTete
-          profil={jeSuiDeconnecte()}
-          providers={spyPasrel}
-        />
-      )
+      renderComponent(<EnTete profil={jeSuiDeconnecte()} providers={spyPasrel} />)
 
       // THEN
       const boutonSeDeconnecter = screen.queryByRole('button', { name: 'Se déconnecter' })
@@ -101,12 +91,7 @@ describe('en-tête', () => {
 
     it('quand j’affiche une page quelconque alors je n’ai pas accès au lien de mes inventaires', () => {
       // WHEN
-      renderComponent(
-        <EnTete
-          profil={jeSuiDeconnecte()}
-          providers={spyPasrel}
-        />
-      )
+      renderComponent(<EnTete profil={jeSuiDeconnecte()} providers={spyPasrel} />)
 
       // THEN
       const lienInventaires = screen.queryByRole('link', { name: 'Inventaires' })

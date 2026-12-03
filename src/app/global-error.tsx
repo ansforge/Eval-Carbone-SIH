@@ -11,14 +11,9 @@ export default function GlobalError({ error }: ErrorProps): ReactElement {
   console.error(error)
 
   return (
-    <html
-      dir="ltr"
-      lang="fr"
-    >
+    <html dir="ltr" lang="fr">
       <body>
-        <h1>
-          {'Something went wrong!'}
-        </h1>
+        <h1>{'Something went wrong!'}</h1>
       </body>
     </html>
   )

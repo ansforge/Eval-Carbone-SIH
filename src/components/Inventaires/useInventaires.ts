@@ -14,10 +14,7 @@ export function useInventaires(): UseInventaires {
 
   function mettreAJourNombreInventaireCoche(event: ChangeEvent<HTMLInputElement>) {
     if (event.currentTarget.checked) {
-      setInventairesCoches([
-        ...inventairesCoches,
-        event.currentTarget.value,
-      ])
+      setInventairesCoches([...inventairesCoches, event.currentTarget.value])
     } else {
       setInventairesCoches(inventairesCoches.filter((inventaire): boolean => inventaire !== event.currentTarget.value))
     }

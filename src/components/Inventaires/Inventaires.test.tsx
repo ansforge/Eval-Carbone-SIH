@@ -68,7 +68,10 @@ describe('page inventaires', () => {
 
         const cellsRow2 = within(tbodyRows[1]).getAllByRole('cell')
         const lien2 = within(cellsRow2[0]).getByRole('link', { name: 'mon inventaire non calculé' })
-        expect(lien2).toHaveAttribute('href', '/inventaire?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=mon%20inventaire%20non%20calcul%C3%A9&statut=NON%C2%A0CALCUL%C3%89')
+        expect(lien2).toHaveAttribute(
+          'href',
+          '/inventaire?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=mon%20inventaire%20non%20calcul%C3%A9&statut=NON%C2%A0CALCUL%C3%89',
+        )
         expect(cellsRow2[1]).toHaveTextContent('Hopital de Paris')
         expect(cellsRow2[2]).toHaveTextContent('15/04/1996')
         expect(cellsRow2[3]).toHaveTextContent('NON CALCULÉ')
@@ -252,7 +255,9 @@ describe('page inventaires', () => {
         fireEvent.click(boutonComparerDeuxInventaires)
 
         // THEN
-        expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith('http://localhost:3000/tableau-comparatif?inventaireReference=mon+premier+inventaire&inventaireCompare=mon+deuxi%C3%A8me+inventaire')
+        expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith(
+          'http://localhost:3000/tableau-comparatif?inventaireReference=mon+premier+inventaire&inventaireCompare=mon+deuxi%C3%A8me+inventaire',
+        )
       })
 
       it('quand je clique pour supprimer un inventaire alors l’inventaire est supprimé et ne s’affiche plus', async () => {

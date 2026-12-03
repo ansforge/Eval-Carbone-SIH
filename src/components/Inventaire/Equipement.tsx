@@ -2,9 +2,9 @@
 
 import { ReactElement } from 'react'
 
+import { EquipementAvecSesModelesPresenter } from '../../presenters/inventairePresenter'
 import Modele from './Modele'
 import { useEquipement } from './useEquipement'
-import { EquipementAvecSesModelesPresenter } from '../../presenters/inventairePresenter'
 
 type EquipementProps = Readonly<{
   equipementAvecSesModeles: EquipementAvecSesModelesPresenter
@@ -13,12 +13,7 @@ type EquipementProps = Readonly<{
   setQuantiteGlobale: (quantite: number) => void
 }>
 
-export default function Equipement({
-  equipementAvecSesModeles,
-  idAccordion,
-  idFieldset,
-  setQuantiteGlobale,
-}: EquipementProps): ReactElement {
+export default function Equipement({ equipementAvecSesModeles, idAccordion, idFieldset, setQuantiteGlobale }: EquipementProps): ReactElement {
   const nomEquipement = equipementAvecSesModeles.type
   const { isToggle, lignesModele, modifierUnModele, toggle } = useEquipement(setQuantiteGlobale, equipementAvecSesModeles.modeles)
 
@@ -40,9 +35,7 @@ export default function Equipement({
           onClick={toggle}
           type="button"
         >
-          {nomEquipement}
-          {' '}
-          (
+          {nomEquipement} (
           {lignesModele.reduce((quantiteAccumulee, modele): number => {
             if (!isNaN(modele.quantite)) {
               return quantiteAccumulee + modele.quantite
@@ -50,11 +43,7 @@ export default function Equipement({
             return quantiteAccumulee
           }, 0)}
           )
-          <svg
-            aria-hidden
-            className="svg-icon svg-angle-down"
-            focusable="false"
-          >
+          <svg aria-hidden className="svg-icon svg-angle-down" focusable="false">
             <use xlinkHref="/svg-icons/icon-sprite.svg#angle-down" />
           </svg>
         </button>
@@ -67,22 +56,18 @@ export default function Equipement({
         id={`accordion${idFieldset}_panel1`}
         role="tabpanel"
       >
-        {
-          lignesModele.map((ligneModele, index): ReactElement => (
-            <div key={ligneModele.id}>
-              <Modele
-                id={ligneModele.id}
-                ligneModele={ligneModele}
-                modifierUnModele={modifierUnModele}
-                nomEquipement={nomEquipement}
-                nomModele={ligneModele.nomModele}
-              />
-              {
-                lignesModele.length !== index + 1 && <hr />
-              }
-            </div>
-          ))
-        }
+        {lignesModele.map((ligneModele, index): ReactElement => (
+          <div key={ligneModele.id}>
+            <Modele
+              id={ligneModele.id}
+              ligneModele={ligneModele}
+              modifierUnModele={modifierUnModele}
+              nomEquipement={nomEquipement}
+              nomModele={ligneModele.nomModele}
+            />
+            {lignesModele.length !== index + 1 && <hr />}
+          </div>
+        ))}
       </div>
     </fieldset>
   )

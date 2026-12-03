@@ -70,9 +70,7 @@ describe('page modifier le nom de l’inventaire', () => {
       // GIVEN
       jeSuisUnUtilisateur()
 
-      vi.spyOn(navigation, 'useRouter')
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
+      vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
       vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockResolvedValueOnce(false)
       vi.spyOn(repositoryInventaires, 'modifierLeNomInventaireRepository').mockResolvedValueOnce()
 
@@ -87,9 +85,15 @@ describe('page modifier le nom de l’inventaire', () => {
 
       // THEN
       await waitFor(() => {
-        expect(repositoryInventaires.modifierLeNomInventaireRepository).toHaveBeenCalledWith('Hopital de Paris$$00000001K', 'Centre hospitalier', 'nom inventaire correct')
+        expect(repositoryInventaires.modifierLeNomInventaireRepository).toHaveBeenCalledWith(
+          'Hopital de Paris$$00000001K',
+          'Centre hospitalier',
+          'nom inventaire correct',
+        )
       })
-      expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith('http://localhost:3000/indicateurs-cles?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=nom+inventaire+correct')
+      expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith(
+        'http://localhost:3000/indicateurs-cles?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=nom+inventaire+correct',
+      )
     })
   })
 
@@ -127,9 +131,7 @@ describe('page modifier le nom de l’inventaire', () => {
       // GIVEN
       jeSuisUnAdmin()
 
-      vi.spyOn(navigation, 'useRouter')
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
-        .mockReturnValueOnce(spyNextNavigation.useRouter)
+      vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
       vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockResolvedValueOnce(false)
       vi.spyOn(repositoryInventaires, 'modifierLeNomInventaireRepository').mockResolvedValueOnce()
 
@@ -144,9 +146,15 @@ describe('page modifier le nom de l’inventaire', () => {
 
       // THEN
       await waitFor(() => {
-        expect(repositoryInventaires.modifierLeNomInventaireRepository).toHaveBeenCalledWith('Hopital de Paris$$00000001K', 'Centre hospitalier', 'nom inventaire correct')
+        expect(repositoryInventaires.modifierLeNomInventaireRepository).toHaveBeenCalledWith(
+          'Hopital de Paris$$00000001K',
+          'Centre hospitalier',
+          'nom inventaire correct',
+        )
       })
-      expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith('http://localhost:3000/indicateurs-cles?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=nom+inventaire+correct')
+      expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith(
+        'http://localhost:3000/indicateurs-cles?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=nom+inventaire+correct',
+      )
     })
   })
 

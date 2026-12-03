@@ -4,17 +4,18 @@
 
 - Docker CE
 - NodeJs (version dans `.nvmrc`)
-- Corepack, qui n'est plus fourni avec Node depuis la v25 : `npm install -g corepack && corepack enable` 
+- Corepack, qui n'est plus fourni avec Node depuis la v25 : `npm install -g corepack && corepack enable`
 
 ## Installation locale
 
-- `yarn`
-- `yarn prisma:generate` (les scripts d'installation des dépendances sont désactivés dans `.yarnrc.yml`, `yarn` ne génère donc pas le client Prisma ; à relancer après une modification de `src/schema.prisma` ou une mise à jour de Prisma)
-- `npx husky init`
+- `pnpm install` (installe aussi le hook git `pre-push`)
+- `pnpm prisma:generate` (génère le client Prisma dans `src/generated`, ignoré par git ; à relancer après une modification de `src/schema.prisma` ou une mise à jour de Prisma)
 - `cp .env.example .env` (remplir les variables affectées par "A_REMPLIR")
-- `yarn start:db` (il se peut que le container Kafka ne se lance pas du premier coup, le relancer)
-- `yarn load_referentiels`
-- `yarn dev`
+- `pnpm start:db` (il se peut que le container Kafka ne se lance pas du premier coup, le relancer)
+- `pnpm load_referentiels`
+- `pnpm dev`
+
+Les scripts d'installation des dépendances ne s'exécutent pas : pnpm les bloque tant qu'ils ne sont pas autorisés dans `allowBuilds` (`pnpm-workspace.yaml`). pnpm attend aussi un jour avant d'installer une version fraîchement publiée.
 
 ## NumEcoEval
 
@@ -25,7 +26,7 @@
 
 ## Installation OVH
 
->Demander à Nathalie Baudiniere pour avoir accès à la VM OVH, il faudra donner une clé SSH publique.
+> Demander à Nathalie Baudiniere pour avoir accès à la VM OVH, il faudra donner une clé SSH publique.
 
 Pour se connecter sur la VM OVH :
 
@@ -34,6 +35,7 @@ Pour se connecter sur la VM OVH :
 ## Procédure de secours pour relancer les conteneurs
 
 En étant connecté sur la VM OVH avec `ssh`, il suffit de lancer les commandes suivantes :
+
 ```shell
 # se placer dans le bon répertoire
 cd /home/ubuntu/

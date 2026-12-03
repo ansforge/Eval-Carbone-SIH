@@ -16,15 +16,9 @@ export default function Pagination({ pageCourante, totalInventaires }: Paginatio
         <li className="page-item page-prev">
           <PremierePage />
         </li>
-        <Page
-          nombreDeResultat={totalInventaires}
-          pageCourante={pageCourante}
-        />
+        <Page nombreDeResultat={totalInventaires} pageCourante={pageCourante} />
         <li className="page-item page-next">
-          <DernierePage
-            nombreDeResultat={totalInventaires}
-            pageCourante={pageCourante}
-          />
+          <DernierePage nombreDeResultat={totalInventaires} pageCourante={pageCourante} />
         </li>
       </ol>
     </nav>

@@ -15,10 +15,12 @@ export const metadata: Metadata = {
 }
 
 type PageProps = Readonly<{
-  searchParams: Promise<Readonly<{
-    inventaireCompare?: string
-    inventaireReference?: string
-  }>>
+  searchParams: Promise<
+    Readonly<{
+      inventaireCompare?: string
+      inventaireReference?: string
+    }>
+  >
 }>
 
 export default async function PageTableauComparatif({ searchParams: searchParamsPromise }: PageProps): Promise<ReactElement> {
@@ -35,7 +37,7 @@ export default async function PageTableauComparatif({ searchParams: searchParams
 
   const indicateursImpactsEquipementsCompareModel = await recupererLesIndicateursImpactsEquipementsRepository(
     profil.nomEtablissement,
-    searchParams.inventaireCompare
+    searchParams.inventaireCompare,
   )
 
   if (indicateursImpactsEquipementsCompareModel.length === 0) {
@@ -44,7 +46,7 @@ export default async function PageTableauComparatif({ searchParams: searchParams
 
   const indicateursImpactsEquipementsReferenceModel = await recupererLesIndicateursImpactsEquipementsRepository(
     profil.nomEtablissement,
-    searchParams.inventaireReference
+    searchParams.inventaireReference,
   )
 
   if (indicateursImpactsEquipementsReferenceModel.length === 0) {
@@ -62,13 +64,13 @@ export default async function PageTableauComparatif({ searchParams: searchParams
           indicateursImpactsEquipementsCompareModel,
           modelesCompareModel,
           profil.nomEtablissement,
-          searchParams.inventaireCompare
+          searchParams.inventaireCompare,
         )}
         presenterReference={tableauComparatifPresenter(
           indicateursImpactsEquipementsReferenceModel,
           modelesReferenceModel,
           profil.nomEtablissement,
-          searchParams.inventaireReference
+          searchParams.inventaireReference,
         )}
       />
     </>
