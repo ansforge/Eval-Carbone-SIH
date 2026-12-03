@@ -29,7 +29,7 @@ tant que l'inventaire n'est pas recalculé. À corriger en réimportant ces fact
 `SELECT nom FROM ref_facteurcaracterisation GROUP BY nom HAVING count(valeur) = 0;`
 
 Les référentiels de prod (types, facteurs, correspondances) ont été maintenus via l'écran d'admin et
-sont conservés tels quels. Les CSV de `infra/roles/referential/files/input_ref/` en ont été
+sont conservés tels quels. Les CSV de `referentiels/input_ref/` en ont été
 réexportés le 2026-11-30 pour les environnements locaux : ne pas les charger en prod, la base a
 déjà les données.
 
