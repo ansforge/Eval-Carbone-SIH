@@ -4,6 +4,7 @@ import { ReactElement } from 'react'
 
 import { InventairePresenter } from '../../presenters/inventairePresenter'
 import { formaterEnIdentifiant, formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
+import AlerteErreur from '../sharedComponents/AlerteErreur'
 import AlerteSucces from '../sharedComponents/AlerteSucces'
 import Actions from './Actions'
 import Equipement from './Equipement'
@@ -16,7 +17,7 @@ type InventaireProps = Readonly<{
 }>
 
 export default function Inventaire({ nomEtablissement, nomInventaire, presenter }: InventaireProps): ReactElement {
-  const { enregistrerUnInventaire, isInventaireEnregistre, quantiteGlobale, setQuantiteGlobale } = useInventaire(nomEtablissement, nomInventaire)
+  const { enregistrerUnInventaire, isErreur, isInventaireEnregistre, quantiteGlobale, setQuantiteGlobale } = useInventaire(nomEtablissement, nomInventaire)
 
   return (
     <form action="indicateurs-cles" className="inventaire" method="post" onSubmit={enregistrerUnInventaire}>
@@ -43,6 +44,16 @@ export default function Inventaire({ nomEtablissement, nomInventaire, presenter 
             Vous pourrez le modifier depuis votre liste d’inventaire.
           </p>
         </AlerteSucces>
+      ) : null}
+      {isErreur ? (
+        <AlerteErreur marge={7}>
+          <h2 className="o-alert__title">Une erreur est survenue</h2>
+          <p>
+            L’inventaire n’a pas pu être enregistré ou calculé.
+            <br />
+            Votre saisie est conservée : vous pouvez réessayer.
+          </p>
+        </AlerteErreur>
       ) : null}
       <h2 className="text-center fw-bold">Renseigner les équipements</h2>
       <p className="text-center">Pour calculer l’empreinte environnementale de l’inventaire, vous devez renseigner au moins un modèle d’équipement.</p>

@@ -3,6 +3,7 @@
 import { ReactElement } from 'react'
 
 import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
+import AlerteErreur from '../sharedComponents/AlerteErreur'
 import NomInventaire from '../sharedComponents/NomInventaire'
 import styles from './CreerUneSimulation.module.css'
 import DureeDeVie from './DureeDeVie'
@@ -16,7 +17,7 @@ type CreerUneSimulationProps = Readonly<{
 }>
 
 export default function CreerUneSimulation({ ancienNomInventaire, nomEtablissement }: CreerUneSimulationProps): ReactElement {
-  const { creerUneSimulation, isDisabled, isInvalid, modifierNouveauNomInventaire, nouveauNomInventaire } = useCreerUneSimulation(ancienNomInventaire)
+  const { creerUneSimulation, isDisabled, isErreur, isInvalid, modifierNouveauNomInventaire, nouveauNomInventaire } = useCreerUneSimulation(ancienNomInventaire)
 
   return (
     <div className="row justify-content-center">
@@ -27,6 +28,11 @@ export default function CreerUneSimulation({ ancienNomInventaire, nomEtablisseme
           Explorez une stratégie de réduction de votre empreinte environnementale, en faisant varier certaines données de votre inventaire.
           <br />* champs obligatoires
         </p>
+        {isErreur ? (
+          <AlerteErreur marge={12}>
+            <p>Le nom de l’inventaire n’a pas pu être vérifié. Veuillez réessayer.</p>
+          </AlerteErreur>
+        ) : null}
         <form action="/inventaire" onSubmit={creerUneSimulation}>
           <NomInventaire
             hasAsterisque={true}
