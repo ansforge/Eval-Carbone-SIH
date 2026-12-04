@@ -20,7 +20,7 @@ export async function enregistrerLesModelesRepository(
   nomEtablissement: string,
   nomInventaire: string,
   modeles: ReadonlyArray<Modele>,
-): Promise<boolean> {
+): Promise<void> {
   const dateRetrait = new Date().toISOString().split('T')[0]
   const urlEntrees = new URL(`${process.env.EXPOSITION_DONNEES_ENTREES_URL}/entrees/csv`)
   urlEntrees.searchParams.append('nomLot', nomInventaire)
@@ -57,8 +57,6 @@ export async function enregistrerLesModelesRepository(
       const error = (await responseEntrees.json()) as ApiError
       throw new Error(`Status: ${responseEntrees.status}, Status text: ${error.message}`)
     }
-  } else {
-    return true
   }
 }
 
@@ -87,8 +85,4 @@ export async function calculerEmpreinteRepository(nomEtablissement: string, nomI
   } else {
     await passerATraiteUnInventaireRepository(nomEtablissement, nomInventaire)
   }
-}
-
-export async function supprimerLesModelesRepository(nomEtablissement: string, nomInventaire: string): Promise<void> {
-  await prisma.modeleModel.deleteMany({ where: { nomEtablissement, nomInventaire } })
 }

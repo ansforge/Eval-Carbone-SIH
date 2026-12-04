@@ -266,7 +266,7 @@ describe('page inventaires', () => {
 
         vi.spyOn(repositoryInventaires, 'recupererLesInventairesRepository').mockResolvedValueOnce([inventaireModelFactory()])
         vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
-        vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce(new Date())
+        vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce()
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
@@ -317,7 +317,7 @@ describe('page inventaires', () => {
 
         vi.spyOn(repositoryInventaires, 'recupererLesInventairesRepository').mockResolvedValueOnce([inventaireModelFactory()])
         vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
-        vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce(new Date())
+        vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce()
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
@@ -342,7 +342,7 @@ describe('page inventaires', () => {
 
         vi.spyOn(repositoryInventaires, 'recupererLesInventairesRepository').mockResolvedValueOnce([inventaireModelFactory()])
         vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
-        vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce(new Date())
+        vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce()
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
