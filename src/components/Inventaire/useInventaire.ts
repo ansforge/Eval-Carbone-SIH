@@ -7,6 +7,7 @@ import { modelesSelectionnes } from './modeleStore'
 
 type UseInventaire = Readonly<{
   enregistrerUnInventaire: (event: SyntheticEvent<HTMLFormElement, SubmitEvent>) => Promise<void>
+  isErreur: boolean
   isInventaireEnregistre: boolean
   quantiteGlobale: number
   setQuantiteGlobale: Dispatch<SetStateAction<number>>
@@ -16,6 +17,7 @@ export function useInventaire(nomEtablissement: string, nomInventaire: string): 
   const router = useRouter()
   const [quantiteGlobale, setQuantiteGlobale] = useState(0)
   const [isInventaireEnregistre, setIsInventaireEnregistre] = useState(false)
+  const [isErreur, setIsErreur] = useState(false)
 
   const enregistrerUnInventaireNonCalcule = async () => {
     await enregistrerUnInventaireNonCalculeAction(nomEtablissement, nomInventaire, modelesSelectionnes())
@@ -40,12 +42,20 @@ export function useInventaire(nomEtablissement: string, nomInventaire: string): 
 
   const enregistrerUnInventaire = async (event: SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
     event.preventDefault()
+    const quantiteAvantEnvoi = quantiteGlobale
+    setIsErreur(false)
 
-    // @ts-expect-error
-    if (event.nativeEvent.submitter?.name === 'enregistrer') {
-      await enregistrerUnInventaireNonCalcule()
-    } else {
-      await lancerLeCalcul()
+    try {
+      // @ts-expect-error
+      if (event.nativeEvent.submitter?.name === 'enregistrer') {
+        await enregistrerUnInventaireNonCalcule()
+      } else {
+        await lancerLeCalcul()
+      }
+    } catch {
+      // lancerLeCalcul() a désactivé le bouton de calcul : on le réactive pour permettre de réessayer.
+      setQuantiteGlobale(quantiteAvantEnvoi)
+      setIsErreur(true)
     }
   }
 
@@ -56,6 +66,7 @@ export function useInventaire(nomEtablissement: string, nomInventaire: string): 
 
   return {
     enregistrerUnInventaire,
+    isErreur,
     isInventaireEnregistre,
     quantiteGlobale,
     setQuantiteGlobale,

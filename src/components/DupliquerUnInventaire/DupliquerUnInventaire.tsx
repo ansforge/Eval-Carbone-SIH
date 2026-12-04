@@ -3,6 +3,7 @@
 import { ReactElement } from 'react'
 
 import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
+import AlerteErreur from '../sharedComponents/AlerteErreur'
 import NomInventaire from '../sharedComponents/NomInventaire'
 import { useDupliquerUnInventaire } from './useDupliquerUnInventaire'
 
@@ -12,7 +13,8 @@ type DupliquerUnInventaireProps = Readonly<{
 }>
 
 export default function DupliquerUnInventaire({ ancienNomInventaire, nomEtablissement }: DupliquerUnInventaireProps): ReactElement {
-  const { creerUneSimulation, isDisabled, isInvalid, modifierNouveauNomInventaire, nouveauNomInventaire } = useDupliquerUnInventaire(ancienNomInventaire)
+  const { creerUneSimulation, isDisabled, isErreur, isInvalid, modifierNouveauNomInventaire, nouveauNomInventaire } =
+    useDupliquerUnInventaire(ancienNomInventaire)
 
   return (
     <div className="row justify-content-center">
@@ -23,6 +25,11 @@ export default function DupliquerUnInventaire({ ancienNomInventaire, nomEtabliss
           En dupliquant l’inventaire, une copie de l’inventaire initial sera créée avec les mêmes équipements. Vous pourrez modifier ces équipement à
           posteriori.
         </p>
+        {isErreur ? (
+          <AlerteErreur marge={12}>
+            <p>La duplication n’a pas pu aboutir. Vérifiez la liste des inventaires avant de réessayer.</p>
+          </AlerteErreur>
+        ) : null}
         <form action="/inventaire" onSubmit={creerUneSimulation}>
           <NomInventaire
             hasAsterisque={false}

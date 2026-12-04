@@ -1,9 +1,18 @@
 import { screen } from '@testing-library/react'
+import * as navigation from 'next/navigation'
 
 import PageInventaire from '../../app/(connecte)/(both)/inventaire/page'
+import * as repositoryInventaires from '../../repositories/inventairesRepository'
 import * as repositoryModeles from '../../repositories/modelesRepository'
 import * as repositoryTypesEquipements from '../../repositories/typesEquipementsRepository'
-import { FrozenDate, jeSuisUnUtilisateur, modeleModelFactory, referentielTypeEquipementModelFactory, renderComponent } from '../../testShared'
+import {
+  FrozenDate,
+  jeSuisUnUtilisateur,
+  modeleModelFactory,
+  referentielTypeEquipementModelFactory,
+  renderComponent,
+  spyNextNavigation,
+} from '../../testShared'
 
 describe('page inventaires', () => {
   describe('en tant qu’utilisateur', () => {
@@ -59,6 +68,32 @@ describe('page inventaires', () => {
       // THEN
       const champHeure = screen.getByLabelText('Heures d’utilisation par jour')
       expect(champHeure).toBeRequired()
+    })
+
+    it('quand le calcul échoue alors une alerte d’erreur apparaît, sans quitter la page, et je peux réessayer', async () => {
+      // GIVEN
+      jeSuisUnUtilisateur()
+
+      // Acheté il y a plusieurs années : une durée de vie de 0 an bloquerait l’envoi du formulaire (min="1").
+      vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory({ dateAchat: new Date('2020-01-01') })])
+      vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
+        referentielTypeEquipementModelFactory(),
+      ])
+      vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
+      vi.spyOn(repositoryInventaires, 'creerUnInventaireRepository').mockRejectedValueOnce(new Error('Status: 500, Status text: NumEcoEval indisponible'))
+
+      const { user } = renderComponent(await PageInventaire(queryParams()))
+
+      // WHEN
+      const [boutonCalculer] = screen.getAllByRole('button', { name: 'Calculer l’empreinte' })
+      await user.click(boutonCalculer)
+
+      // THEN
+      const alerteErreur = await screen.findByRole('alert')
+      expect(alerteErreur).toHaveTextContent('Une erreur est survenue')
+      expect(alerteErreur).toHaveTextContent('L’inventaire n’a pas pu être enregistré ou calculé.')
+      expect(spyNextNavigation.useRouter.push).not.toHaveBeenCalled()
+      expect(boutonCalculer).toBeEnabled()
     })
   })
 

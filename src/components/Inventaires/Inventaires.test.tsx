@@ -288,6 +288,31 @@ describe('page inventaires', () => {
         expect(titreModale).not.toBeInTheDocument()
       })
 
+      it('quand la suppression d’un inventaire échoue alors une alerte d’erreur apparaît dans la modale, qui reste ouverte', async () => {
+        // GIVEN
+        jeSuisUnUtilisateur()
+
+        vi.spyOn(repositoryInventaires, 'recupererLesInventairesRepository').mockResolvedValueOnce([inventaireModelFactory()])
+        vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
+        vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockRejectedValueOnce(new Error('connexion perdue'))
+
+        renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
+
+        const poubelle = screen.getByRole('button', { name: 'Supprimer l’inventaire' })
+        fireEvent.click(poubelle)
+
+        // WHEN
+        const modale = screen.getByRole('dialog', { name: 'Supprimer l’inventaire' })
+        const boutonSupprimer = within(modale).getByRole('button', { name: 'Supprimer l’inventaire' })
+        fireEvent.click(boutonSupprimer)
+
+        // THEN
+        const alerteErreur = await within(modale).findByRole('alert')
+        expect(alerteErreur).toHaveTextContent('L’inventaire n’a pas pu être supprimé. Veuillez réessayer.')
+        expect(spyNextNavigation.useRouter.push).not.toHaveBeenCalled()
+        expect(modale).toHaveAttribute('open')
+      })
+
       it('quand j’annule la suppression d’un inventaire alors le focus revient sur le bouton qui a ouvert la modale', async () => {
         // GIVEN
         jeSuisUnUtilisateur()

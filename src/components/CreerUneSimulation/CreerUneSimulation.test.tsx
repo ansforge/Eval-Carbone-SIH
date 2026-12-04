@@ -112,6 +112,28 @@ describe('page créer une simulation', () => {
       expect(repositoryInventaires.isLeNomInventaireUtiliseRepository).toHaveBeenCalledWith('nom inventaire dejà exitant')
     })
 
+    it('quand la vérification du nom d’inventaire échoue alors une alerte d’erreur apparaît et je reste sur la page', async () => {
+      // GIVEN
+      jeSuisUnUtilisateur()
+
+      vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
+      vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockRejectedValueOnce(new Error('connexion perdue'))
+
+      renderComponent(await PageCreerUneSimulation(queryParams()))
+
+      const champNomInventaire = screen.getByLabelText('Nom de l’inventaire * (minimum 4 caractères)')
+      fireEvent.change(champNomInventaire, { target: { value: 'nom inventaire correct' } })
+
+      // WHEN
+      const boutonContinuer = screen.getByRole('button', { name: 'Continuer' })
+      fireEvent.click(boutonContinuer)
+
+      // THEN
+      const alerteErreur = await screen.findByRole('alert')
+      expect(alerteErreur).toHaveTextContent('Le nom de l’inventaire n’a pas pu être vérifié. Veuillez réessayer.')
+      expect(spyNextNavigation.useRouter.push).not.toHaveBeenCalled()
+    })
+
     it('quand je valide le formulaire avec un nom d’inventaire qui n’existe pas alors je vais à la suite', async () => {
       // GIVEN
       jeSuisUnUtilisateur()
