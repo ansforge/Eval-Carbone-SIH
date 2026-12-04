@@ -143,13 +143,12 @@ describe('page liste d’équipements', () => {
       // GIVEN
       jeSuisUnUtilisateur()
 
-      const date = new Date()
       vi.spyOn(repositoryModeles, 'recupererLesModelesRepository').mockResolvedValueOnce([modeleModelFactory()])
       vi.spyOn(repositoryTypesEquipements, 'recupererLesReferentielsTypesEquipementsRepository').mockResolvedValueOnce([
         referentielTypeEquipementModelFactory(),
       ])
       vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
-      vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce(date)
+      vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce()
 
       renderComponent(await PageListeEquipements(queryParams()))
 

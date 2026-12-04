@@ -46,7 +46,3 @@ export async function recupererLesIndicateursImpactsEquipementsSommesRepository(
     },
   })
 }
-
-export async function supprimerLesIndicateursImpactsEquipementsRepository(nomEtablissement: string, nomInventaire: string): Promise<void> {
-  await prisma.indicateurImpactEquipementModel.deleteMany({ where: { nomEtablissement, nomInventaire } })
-}

@@ -148,7 +148,6 @@ describe('page des indicateurs clés', () => {
       // GIVEN
       jeSuisUnUtilisateur()
 
-      const date = new Date()
       vi.spyOn(navigation, 'usePathname').mockReturnValueOnce('/indicateurs-cles')
       vi.spyOn(repositoryIndicateurs, 'recupererLesIndicateursImpactsEquipementsRepository').mockResolvedValueOnce([indicateurImpactEquipementModelFactory()])
       vi.spyOn(repositoryIndicateurs, 'recupererLesIndicateursImpactsEquipementsSommesRepository').mockResolvedValueOnce([
@@ -158,7 +157,7 @@ describe('page des indicateurs clés', () => {
         referentielTypeEquipementModelFactory(),
       ])
       vi.spyOn(navigation, 'useRouter').mockReturnValueOnce(spyNextNavigation.useRouter).mockReturnValueOnce(spyNextNavigation.useRouter)
-      vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce(date)
+      vi.spyOn(repositoryInventaires, 'supprimerUnInventaireRepository').mockResolvedValueOnce()
 
       renderComponent(await PageIndicateursCles(queryParams()))
 
