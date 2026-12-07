@@ -5,19 +5,12 @@ export default defineConfig({
   plugins: [react()],
   test: {
     coverage: {
-      exclude: [
-        'src/app/(connecte)/layout.tsx',
-        'src/app/(deconnecte)/layout.tsx',
-        'src/components/Accessibilite',
-        'src/components/Cgu',
-        'src/components/EcoConception',
-        'src/components/Faq',
-        'src/components/MentionsLegales',
-        'src/components/NousContacter',
-      ],
-      include: ['src/app/(connecte)/**/*', 'src/app/(deconnecte)/**/*', 'src/components/**/*', 'src/presenters/**/*'],
+      // Everything under src/ counts unless listed here: a file left out of the report is a file nobody sees untested.
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/testShared.ts', 'src/generated/**'],
+      include: ['src/**/*.{ts,tsx}'],
       provider: 'istanbul',
-      skipFull: true,
+      // Floor: raise it when coverage goes up, never lower it to make CI pass
+      thresholds: { branches: 78, functions: 84, lines: 88, statements: 88 },
     },
     environment: 'jsdom',
     globals: true,
