@@ -41,14 +41,10 @@ async function enregistrerCorrespondancesTypeEquipementRepository(
   if (correspondancesTypeEquipement.length === 0) return
 
   await prisma.$transaction(async (prisma) => {
-    await supprimerCorrespondanceTypeEquipementRepository()
+    await prisma.correspondanceTypeEquipementModeleModel.deleteMany({})
 
     await prisma.correspondanceTypeEquipementModeleModel.createMany({
       data: correspondancesTypeEquipement,
     })
   })
-}
-
-async function supprimerCorrespondanceTypeEquipementRepository(): Promise<void> {
-  await prisma.correspondanceTypeEquipementModeleModel.deleteMany({})
 }
