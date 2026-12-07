@@ -2,7 +2,7 @@
   "checkers": ["typescript"],
   "disableTypeChecks": true,
   "htmlReporter": { "fileName": "reports/mutation/frontend.html" },
-  "ignorePatterns": [".*", "coverage", "infra", "public", "reports", "pnpm-lock.yaml"],
+  "ignorePatterns": [".*", "coverage", "referentiels", "public", "reports", "pnpm-lock.yaml"],
   "ignoreStatic": true,
   "logLevel": "info",
   "mutate": [

@@ -29,7 +29,7 @@ tant que l'inventaire n'est pas recalculé. À corriger en réimportant ces fact
 `SELECT nom FROM ref_facteurcaracterisation GROUP BY nom HAVING count(valeur) = 0;`
 
 Les référentiels de prod (types, facteurs, correspondances) ont été maintenus via l'écran d'admin et
-sont conservés tels quels. Les CSV de `infra/roles/referential/files/input_ref/` en ont été
+sont conservés tels quels. Les CSV de `referentiels/input_ref/` en ont été
 réexportés le 2026-11-30 pour les environnements locaux : ne pas les charger en prod, la base a
 déjà les données.
 
@@ -136,7 +136,7 @@ supprime des colonnes, donc redéployer la 1.3.0 seule ne suffit pas.
 ## Répétition locale
 
 `rehearsal/` monte une copie de la base de prod en local (PostgreSQL 15, comme en prod) avec les
-4 services NumEcoEval 2.2.1 — ceux du dev local (`infra/roles/backend/files/docker-compose.yml`),
+4 services NumEcoEval 2.2.1 — ceux du dev local (`docker-compose.yml` racine),
 réglés par le `.env.example` racine — pour dérouler les étapes 3 et 4 sur de vraies données. Depuis
 `rehearsal/`, et après `export COMPOSE_ENV_FILES=../../../.env.example` dans le même terminal :
 

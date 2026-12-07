@@ -1,6 +1,6 @@
 .github
 .husky
 .next
-infra
+referentiels
 node_modules
 migrations

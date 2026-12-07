@@ -13,7 +13,7 @@
     "lint:css": "stylelint 'src/**/*.css'",
     "lint:format": "prettier . --check",
     "lint:typescript": "eslint . --max-warnings=0",
-    "load_referentiels": "cd infra/roles/referential/files && bash load_referentiels_local.sh",
+    "load_referentiels": "cd referentiels && bash load.sh",
     "prepare": "husky",
     "prisma:generate": "prisma generate",
     "psql:local": "docker exec -it postgresdb psql -U postgres postgres",
