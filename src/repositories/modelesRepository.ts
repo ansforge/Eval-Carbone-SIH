@@ -1,7 +1,7 @@
 import { modeleModel } from '../generated/prisma/client'
 import prisma from './database'
 import { passerATraiteUnInventaireRepository } from './inventairesRepository'
-import { ApiError, ApiErrorJava, UnsupportedMediaTypeStatus } from './sharedRepository'
+import { erreurNumEcoEval } from './sharedRepository'
 
 export type Modele = Readonly<{
   dureeDeVie: number
@@ -50,13 +50,7 @@ export async function enregistrerLesModelesRepository(
   })
 
   if (!responseEntrees.ok) {
-    if (responseEntrees.status === UnsupportedMediaTypeStatus) {
-      const error = (await responseEntrees.json()) as ApiErrorJava
-      throw new Error(`Status: ${responseEntrees.status}, Status text: ${error.detail}`)
-    } else {
-      const error = (await responseEntrees.json()) as ApiError
-      throw new Error(`Status: ${responseEntrees.status}, Status text: ${error.message}`)
-    }
+    throw await erreurNumEcoEval(responseEntrees)
   }
 }
 
@@ -75,14 +69,8 @@ export async function calculerEmpreinteRepository(nomEtablissement: string, nomI
   })
 
   if (!responseCalculs.ok) {
-    if (responseCalculs.status === UnsupportedMediaTypeStatus) {
-      const error = (await responseCalculs.json()) as ApiErrorJava
-      throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.detail}`)
-    } else {
-      const error = (await responseCalculs.json()) as ApiError
-      throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.message}`)
-    }
-  } else {
-    await passerATraiteUnInventaireRepository(nomEtablissement, nomInventaire)
+    throw await erreurNumEcoEval(responseCalculs)
   }
+
+  await passerATraiteUnInventaireRepository(nomEtablissement, nomInventaire)
 }
