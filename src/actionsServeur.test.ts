@@ -44,7 +44,25 @@ type Action = Readonly<{
 }>
 
 const dossierSrc = __dirname
-const directiveUseServerEnTete = /^\s*(?:\/\/.*\n|\/\*[\s\S]*?\*\/\s*)*\s*['"]use server['"]/
+
+// Saute les blancs et les commentaires de tête, puis regarde si la première instruction est la directive. Un parcours
+// plutôt qu'une regex : une regex qui enchaîne des commentaires bloc repart en arrière de façon exponentielle.
+function commenceParUseServer(source: string): boolean {
+  let reste = source.trimStart()
+
+  while (reste.startsWith('//') || reste.startsWith('/*')) {
+    const fermeture = reste.startsWith('//') ? '\n' : '*/'
+    const debutDeLaFermeture = reste.indexOf(fermeture, '/*'.length)
+
+    if (debutDeLaFermeture === -1) {
+      return false
+    }
+
+    reste = reste.slice(debutDeLaFermeture + fermeture.length).trimStart()
+  }
+
+  return /^['"]use server['"]/.test(reste)
+}
 
 function fichiersSources(): ReadonlyArray<string> {
   return readdirSync(dossierSrc, { encoding: 'utf8', recursive: true })
@@ -137,7 +155,7 @@ describe('server actions', () => {
   it('sont toutes déclarées dans un fichier dont "use server" est la première instruction', () => {
     // Une action déclarée en ligne dans un composant serveur échapperait à ce test : on l'interdit.
     const fichiersFautifs = fichiersAvecUseServer
-      .filter((fichier) => !directiveUseServerEnTete.test(readFileSync(fichier, 'utf8')))
+      .filter((fichier) => !commenceParUseServer(readFileSync(fichier, 'utf8')))
       .map((fichier) => relative(dossierSrc, fichier))
 
     expect(fichiersFautifs).toStrictEqual([])
