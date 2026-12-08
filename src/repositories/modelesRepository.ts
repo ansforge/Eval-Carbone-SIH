@@ -52,7 +52,23 @@ export async function enregistrerLesModelesRepository(
   if (!responseEntrees.ok) {
     throw await erreurNumEcoEval(responseEntrees)
   }
+
+  // NumEcoEval répond 200 même quand il rejette des données : il saute la ligne (type inconnu), tout le fichier (CSV illisible),
+  // ou enregistre une ligne qu’il déclare pourtant en erreur (durée de vie nulle). Il faut donc un rapport sans erreur ET toutes
+  // les lignes comptées. Les avertissements (facteur d’impact absent…) ne bloquent pas : ils concernent des modèles légitimes.
+  // Angle mort : une quantité non numérique (NaN) est enregistrée à NULL sans erreur ni ligne manquante.
+  const rapports = (await responseEntrees.json()) as ReadonlyArray<RapportImport>
+  const erreurs = rapports.flatMap((rapport) => rapport.erreurs)
+  const nbrLignesImportees = rapports.reduce((total, rapport) => total + rapport.nbrLignesImportees, 0)
+  if (erreurs.length > 0 || nbrLignesImportees !== modeles.length) {
+    throw new Error(`NumEcoEval a importé ${nbrLignesImportees} équipement(s) sur ${modeles.length} : ${erreurs.join(' ; ')}`)
+  }
 }
+
+type RapportImport = Readonly<{
+  erreurs: ReadonlyArray<string>
+  nbrLignesImportees: number
+}>
 
 export async function calculerEmpreinteRepository(nomEtablissement: string, nomInventaire: string): Promise<void> {
   const urlCalcul = new URL(`${process.env.EXPOSITION_DONNEES_ENTREES_URL}/entrees/calculs/soumission`)
