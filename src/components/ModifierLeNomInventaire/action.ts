@@ -1,10 +1,10 @@
 'use server'
 
-import { getProfilAtih } from '../../authentification'
+import { exigerLeDroitSurLEtablissement } from '../../autorisations'
 import { modifierLeNomInventaireRepository } from '../../repositories/inventairesRepository'
 
 export async function modifierLeNomInventaireAction(ancienNomInventaire: string, nouveauNomInventaire: string, nomEtablissement: string): Promise<void> {
-  const profil = await getProfilAtih()
+  await exigerLeDroitSurLEtablissement(nomEtablissement)
 
-  await modifierLeNomInventaireRepository(profil.isAdmin ? nomEtablissement : profil.nomEtablissement, ancienNomInventaire, nouveauNomInventaire)
+  await modifierLeNomInventaireRepository(nomEtablissement, ancienNomInventaire, nouveauNomInventaire)
 }
