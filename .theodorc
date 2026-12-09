@@ -1,0 +1,21 @@
+# Theodo Scan Configuration File
+# This file contains project-specific configuration for the Theodo Scan CLI tool
+
+# Organization name - identifies your organization or team
+export THEODO_SCAN_ORG="ans"
+
+# Project name - identifies your specific project
+export THEODO_SCAN_PROJECT="evalcarbone"
+
+# Component name - identifies which part of your project is being scanned
+# Examples: 'frontend', 'backend', 'api-service', 'auth-service', 'main'
+# Use this to scan different components of a monorepo or microservices separately
+export THEODO_SCAN_COMPONENT="evalcarbone"
+
+# S3 Bucket name - identifies which AWS S3 bucket the upload command should upload SBOM to
+export THEODO_SCAN_BUCKET_NAME="watchtower-prod-s3bucketbucket-ubzdhdmf"
+
+# AWS Profile name for LOCAL runs only - identifies which AWS CLI profile to use when uploading SBOM to S3.
+# In CI (when the CI environment variable is set), this value is ignored and the default AWS
+# credential chain is used (OIDC-assumed role or AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY env vars).
+export THEODO_SCAN_LOCAL_AWS_PROFILE="watchtower"
