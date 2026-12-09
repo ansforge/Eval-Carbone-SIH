@@ -1,0 +1,30 @@
+name: Theodo Scan
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  theodo-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aquasecurity/setup-trivy@v0.2.0
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::347765733707:role/watchtower-ans-evalcarbone-evalcarbone
+          aws-region: eu-west-1
+
+      - name: Install theodo-scan
+        run: |
+          git clone --depth 1 https://github.com/theodo-group/theodo-scan.git "$HOME/theodo-scan"
+          echo "$HOME/theodo-scan/bin" >> "$GITHUB_PATH"
+
+      - name: Run theodo-scan
+        run: theodo-scan run
