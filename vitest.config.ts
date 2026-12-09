@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
@@ -20,6 +20,8 @@ export default defineConfig({
       skipFull: true,
     },
     environment: 'jsdom',
+    // Les tests Playwright (*.spec.ts) tournent avec pnpm test:e2e
+    exclude: [...configDefaults.exclude, 'e2e/**'],
     globals: true,
     restoreMocks: true,
     sequence: { shuffle: true },
