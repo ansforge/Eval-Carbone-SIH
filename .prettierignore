@@ -1,3 +1,5 @@
 pnpm-lock.yaml
 public
 migrations
+playwright-report
+test-results
