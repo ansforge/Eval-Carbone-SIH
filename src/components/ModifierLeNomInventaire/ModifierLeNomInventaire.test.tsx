@@ -95,6 +95,29 @@ describe('page modifier le nom de l’inventaire', () => {
         'http://localhost:3000/indicateurs-cles?nomEtablissement=Hopital+de+Paris%24%2400000001K&nomInventaire=nom+inventaire+correct',
       )
     })
+
+    it('quand la modification du nom échoue alors une alerte d’erreur apparaît et je reste sur la page', async () => {
+      // GIVEN
+      jeSuisUnUtilisateur()
+
+      vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
+      vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockResolvedValueOnce(false)
+      vi.spyOn(repositoryInventaires, 'modifierLeNomInventaireRepository').mockRejectedValueOnce(new Error('connexion perdue'))
+
+      renderComponent(await PageModifierLeNomInventaire(queryParams()))
+
+      const champNomInventaire = screen.getByLabelText('Nom de l’inventaire (minimum 4 caractères)')
+      fireEvent.change(champNomInventaire, { target: { value: 'nom inventaire correct' } })
+
+      // WHEN
+      const boutonModifier = screen.getByRole('button', { name: 'Modifier' })
+      fireEvent.click(boutonModifier)
+
+      // THEN
+      const alerteErreur = await screen.findByRole('alert')
+      expect(alerteErreur).toHaveTextContent('Le nom de l’inventaire n’a pas pu être modifié. Veuillez réessayer.')
+      expect(spyNextNavigation.useRouter.push).not.toHaveBeenCalled()
+    })
   })
 
   describe('en tant qu’admin', () => {

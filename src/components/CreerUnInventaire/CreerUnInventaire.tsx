@@ -3,6 +3,7 @@
 import { ReactElement } from 'react'
 
 import { formaterLeNomEtablissement } from '../../presenters/sharedPresenter'
+import AlerteErreur from '../sharedComponents/AlerteErreur'
 import NomInventaire from '../sharedComponents/NomInventaire'
 import { useCreerUnInventaire } from './useCreerUnInventaire'
 
@@ -11,7 +12,7 @@ type CreerUnInventaireProps = Readonly<{
 }>
 
 export default function CreerUnInventaire({ nomEtablissement }: CreerUnInventaireProps): ReactElement {
-  const { creerInventaire, isDisabled, isInvalid, nouveauNomInventaire, modifierNouveauNomInventaire } = useCreerUnInventaire()
+  const { creerInventaire, isDisabled, isErreur, isInvalid, nouveauNomInventaire, modifierNouveauNomInventaire } = useCreerUnInventaire()
 
   return (
     <div className="row justify-content-center">
@@ -19,6 +20,11 @@ export default function CreerUnInventaire({ nomEtablissement }: CreerUnInventair
         <h1 className="fw-bold">Créer un inventaire</h1>
         <p className="fw-bold">pour l’établissement {formaterLeNomEtablissement(nomEtablissement)}</p>
         <p>Pour créer un inventaire, vous aurez besoin de renseigner les modèles des équipements de votre parc informatique et leur quantité.</p>
+        {isErreur ? (
+          <AlerteErreur marge={12}>
+            <p>Le nom de l’inventaire n’a pas pu être vérifié. Veuillez réessayer.</p>
+          </AlerteErreur>
+        ) : null}
         <form action="/inventaire" onSubmit={creerInventaire}>
           <NomInventaire
             hasAsterisque={false}

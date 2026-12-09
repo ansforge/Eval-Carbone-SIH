@@ -1,6 +1,6 @@
 import { correspondanceTypeEquipementModeleModel } from '../generated/prisma/client'
 import prisma from './database'
-import { ApiError, ApiErrorJava, UnsupportedMediaTypeStatus } from './sharedRepository'
+import { erreurNumEcoEval } from './sharedRepository'
 
 export async function modifierUnReferentielRepository(formData: FormData): Promise<void> {
   const fichierReferentiel = formData.get('fichierReferentiel') as File
@@ -30,13 +30,7 @@ export async function modifierUnReferentielRepository(formData: FormData): Promi
     })
 
     if (!responseCalculs.ok) {
-      if (responseCalculs.status === UnsupportedMediaTypeStatus) {
-        const error = (await responseCalculs.json()) as ApiErrorJava
-        throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.detail}`)
-      } else {
-        const error = (await responseCalculs.json()) as ApiError
-        throw new Error(`Status: ${responseCalculs.status}, Status text: ${error.message}`)
-      }
+      throw await erreurNumEcoEval(responseCalculs)
     }
   }
 }

@@ -95,6 +95,29 @@ describe('page créer une simulation', () => {
       expect(spyNextNavigation.useRouter.push).toHaveBeenCalledWith('/inventaires')
       expect(spyNextNavigation.useRouter.refresh).toHaveBeenCalledWith()
     })
+
+    it('quand la duplication échoue alors une alerte d’erreur m’invite à vérifier la liste des inventaires et je reste sur la page', async () => {
+      // GIVEN
+      jeSuisUnUtilisateur()
+
+      vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
+      vi.spyOn(repositoryInventaires, 'isLeNomInventaireUtiliseRepository').mockResolvedValueOnce(false)
+      vi.spyOn(repositoryInventaires, 'dupliquerUnInventaireRepository').mockRejectedValueOnce(new Error('Status: 500, Status text: NumEcoEval indisponible'))
+
+      renderComponent(await PageDupliquerUnInventaire(queryParams()))
+
+      const champNomInventaire = screen.getByLabelText('Nom de l’inventaire (minimum 4 caractères)')
+      fireEvent.change(champNomInventaire, { target: { value: 'nom inventaire correct' } })
+
+      // WHEN
+      const boutonDupliquer = screen.getByRole('button', { name: 'Dupliquer' })
+      fireEvent.click(boutonDupliquer)
+
+      // THEN
+      const alerteErreur = await screen.findByRole('alert')
+      expect(alerteErreur).toHaveTextContent('La duplication n’a pas pu aboutir. Vérifiez la liste des inventaires avant de réessayer.')
+      expect(spyNextNavigation.useRouter.push).not.toHaveBeenCalled()
+    })
   })
 
   describe('en tant qu’admin', () => {

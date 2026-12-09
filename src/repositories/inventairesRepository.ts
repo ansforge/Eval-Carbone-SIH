@@ -2,14 +2,7 @@ import { inventairesParPage } from '../configuration'
 import { inventaireModel } from '../generated/prisma/client'
 import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation } from '../presenters/sharedPresenter'
 import prisma from './database'
-import { supprimerLesIndicateursImpactsEquipementsRepository } from './indicateursRepository'
-import {
-  Modele,
-  calculerEmpreinteRepository,
-  enregistrerLesModelesRepository,
-  recupererLesModelesRepository,
-  supprimerLesModelesRepository,
-} from './modelesRepository'
+import { Modele, calculerEmpreinteRepository, enregistrerLesModelesRepository, recupererLesModelesRepository } from './modelesRepository'
 
 export async function recupererLeTotalInventairesRepository(): Promise<number> {
   return prisma.inventaireModel.count()
@@ -41,19 +34,37 @@ export async function enregistrerUnInventaireNonCalculeRepository(
   nomInventaire: string,
   modeles: ReadonlyArray<Modele>,
 ): Promise<void> {
-  const dateInventaire = await supprimerUnInventaireRepository(nomEtablissement, nomInventaire)
+  const where = { nomEtablissement, nomInventaire }
+  const ancienInventaire = await prisma.inventaireModel.findFirst({ select: { dateInventaire: true }, where })
 
-  await enregistrerLesModelesRepository(dateInventaire, nomEtablissement, nomInventaire, modeles)
+  // NumEcoEval écrit avec ses propres connexions, hors de toute transaction d’ici, et enregistre une partie des lignes même
+  // quand il rejette l’import. Il écrit donc sous un nom de lot temporaire, que l’utilisateur ne consulte pas : l’inventaire
+  // réel ne change qu’une fois l’import accepté. Nom court et unique : nom_lot fait 255 caractères au plus et NumEcoEval
+  // identifie un lot par ce seul nom, tous établissements confondus.
+  const nomImport = `import-${crypto.randomUUID()}`
+  try {
+    await enregistrerLesModelesRepository(ancienInventaire?.dateInventaire ?? new Date(), nomEtablissement, nomImport, modeles)
+  } catch (error) {
+    // Si ce nettoyage échoue aussi, l’erreur de NumEcoEval reste celle qui remonte ; le lot temporaire apparaît alors dans
+    // la liste des inventaires, d’où l’utilisateur peut le supprimer, et l’inventaire réel est intact.
+    await supprimerUnInventaireRepository(nomEtablissement, nomImport).catch(() => undefined)
+    throw error
+  }
+
+  // Suppression puis renommage, dans cet ordre : renommer d’abord ferait supprimer le nouvel inventaire avec l’ancien.
+  const lotImporte = { nomEtablissement, nomInventaire: nomImport }
+  await prisma.$transaction([
+    prisma.inventaireModel.deleteMany({ where }),
+    prisma.modeleModel.deleteMany({ where }),
+    prisma.indicateurImpactEquipementModel.deleteMany({ where }),
+    prisma.inventaireModel.updateMany({ data: { nomInventaire }, where: lotImporte }),
+    prisma.modeleModel.updateMany({ data: { nomInventaire }, where: lotImporte }),
+  ])
 }
 
 export async function creerUnInventaireRepository(nomEtablissement: string, nomInventaire: string, modeles: ReadonlyArray<Modele>): Promise<void> {
-  const dateInventaire = await supprimerUnInventaireRepository(nomEtablissement, nomInventaire)
-
-  const isAjouter = await enregistrerLesModelesRepository(dateInventaire, nomEtablissement, nomInventaire, modeles)
-
-  if (isAjouter) {
-    await calculerEmpreinteRepository(nomEtablissement, nomInventaire)
-  }
+  await enregistrerUnInventaireNonCalculeRepository(nomEtablissement, nomInventaire, modeles)
+  await calculerEmpreinteRepository(nomEtablissement, nomInventaire)
 }
 
 export async function dupliquerUnInventaireRepository(nomEtablissement: string, ancienNomInventaire: string, nouveauNomInventaire: string): Promise<void> {
@@ -125,21 +136,12 @@ export async function modifierLeNomInventaireRepository(nomEtablissement: string
   })
 }
 
-export async function supprimerUnInventaireRepository(nomEtablissement: string, nomInventaire: string): Promise<Date> {
-  return prisma.$transaction(async (prisma): Promise<Date> => {
-    const inventaire = await prisma.inventaireModel.findFirst({
-      select: {
-        dateInventaire: true,
-      },
-      where: {
-        nomEtablissement,
-        nomInventaire,
-      },
-    })
-    await prisma.inventaireModel.deleteMany({ where: { nomEtablissement, nomInventaire } })
-    await supprimerLesModelesRepository(nomEtablissement, nomInventaire)
-    await supprimerLesIndicateursImpactsEquipementsRepository(nomEtablissement, nomInventaire)
+export async function supprimerUnInventaireRepository(nomEtablissement: string, nomInventaire: string): Promise<void> {
+  const where = { nomEtablissement, nomInventaire }
 
-    return inventaire?.dateInventaire ?? new Date()
-  })
+  await prisma.$transaction([
+    prisma.inventaireModel.deleteMany({ where }),
+    prisma.modeleModel.deleteMany({ where }),
+    prisma.indicateurImpactEquipementModel.deleteMany({ where }),
+  ])
 }
