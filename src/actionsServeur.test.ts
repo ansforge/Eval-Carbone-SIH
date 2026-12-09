@@ -145,6 +145,13 @@ function sessionDUnUtilisateur(): void {
   })
 }
 
+function sessionDUnAdmin(): void {
+  vi.mocked(getServerSession).mockResolvedValue({
+    expires: '2999-01-01',
+    user: { profile_atih: { entite: { libelle: 'ATIH' }, niveau: 'NATIONAL' } },
+  })
+}
+
 describe('server actions', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', () => {
@@ -196,6 +203,30 @@ describe('server actions', () => {
     // GIVEN
     sessionDUnUtilisateur()
     const actions = (await decouvrirLesActions()).filter(prendUnEtablissement)
+
+    // WHEN
+    const fautives = await actionsQui('refusent', actions, (action) => argumentsPour(action, etablissementDeLUtilisateur))
+
+    // THEN
+    expect(fautives).toStrictEqual([])
+  })
+
+  it('laissent passer le contrôle à un admin qui vise un établissement autre que le sien', async () => {
+    // GIVEN
+    sessionDUnAdmin()
+    const actions = (await decouvrirLesActions()).filter(prendUnEtablissement)
+
+    // WHEN
+    const fautives = await actionsQui('refusent', actions, (action) => argumentsPour(action, autreEtablissement))
+
+    // THEN
+    expect(fautives).toStrictEqual([])
+  })
+
+  it('laissent passer le contrôle à un admin quand elles ne visent aucun établissement', async () => {
+    // GIVEN
+    sessionDUnAdmin()
+    const actions = (await decouvrirLesActions()).filter((action) => !prendUnEtablissement(action))
 
     // WHEN
     const fautives = await actionsQui('refusent', actions, (action) => argumentsPour(action, etablissementDeLUtilisateur))
