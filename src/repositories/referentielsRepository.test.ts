@@ -7,11 +7,8 @@ vi.mock('./database', async () => ({ default: (await import('../testShared')).fa
 // The client fauxPrisma hands to $transaction callbacks: a write expected inside a transaction is asserted here, never on `prisma`
 const { transaction } = prisma as unknown as { transaction: typeof prisma }
 
-function formulaire(nomFichier: string, contenu: string): FormData {
-  const formData = new FormData()
-  formData.append('fichierReferentiel', new File([contenu], nomFichier, { type: 'text/csv' }))
-
-  return formData
+function formulaire(nomFichier: string, contenu: string): File {
+  return new File([contenu], nomFichier, { type: 'text/csv' })
 }
 
 describe('referentielsRepository', () => {

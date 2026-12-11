@@ -40,4 +40,21 @@ describe('route exporter les inventaires', () => {
     expect(ligne.split(';').slice(10, 12)).toStrictEqual(['12.5', '3'])
     expect(reste).toStrictEqual([])
   })
+
+  it('quand un champ texte commence par une formule alors il est neutralisé et ne déborde pas sur les cellules suivantes', async () => {
+    // GIVEN
+    vi.stubGlobal('File', File)
+    jeSuisUnAdmin()
+    vi.spyOn(repositoryIndicateurs, 'recupererTousLesIndicateursImpactsEquipementsRepository').mockResolvedValueOnce([
+      indicateurImpactEquipementModelFactory({ nomInventaire: '=HYPERLINK("http://x")', typeEquipement: 'Ecran;=1+1' }),
+    ])
+
+    // WHEN
+    const reponse = await GET()
+
+    // THEN
+    const ligne = (await reponse.text()).split('\n')[1]
+    expect(ligne).toContain(';"\'=HYPERLINK(""http://x"")";')
+    expect(ligne).toContain(';"Ecran;=1+1";')
+  })
 })
