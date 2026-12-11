@@ -2,6 +2,7 @@ import { RenderResult, render } from '@testing-library/react'
 import { UserEvent, userEvent } from '@testing-library/user-event'
 import { ClientSafeProvider } from 'next-auth/react'
 import { ReactElement } from 'react'
+import { Mock } from 'vitest'
 
 import * as authentification from './authentification'
 import { separator } from './configuration'
@@ -165,4 +166,44 @@ export function indicateurImpactEquipementSommeModelFactory(override?: Partial<I
     typeEquipement: 'Ordinateur portable',
     ...override,
   }
+}
+
+// Stands in for the Prisma client in repository tests: `vi.mock('./database', async () => ({ default: (await import('../testShared')).fauxPrisma() }))`.
+// $transaction hands its callback a separate client, exposed as `transaction`, so a test can tell a write that ran inside the
+// transaction from one that escaped it. Given an array of queries instead, it resolves them as Prisma does.
+export function fauxPrisma(): object {
+  const table = () => ({
+    count: vi.fn(),
+    createMany: vi.fn(),
+    deleteMany: vi.fn(),
+    findFirst: vi.fn(),
+    findMany: vi.fn(),
+    groupBy: vi.fn(),
+    updateMany: vi.fn(),
+  })
+  const client = () => ({
+    correspondanceTypeEquipementModeleModel: table(),
+    indicateurImpactEquipementModel: table(),
+    inventaireModel: table(),
+    modeleModel: table(),
+    referentielTypeEquipementModel: table(),
+  })
+  const transaction = client()
+
+  return {
+    ...client(),
+    $transaction: vi.fn(async (requetes: ReadonlyArray<unknown> | ((client: unknown) => Promise<unknown>)) =>
+      typeof requetes === 'function' ? requetes(transaction) : Promise.all(requetes),
+    ),
+    transaction,
+  }
+}
+
+// Replaces the global fetch with a mock answering each call with the next response, in order.
+export function stubFetch(...reponses: ReadonlyArray<Response>): Mock<typeof fetch> {
+  const fetchMock = vi.fn<typeof fetch>()
+  for (const reponse of reponses) fetchMock.mockResolvedValueOnce(reponse)
+  vi.stubGlobal('fetch', fetchMock)
+
+  return fetchMock
 }
