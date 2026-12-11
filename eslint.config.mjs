@@ -14,7 +14,19 @@ import tseslint from 'typescript-eslint'
 import prettierConfig from './prettier.config.mjs'
 
 export default defineConfig([
-  globalIgnores(['.next', 'coverage', 'eslint.config.mjs', 'next-env.d.ts', 'next.config.js', 'prettier.config.mjs', 'public', 'reports', 'src/generated']),
+  globalIgnores([
+    '.next',
+    'coverage',
+    'eslint.config.mjs',
+    'next-env.d.ts',
+    'next.config.js',
+    'playwright-report',
+    'prettier.config.mjs',
+    'public',
+    'reports',
+    'src/generated',
+    'test-results',
+  ]),
   nextPlugin.configs['core-web-vitals'],
   reactHooks.configs.flat.recommended,
   tseslint.configs.all,
