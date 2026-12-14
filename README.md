@@ -31,7 +31,9 @@ Le déploiement sur Kubernetes passe par le [chart Helm](https://gitlab.esante.g
 
 Les variables d'environnement du frontend se règlent dans ce chart :
 
-- Debugger Next-Auth : passer `frontend.env.NODE_ENV` à `development`.
+- Debugger Next-Auth : passer `frontend.env.NODE_ENV` à `development`. **Jamais en prod, et le temps du diagnostic seulement** :
+  le mode debug écrit jetons et profils dans les logs du pod (données personnelles, voir l'article 6 des CGU), et
+  `NODE_ENV=development` réactive aussi `MOCK_AUTH` s'il est défini (connexion sans Pasrel).
 - Certificats non vérifiés : le chart positionne `NODE_TLS_REJECT_UNAUTHORIZED=0`, NodeJS ne vérifie donc pas les certificats SSL lors des appels API.
 
 ### Schéma de la production

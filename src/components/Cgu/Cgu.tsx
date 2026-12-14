@@ -109,14 +109,29 @@ export default function Cgu(): ReactElement {
         </a>{' '}
         du Fournisseur d’identité.
         <br />
-        Ces données à caractère personnel collectées par le Fournisseur d’identité ne sont pas récupérées par le Service.
-        <br />
-        Hors Fournisseur d’identité, aucune donnée à caractère personnel n’est collectée ou traitée par le Service.
+        Le Service ne récupère pas les nom, prénom et adresse mail de l’Utilisateur. Il traite en revanche les données suivantes :
       </p>
+      <div className="wysiwyg mb-2">
+        <ul>
+          <li>
+            le profil d’habilitation de l’Utilisateur (établissement de rattachement, numéro FINESS, niveau d’habilitation), conservé dans le cookie de session
+            pour contrôler ses droits d’accès. Ce cookie ne contient aucun identifiant de l’Utilisateur ;
+          </li>
+          <li>l’adresse IP de l’Utilisateur, enregistrée dans les journaux techniques d’accès au Service, à des fins de sécurité et de bon fonctionnement.</li>
+        </ul>
+      </div>
       <h3>6.3 Destinataires des données</h3>
-      <p>Hors Fournisseur d’identité, aucune donnée à caractère personnel n’est collectée ou traitée par le Service.</p>
+      <p>
+        Les données mentionnées à l’article 6.2 sont accessibles uniquement à l’Editeur, à l’Opérateur et à ses prestataires techniques chargés de l’hébergement
+        du Service, dans la limite de leurs attributions. Elles ne sont en aucun cas cédées à des tiers.
+      </p>
       <h3>6.4 Durée de conservation des données</h3>
-      <p>Hors Fournisseur d’identité, aucune donnée à caractère personnel n’est collectée ou traitée par le Service.</p>
+      <div className="wysiwyg mb-2">
+        <ul>
+          <li>Profil d’habilitation : jusqu’à la déconnexion de l’Utilisateur, et au plus un mois (durée du cookie de session).</li>
+          <li>Journaux techniques d’accès contenant l’adresse IP : [DURÉE À CONFIRMER PAR L’HÉBERGEUR, 6 mois à 1 an].</li>
+        </ul>
+      </div>
       <h3>6.5 Cookies</h3>
       <p>
         Le Service est conçu pour être particulièrement attentif aux besoins des Utilisateurs. À cet égard, il y est fait usage de cookies.
@@ -140,21 +155,27 @@ export default function Cgu(): ReactElement {
         </thead>
         <tbody>
           <tr>
-            <td>next-auth.callback-url</td>
+            <td>__Secure-next-auth.callback-url</td>
             <td>Fonctionnement du site</td>
             <td>Authentification</td>
-            <td>Jusqu’à expiration de la session Utilisateur</td>
+            <td>Jusqu’à la fermeture du navigateur</td>
           </tr>
           <tr>
-            <td>next-auth.csrf-token</td>
+            <td>__Host-next-auth.csrf-token</td>
             <td>Fonctionnement du site</td>
             <td>Authentification</td>
-            <td>Jusqu’à expiration de la session Utilisateur</td>
+            <td>Jusqu’à la fermeture du navigateur</td>
           </tr>
           <tr>
-            <td>next-auth.session-token</td>
+            <td>__Secure-next-auth.state</td>
             <td>Fonctionnement du site</td>
-            <td>Mémoriser des informations liées à la session de l’utilisateur</td>
+            <td>Sécuriser la connexion auprès du Fournisseur d’identité</td>
+            <td>15 minutes</td>
+          </tr>
+          <tr>
+            <td>__Secure-next-auth.session-token</td>
+            <td>Fonctionnement du site</td>
+            <td>Mémoriser la session de l’Utilisateur : son profil d’habilitation (voir article 6.2)</td>
             <td>Un mois</td>
           </tr>
         </tbody>
