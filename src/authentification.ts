@@ -8,8 +8,13 @@ import { OAuthConfig } from 'next-auth/providers/oauth'
 
 import { separator } from './configuration'
 
+type ProfilAtihBrut = Readonly<{
+  entite: Readonly<{ finess?: string; libelle: string }>
+  niveau: string
+}>
+
 type Profil = Readonly<{
-  profile_atih: string
+  profile_atih: Readonly<{ idProfilSelectionne: number; profils: ReadonlyArray<ProfilAtihBrut> }>
   sub: string
 }>
 
@@ -47,15 +52,21 @@ const mockPasrelProvider = CredentialsProvider({
   name: 'Pasrel (mock)',
 })
 
+function profilMinimal({ entite: { finess, libelle }, niveau }: ProfilAtihBrut): ProfilAtihBrut {
+  return { entite: finess === undefined ? { libelle } : { finess, libelle }, niveau }
+}
+
 const authOptions = {
   callbacks: {
+    // À la connexion, le jeton est reconstruit plutôt qu'enrichi : il ne garde que ce que getProfilAtih lit, sans
+    // l'identifiant de l'utilisateur (sub) que next-auth y met par défaut. Les CGU (article 6.2) décrivent ce contenu.
     jwt({ token, profile, user }): JWT {
       if (profile !== undefined) {
-        // @ts-expect-error
-        token.profile_atih = profile.profile_atih.profils[profile.profile_atih.idProfilSelectionne]
+        const { idProfilSelectionne, profils } = (profile as unknown as Profil).profile_atih
+        return { profile_atih: profilMinimal(profils[idProfilSelectionne]) }
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- user is only set at sign-in, despite its type
       } else if (user !== undefined && 'profile_atih' in user) {
-        token.profile_atih = user.profile_atih
+        return { profile_atih: profilMinimal(user.profile_atih as ProfilAtihBrut) }
       }
 
       return token

@@ -99,18 +99,18 @@ describe('authentification', () => {
   })
 
   describe('callbacks', () => {
-    it('quand je me connecte via Pasrel alors le jeton garde le profil que j’ai sélectionné', async () => {
+    it('quand je me connecte via Pasrel alors le jeton ne garde que l’établissement et le niveau du profil que j’ai sélectionné', async () => {
       // GIVEN
       const options = await chargerLesOptions({ MOCK_AUTH: undefined })
-      const profilSelectionne = { entite: { finess: '2', libelle: 'B' }, niveau: 'ETABLISSEMENT' }
+      const profilSelectionne = { autre: 'champ', entite: { finess: '2', libelle: 'B', ville: 'X' }, niveau: 'ETABLISSEMENT' }
       const profile = { profile_atih: { idProfilSelectionne: 1, profils: [{ entite: { finess: '1', libelle: 'A' } }, profilSelectionne] } }
 
       // WHEN
       // @ts-expect-error -- only the fields the callback reads
-      const token = options.callbacks?.jwt?.({ profile, token: {} })
+      const token = options.callbacks?.jwt?.({ profile, token: { email: undefined, name: undefined, picture: undefined, sub: 'id-pasrel' } })
 
       // THEN
-      expect(token).toStrictEqual({ profile_atih: profilSelectionne })
+      expect(token).toStrictEqual({ profile_atih: { entite: { finess: '2', libelle: 'B' }, niveau: 'ETABLISSEMENT' } })
     })
 
     it('quand je me connecte via le faux Pasrel alors le jeton garde le profil de l’utilisateur', async () => {
@@ -120,7 +120,7 @@ describe('authentification', () => {
 
       // WHEN
       // @ts-expect-error -- only the fields the callback reads
-      const token = options.callbacks?.jwt?.({ token: {}, user: { id: 'mock-user', profile_atih: profilAtih } })
+      const token = options.callbacks?.jwt?.({ token: { sub: 'mock-user' }, user: { id: 'mock-user', profile_atih: profilAtih } })
 
       // THEN
       expect(token).toStrictEqual({ profile_atih: profilAtih })
