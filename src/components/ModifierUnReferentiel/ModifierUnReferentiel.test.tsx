@@ -2,8 +2,8 @@ import { fireEvent, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 
 import PageModifierUnReferentiel from '../../app/(connecte)/(admin)/modifier-un-referentiel/page'
-import * as repositoryReferentiels from '../../repositories/referentielsRepository'
 import { renderComponent, jeSuisUnAdmin, jeSuisUnUtilisateur, textMatcher } from '../../testShared'
+import * as action from './action'
 
 describe('page modifier un référentiel', () => {
   describe('en tant qu’admin', () => {
@@ -38,7 +38,8 @@ describe('page modifier un référentiel', () => {
       // GIVEN
       jeSuisUnAdmin()
 
-      vi.spyOn(repositoryReferentiels, 'modifierUnReferentielRepository').mockResolvedValueOnce()
+      // jsdom loses the file name and type when it builds a FormData from a form, so the action's validation is covered in action.test.ts
+      vi.spyOn(action, 'modifierUnReferentielAction').mockResolvedValueOnce()
 
       const { user } = renderComponent(await PageModifierUnReferentiel())
 
@@ -62,9 +63,7 @@ describe('page modifier un référentiel', () => {
       )
       expect(alerteMessageSucces).toBeInTheDocument()
 
-      const formData = new FormData()
-      formData.append('fichierReferentiel', fichierReferentiel)
-      expect(repositoryReferentiels.modifierUnReferentielRepository).toHaveBeenCalledWith(formData)
+      expect(action.modifierUnReferentielAction).toHaveBeenCalledOnce()
     })
 
     it('quand je valide le formulaire avec un mauvais fichier CSV alors une alerte d’erreur apparaît', async () => {
@@ -72,7 +71,7 @@ describe('page modifier un référentiel', () => {
       jeSuisUnAdmin()
 
       const messageErreur = 'message d’erreur'
-      vi.spyOn(repositoryReferentiels, 'modifierUnReferentielRepository').mockRejectedValueOnce(new Error(messageErreur))
+      vi.spyOn(action, 'modifierUnReferentielAction').mockRejectedValueOnce(new Error(messageErreur))
 
       renderComponent(await PageModifierUnReferentiel())
 

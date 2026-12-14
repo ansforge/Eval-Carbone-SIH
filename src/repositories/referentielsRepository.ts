@@ -2,9 +2,8 @@ import { correspondanceTypeEquipementModeleModel } from '../generated/prisma/cli
 import prisma from './database'
 import { erreurNumEcoEval } from './sharedRepository'
 
-export async function modifierUnReferentielRepository(formData: FormData): Promise<void> {
-  const fichierReferentiel = formData.get('fichierReferentiel') as File
-
+// The file name must already be validated: it picks the NumEcoEval endpoint
+export async function modifierUnReferentielRepository(fichierReferentiel: File): Promise<void> {
   if (fichierReferentiel.name === 'correspondanceTypeEquipement.csv') {
     const correspondancesTypeEquipement = (await fichierReferentiel.text())
       .split(/\r\n|\r|\n/)
@@ -20,6 +19,7 @@ export async function modifierUnReferentielRepository(formData: FormData): Promi
       })
     await enregistrerCorrespondancesTypeEquipementRepository(correspondancesTypeEquipement)
   } else {
+    const formData = new FormData()
     formData.append('file', fichierReferentiel)
 
     const url = new URL(`${process.env.REFERENTIELS_URL}/referentiel/${fichierReferentiel.name.replace('.csv', '')}/csv`)
