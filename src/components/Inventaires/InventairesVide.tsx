@@ -11,7 +11,7 @@ export default function InventairesVide({ isAdmin }: InventairesVideProps): Reac
       <div className="col-md-5 text-center">
         <h2 className="fw-bold">Créez un inventaire de votre parc informatique</h2>
         <p>Calculez l’empreinte environnementale de cet inventaire et identifiez les actions permettant de la réduire.</p>
-        <svg aria-hidden height="200" viewBox="0 0 120 120" width="200" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden className="illustration" height="200" viewBox="0 0 120 120" width="200" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M77.823 46.405C77.823 28.508 63.315 14 45.418 14S13.013 28.508 13.013 46.405 27.52 78.81 45.418 78.81s32.405-14.508 32.405-32.405"
             fill="#F2F3F7"

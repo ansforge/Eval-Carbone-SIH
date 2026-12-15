@@ -201,7 +201,7 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
             </Link>
           </div>
           <div className="col-md-6 text-center">
-            <svg aria-hidden height="350" viewBox="0 0 120 120" width="350" xmlns="http://www.w3.org/2000/svg">
+            <svg aria-hidden className="illustration" height="350" viewBox="0 0 120 120" width="350" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M44.62 106.013h-.001c-21.523 0-38.971-17.166-38.971-38.34V22.957c3.047 3.337 9.164 6.18 21.584 6.372H44.62c21.523 0 38.97 17.165 38.97 38.342 0 21.175-17.447 38.341-38.97 38.341"
                 fill="#F2F3F7"

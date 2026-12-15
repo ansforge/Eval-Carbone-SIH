@@ -134,36 +134,40 @@ export default function Cgu(): ReactElement {
         <br />
         Les cookies déposés par le Service sont les suivants :
       </p>
-      <table className="table table-bordered">
-        <thead>
-          <tr>
-            <th scope="col">Intitulé des cookies</th>
-            <th scope="col">Type</th>
-            <th scope="col">Finalité</th>
-            <th scope="col">Durée de conservation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>next-auth.callback-url</td>
-            <td>Fonctionnement du site</td>
-            <td>Authentification</td>
-            <td>Jusqu’à expiration de la session Utilisateur</td>
-          </tr>
-          <tr>
-            <td>next-auth.csrf-token</td>
-            <td>Fonctionnement du site</td>
-            <td>Authentification</td>
-            <td>Jusqu’à expiration de la session Utilisateur</td>
-          </tr>
-          <tr>
-            <td>next-auth.session-token</td>
-            <td>Fonctionnement du site</td>
-            <td>Mémoriser des informations liées à la session de l’utilisateur</td>
-            <td>Un mois</td>
-          </tr>
-        </tbody>
-      </table>
+      {/* Scrolls on its own on narrow screens instead of the whole page: focusable so the keyboard can scroll it */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable region must be focusable */}
+      <div aria-label="Cookies déposés par le Service" className="table-responsive" role="region" tabIndex={0}>
+        <table className="table table-bordered">
+          <thead>
+            <tr>
+              <th scope="col">Intitulé des cookies</th>
+              <th scope="col">Type</th>
+              <th scope="col">Finalité</th>
+              <th scope="col">Durée de conservation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>next-auth.callback-url</td>
+              <td>Fonctionnement du site</td>
+              <td>Authentification</td>
+              <td>Jusqu’à expiration de la session Utilisateur</td>
+            </tr>
+            <tr>
+              <td>next-auth.csrf-token</td>
+              <td>Fonctionnement du site</td>
+              <td>Authentification</td>
+              <td>Jusqu’à expiration de la session Utilisateur</td>
+            </tr>
+            <tr>
+              <td>next-auth.session-token</td>
+              <td>Fonctionnement du site</td>
+              <td>Mémoriser des informations liées à la session de l’utilisateur</td>
+              <td>Un mois</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h3>6.6 Droit des personnes concernées</h3>
       <p>
         Chaque Utilisateur est informé qu’il bénéficie, conformément au RGDP et à la Loi Informatique et Libertés modifiée, d’un droit d’opposition, d’accès, de

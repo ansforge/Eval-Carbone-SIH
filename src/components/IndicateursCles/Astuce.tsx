@@ -7,7 +7,7 @@ export default function Astuce({ children }: PropsWithChildren): ReactElement {
     <div className={`border rounded-sm top-left-radius-0 p-3 mt-4 ${styles.astuce}`}>
       <div className="row">
         <div className="col-md-2">
-          <svg aria-hidden height="120" width="120" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden className="illustration" height="120" width="120" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M89.13 60.97c0 15.742-12.761 28.503-28.502 28.503-15.742 0-28.503-12.761-28.503-28.502s12.76-28.502 28.503-28.502c15.74 0 28.502 12.76 28.502 28.502"
               fill="#F2F3F7"

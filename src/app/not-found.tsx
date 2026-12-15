@@ -35,7 +35,7 @@ export default async function NotFound(): Promise<ReactElement> {
               </Link>
             </div>
             <div className="col-md-4">
-              <svg aria-hidden height="200" viewBox="0 0 120 120" width="200" xmlns="http://www.w3.org/2000/svg">
+              <svg aria-hidden className="illustration" height="200" viewBox="0 0 120 120" width="200" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M114.269 44.031C114.269 24.684 98.585 9 79.238 9S44.207 24.684 44.207 44.031s15.684 35.031 35.03 35.031c19.348 0 35.032-15.684 35.032-35.031"
                   fill="#F2F3F7"

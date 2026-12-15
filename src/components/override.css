@@ -9,6 +9,12 @@
   outline-offset: 0.3rem;
 }
 
+/* Decorative SVGs carry a fixed width: they shrink with the screen instead of making the page scroll (RGAA 10.11). */
+.illustration {
+  height: auto;
+  max-width: 100%;
+}
+
 .js-tablist__link.selected {
   border-bottom-color: var(--primary);
 }
