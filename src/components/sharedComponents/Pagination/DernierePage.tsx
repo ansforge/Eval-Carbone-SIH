@@ -25,7 +25,7 @@ export default function DernierePage({ nombreDeResultat, pageCourante }: Dernier
       <svg aria-hidden="true" className="svg-icon svg-angle-right" focusable="false">
         <use xlinkHref="svg-icons/icon-sprite.svg#angle-right" />
       </svg>
-      <span className="sr-only">Page suivante</span>
+      <span className="sr-only">Dernière page</span>
     </Link>
   )
 }

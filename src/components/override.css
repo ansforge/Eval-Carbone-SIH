@@ -2,6 +2,13 @@
   min-height: calc(100vh - 300px);
 }
 
+/* The design system draws keyboard focus only under [data-whatintent=keyboard], set by a script this app does not
+   load, and .page-link:focus removes the outline: without this, focus on the pagination is invisible (RGAA 10.7). */
+.page-link:focus-visible {
+  outline: 0.2rem dashed;
+  outline-offset: 0.3rem;
+}
+
 .js-tablist__link.selected {
   border-bottom-color: var(--primary);
 }

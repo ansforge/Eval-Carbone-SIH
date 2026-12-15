@@ -537,11 +537,11 @@ describe('page inventaires', () => {
         const menu = within(navigation).getByRole('list')
         const menuItems = within(menu).getAllByRole('listitem')
         expect(menuItems).toHaveLength(3)
-        const lienPagePrecedente = within(menuItems[0]).getByRole('link', { name: 'Page précédente' })
+        const lienPagePrecedente = within(menuItems[0]).getByRole('link', { name: 'Première page' })
         expect(lienPagePrecedente).toHaveAttribute('href', '/inventaires')
         expect(menuItems[1]).toHaveTextContent('Page courante 1')
         expect(menuItems[1]).toHaveAttribute('aria-current', 'page')
-        const lienPageSuivante = within(menuItems[2]).getByRole('link', { name: 'Page suivante' })
+        const lienPageSuivante = within(menuItems[2]).getByRole('link', { name: 'Dernière page' })
         expect(lienPageSuivante).toHaveAttribute('href', '/inventaires?page=0')
       })
 
