@@ -23,7 +23,10 @@ export default function InventairesLayout({ presenter }: InventairesLayoutProps)
         <div>
           <h1 className="fw-bold">
             Inventaires
-            <InfoBulle label="Un inventaire est la liste détaillée d’un parc informatique, soit la liste d’équipements (ordinateurs, serveurs, etc.). L’empreinte environnementale est calculée en fonction de l’inventaire." />
+            <InfoBulle
+              label="Un inventaire est la liste détaillée d’un parc informatique, soit la liste d’équipements (ordinateurs, serveurs, etc.). L’empreinte environnementale est calculée en fonction de l’inventaire."
+              sujet="Inventaires"
+            />
           </h1>
           <div>Retrouvez vos inventaires et consultez leur empreinte environnementale.</div>
         </div>

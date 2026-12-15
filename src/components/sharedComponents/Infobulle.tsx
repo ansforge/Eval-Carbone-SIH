@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 
 type InfoBulleProps = Readonly<{
   label: string
+  sujet: string
 }>
 
 type Position = Readonly<{
@@ -15,7 +16,7 @@ type Position = Readonly<{
 // Gap between the trigger and the bubble, as @reach/tooltip placed it.
 const ecart = 8
 
-export default function InfoBulle({ label }: InfoBulleProps): ReactElement {
+export default function InfoBulle({ label, sujet }: InfoBulleProps): ReactElement {
   const [position, setPosition] = useState<Position | null>(null)
   const [isMonte, setIsMonte] = useState(false)
   const declencheur = useRef<HTMLButtonElement>(null)
@@ -72,7 +73,7 @@ export default function InfoBulle({ label }: InfoBulleProps): ReactElement {
         <svg aria-hidden className="svg-icon svg-question-circle" focusable="false">
           <use xlinkHref="/svg-icons/icon-sprite.svg#question-circle" />
         </svg>
-        <span className="sr-only">Aide</span>
+        <span className="sr-only">Aide : {sujet}</span>
       </button>
       {isMonte
         ? createPortal(

@@ -12,7 +12,7 @@ export default function DureeDeVie(): ReactElement {
   return (
     <>
       <label htmlFor="dureeDeVie">Durée de vie en années</label>
-      <InfoBulle label="Par exemple, en inscrivant le chiffre 2, la durée de vie souhaitée de chaque équipement augmentera de 2 ans." />
+      <InfoBulle label="Par exemple, en inscrivant le chiffre 2, la durée de vie souhaitée de chaque équipement augmentera de 2 ans." sujet="Durée de vie" />
       <input
         aria-describedby="dureeDeVieDescription"
         className="form-control"

@@ -15,7 +15,7 @@ export default function Indicateur({ coin, texteInfoBulle, titre, valeur, unite 
     <section className={`col-md border rounded-sm ${coin}-radius-0 p-4 m-2 text-center bg-white`}>
       <h2 className="h4">
         {titre}
-        <InfoBulle label={texteInfoBulle} />
+        <InfoBulle label={texteInfoBulle} sujet={titre} />
       </h2>
       <div className="h1 fw-bold">{valeur}</div>
       <div>{unite}</div>

@@ -31,7 +31,10 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           <section className="col-md-4 mr-1">
             <h2 className="h3">
               Empreinte carbone par an
-              <InfoBulle label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)." />
+              <InfoBulle
+                label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)."
+                sujet="Empreinte carbone par an"
+              />
             </h2>
             <div className="h1 fw-bold">{formaterDeuxChiffresApresLaVirgule(presenter.indicateursImpactsEquipements.empreinteCarbone)}</div>
             <div>

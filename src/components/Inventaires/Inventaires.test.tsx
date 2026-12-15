@@ -414,7 +414,7 @@ describe('page inventaires', () => {
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
-        const aide = screen.getByRole('button', { name: 'Aide' })
+        const aide = screen.getByRole('button', { name: 'Aide : Inventaires' })
         expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
 
         // WHEN
@@ -440,7 +440,7 @@ describe('page inventaires', () => {
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
-        const aide = screen.getByRole('button', { name: 'Aide' })
+        const aide = screen.getByRole('button', { name: 'Aide : Inventaires' })
 
         // WHEN
         fireEvent.mouseEnter(aide)

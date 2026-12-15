@@ -69,7 +69,10 @@ export default function TableauComparatif({ presenterCompare, presenterReference
       <div className="border rounded-sm top-left-radius-0 p-5 mb-5 bg-white">
         <h2 className="h3 fw-bold">
           Empreinte carbone par an
-          <InfoBulle label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)." />
+          <InfoBulle
+            label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)."
+            sujet="Empreinte carbone par an"
+          />
         </h2>
         <div className="row">
           <div className="col-md-6 border-r pr-4">
