@@ -11,7 +11,10 @@ test('un utilisateur crée un inventaire, calcule son empreinte puis le supprime
   await expect(page.getByText(nomInventaire, { exact: true })).toBeVisible()
   const premierEquipement = page.getByRole('group').first()
   await premierEquipement.getByRole('button').first().click()
-  await premierEquipement.getByLabel('Quantité', { exact: true }).first().fill('10')
+  await premierEquipement
+    .getByLabel(/^Quantité/)
+    .first()
+    .fill('10')
   await page.getByRole('button', { name: 'Calculer l’empreinte' }).first().click()
 
   await expect(page.getByRole('heading', { name: 'Empreinte carbone par an' })).toBeVisible()
