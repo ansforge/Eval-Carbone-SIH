@@ -2,7 +2,7 @@
 
 ## Pourquoi une migration manuelle
 
-NumEcoEval gère seul le schéma de la base. Chaque service exécute son `schema.sql` à chaque
+NumEcoEval gère seul le schéma de la base, à une table près (voir [Tables de l'application](#tables-de-lapplication)). Chaque service exécute son `schema.sql` à chaque
 démarrage (`CREATE TABLE IF NOT EXISTS`, `ALTER … ADD COLUMN IF NOT EXISTS`) et Hibernate complète
 en mode `update` : il n'y a ni Flyway ni Liquibase. Ces `schema.sql` sont pensés pour une base
 vide.
@@ -28,3 +28,19 @@ Une migration passée en prod est un historique : on complète son journal d'ex�
 plus ses scripts.
 
 - [numecoeval-2.2.1](numecoeval-2.2.1/README.md) — NumEcoEval 1.3.0 → 2.2.1
+
+## Tables de l'application
+
+Une seule table appartient à l'application, `ref_correspondance_type_equipement`. Elle vit dans la
+même base que NumEcoEval, et son schéma est dans [`eval-carbone/`](eval-carbone/) : scripts SQL
+numérotés, rejouables sans risque. `pnpm load_referentiels` et la CI les appliquent ; sur un nouvel
+environnement, les lancer à la main dans l'ordre. Un changement de cette table se fait par un nouveau
+script, jamais en modifiant un script déjà passé en prod.
+
+## Le schéma vu par l'application
+
+`src/schema.prisma` est écrit à la main. La CI démarre la version de NumEcoEval que fixe
+`TAG` dans `.env.example`, applique `eval-carbone/`, puis `pnpm check:schema-numecoeval` vérifie
+chaque table et chaque colonne que l'application lit ou écrit : existence, type compatible, et pas de
+NULL possible là où le schéma Prisma n'en attend pas. Avant de monter de version NumEcoEval, changer
+`TAG` et relancer la CI montre ce qui casse.

@@ -5,6 +5,7 @@
   "scripts": {
     "amibroken": "pnpm dedupe --check && pnpm lint:format && pnpm lint:css && pnpm typecheck && pnpm lint:typescript && pnpm test:coverage && pnpm deadcode",
     "build": "pnpm prisma:generate && next build",
+    "check:schema-numecoeval": "node scripts/verifierSchemaNumEcoEval.mts",
     "deadcode": "knip",
     "depcheck": "depcheck",
     "dev": "next dev",

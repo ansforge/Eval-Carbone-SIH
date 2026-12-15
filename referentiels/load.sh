@@ -7,7 +7,8 @@ for referentiel in $REFERENTIELS; do
   echo ""
 done
 
-cat ref_correspondance_type_equipement.sql | docker exec -i postgresdb psql -U postgres postgres
+docker exec -i postgresdb psql -U postgres -v ON_ERROR_STOP=1 postgres < ../migrations/eval-carbone/1-ref_correspondance_type_equipement.sql
+docker exec -i postgresdb psql -U postgres postgres -c "TRUNCATE TABLE ref_correspondance_type_equipement"
 
 docker cp input_ref/correspondanceTypeEquipement.csv postgresdb:/docker-entrypoint-initdb.d/correspondanceTypeEquipement.csv
 

@@ -26,8 +26,41 @@ jobs:
 
       - run: pnpm build
 
+  # src/schema.prisma est écrit à la main : vérifié contre la base que crée la version de NumEcoEval fixée par TAG dans .env.example
+  schema-numecoeval:
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE_ENV_FILES: .env.example
+      LOGGING_LEVEL_ROOT: INFO # ERROR dans .env.example masque la ligne « Started …Application » attendue plus bas
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Chaque service crée ses tables au démarrage
+      - run: docker compose up -d api-rest-referentiels api-rest-expositiondonneesentrees api-event-calculs
+
+      - run: |
+          timeout 300 bash -c 'until [ "$(docker compose logs api-rest-referentiels api-rest-expositiondonneesentrees api-event-calculs | grep -c "Started .*Application")" -ge 3 ]; do sleep 5; done'
+
+      - run: |
+          for script in migrations/eval-carbone/*.sql; do
+            docker compose exec -T postgresdb psql -U postgres -v ON_ERROR_STOP=1 < "$script"
+          done
+
+      - shell: bash # pipefail : un psql en échec fait échouer l'étape
+        run: |
+          docker compose exec -T postgresdb psql -U postgres -At -F $'\t' \
+            -c "SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema = current_schema()" \
+            | node scripts/verifierSchemaNumEcoEval.mts
+
+      - if: failure()
+        run: docker compose logs
+
   publish-image:
-    needs: quality-gate
+    needs: [quality-gate, schema-numecoeval]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
