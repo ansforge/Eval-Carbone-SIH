@@ -256,6 +256,7 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           href="https://esante.gouv.fr/strategie-nationale/ethique-et-numerique/ecoresponsabilite"
           rel="external noopener noreferrer"
           target="_blank"
+          title="Consultez la page dédiée à l’éco-responsabilité (nouvelle fenêtre)"
         >
           Consultez la page dédiée à l’éco-responsabilité
         </Link>

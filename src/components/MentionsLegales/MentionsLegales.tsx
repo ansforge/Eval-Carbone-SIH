@@ -30,13 +30,14 @@ export default function MentionsLegales(): ReactElement {
           href="https://gitlab-forge.din.developpement-durable.gouv.fr/pub/numeco/m4g/numecoeval"
           rel="external noopener noreferrer"
           target="_blank"
+          title="NumEcoEval (nouvelle fenêtre)"
         >
           NumEcoEval
         </a>{' '}
         mis à disposition par le Ministère de la transition écologique.
         <br />
         Ce service utilise les facteurs d’impact environnemental du « Starter kit » de la société{' '}
-        <a className="external-link" href="https://db.resilio.tech/kit" rel="external noopener noreferrer" target="_blank">
+        <a className="external-link" href="https://db.resilio.tech/kit" rel="external noopener noreferrer" target="_blank" title="Resilio (nouvelle fenêtre)">
           Resilio
         </a>{' '}
         .

@@ -104,7 +104,12 @@ export default function Cgu(): ReactElement {
       <p>
         Les catégories des données collectées et traitées par les Fournisseurs d’identité sont les données d’identification nécessaires à la création du compte
         de l’Utilisateur et à son accès au Service (nom, prénom, adresse mail professionnelle). Voir les mentions{' '}
-        <a href="https://sap.atih.sante.fr/plage2018/mentionsCNIL.html" rel="external noopener noreferrer" target="_blank">
+        <a
+          href="https://sap.atih.sante.fr/plage2018/mentionsCNIL.html"
+          rel="external noopener noreferrer"
+          target="_blank"
+          title="Protection des données personnelles (nouvelle fenêtre)"
+        >
           Protection des données personnelles
         </a>{' '}
         du Fournisseur d’identité.
