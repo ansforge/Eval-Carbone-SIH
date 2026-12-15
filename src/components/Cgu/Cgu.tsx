@@ -188,7 +188,7 @@ export default function Cgu(): ReactElement {
         préalable, la reproduction ainsi que toute utilisation des œuvres, autres que la consultation individuelle et privée sont interdites.
         <br />
         Le Service réutilise le code du produit NumEcoEval mis à disposition en open source par le Ministère de la Transition Ecologique et les facteurs
-        d’impact du « Starter kit » publiés par la société Résilio.
+        d’impact du « <span lang="en">Starter kit</span> » publiés par la société Résilio.
       </p>
       <h3>Article 8. Loi applicable et tribunaux compétents</h3>
       <p>
