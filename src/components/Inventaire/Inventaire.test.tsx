@@ -66,7 +66,7 @@ describe('page inventaires', () => {
       renderComponent(await PageInventaire(queryParams()))
 
       // THEN
-      const champHeure = screen.getByLabelText('Heures d’utilisation par jour')
+      const champHeure = screen.getByLabelText(/^Heures d’utilisation par jour \*/)
       expect(champHeure).toBeRequired()
     })
 

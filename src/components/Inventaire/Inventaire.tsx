@@ -56,7 +56,10 @@ export default function Inventaire({ nomEtablissement, nomInventaire, presenter 
         </AlerteErreur>
       ) : null}
       <h2 className="text-center fw-bold">Renseigner les équipements</h2>
-      <p className="text-center">Pour calculer l’empreinte environnementale de l’inventaire, vous devez renseigner au moins un modèle d’équipement.</p>
+      <p className="text-center">
+        Pour calculer l’empreinte environnementale de l’inventaire, vous devez renseigner au moins un modèle d’équipement.
+        <br />* champs obligatoires
+      </p>
       {presenter.equipementsAvecSesModeles.map((equipementAvecSesModeles): ReactElement => {
         const id = formaterEnIdentifiant(equipementAvecSesModeles.type)
 

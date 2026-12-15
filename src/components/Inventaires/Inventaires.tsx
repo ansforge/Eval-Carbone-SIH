@@ -43,8 +43,8 @@ export default function Inventaires({
                   {!isAdmin && inventaire.statut === StatutsInventaire.TRAITE && (
                     <>
                       <input id={`comparer${inventaire.id}`} onChange={mettreAJourNombreInventaireCoche} type="checkbox" value={inventaire.nomInventaire} />
-                      <label className="hidden" htmlFor={`comparer${inventaire.id}`}>
-                        {inventaire.nomInventaire}
+                      <label className="sr-only" htmlFor={`comparer${inventaire.id}`}>
+                        Comparer {inventaire.nomInventaire}
                       </label>
                       {'  '}
                     </>
