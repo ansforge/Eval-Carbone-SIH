@@ -8,7 +8,9 @@ import {
   enregistrerUnInventaireNonCalculeRepository,
   isLeNomInventaireUtiliseRepository,
   modifierLeNomInventaireRepository,
+  recupererLeStatutInventaireRepository,
   recupererLesInventairesPaginesRepository,
+  recupererLesInventairesRepository,
   supprimerUnInventaireRepository,
 } from './inventairesRepository'
 
@@ -146,7 +148,9 @@ describe('inventairesRepository', () => {
       expect(new URL(fetchMock.mock.calls[0][0] as URL).searchParams.get('dateLot')).toBe('2024-01-02')
       expect(fetchMock.mock.calls[1][1]?.body).toBe(JSON.stringify({ nomLot: nomInventaire }))
       expect(vi.mocked(prisma.$transaction).mock.invocationCallOrder[0]).toBeLessThan(fetchMock.mock.invocationCallOrder[1])
-      expect(transaction.inventaireModel.updateMany).toHaveBeenCalledWith({ data: { statut: 'TRAITE' }, where: inventaire })
+      // Le statut appartient à NumEcoEval : seul le renommage du lot temporaire écrit dans en_donnees_entrees
+      expect(prisma.inventaireModel.updateMany).toHaveBeenCalledOnce()
+      expect(transaction.inventaireModel.updateMany).not.toHaveBeenCalled()
     })
 
     it('quand l’envoi du CSV échoue alors le calcul n’est pas lancé et l’erreur remonte', async () => {
@@ -171,33 +175,30 @@ describe('inventairesRepository', () => {
       ])
       // FrozenDate ignores its arguments: freeze time only once the purchase date above is built
       vi.stubGlobal('Date', FrozenDate)
-      vi.mocked(prisma.inventaireModel.findFirst).mockResolvedValueOnce(inventaireModelFactory({ statut: 'TRAITE' }))
-      const fetchMock = stubFetch(rapportImport(1), new Response())
+      const fetchMock = stubFetch(Response.json({ statut: 'TERMINE' }), rapportImport(1), new Response())
 
       // WHEN
       await dupliquerUnInventaireRepository(nomEtablissement, nomInventaire, 'ma copie')
 
       // THEN
       expect(prisma.modeleModel.findMany).toHaveBeenCalledWith({ where: inventaire })
-      expect(urlsAppelees(fetchMock)).toStrictEqual(['/entrees/csv', '/entrees/calculs/soumission'])
-      expect(fetchMock.mock.calls[1][1]?.body).toBe(JSON.stringify({ nomLot: 'ma copie' }))
+      expect(urlsAppelees(fetchMock)).toStrictEqual(['/entrees/calculs/statut', '/entrees/csv', '/entrees/calculs/soumission'])
+      expect(fetchMock.mock.calls[2][1]?.body).toBe(JSON.stringify({ nomLot: 'ma copie' }))
 
-      const csv = (fetchMock.mock.calls[0][1]?.body as FormData).get('csvEquipementPhysique') as File
+      const csv = (fetchMock.mock.calls[1][1]?.body as FormData).get('csvEquipementPhysique') as File
       expect((await csv.text()).split('\n')[1]).toBe(';Laptop;2;;1991-04-15;1996-04-15;5;Ordinateur portable;;France;;;;;;;0.5')
     })
 
     it('quand je duplique un inventaire en attente alors la copie n’est pas calculée', async () => {
       // GIVEN
       vi.mocked(prisma.modeleModel.findMany).mockResolvedValueOnce([modeleModelFactory()])
-      vi.mocked(prisma.inventaireModel.findFirst).mockResolvedValueOnce(inventaireModelFactory({ statut: 'EN_ATTENTE' }))
-      const fetchMock = stubFetch(rapportImport(1))
+      const fetchMock = stubFetch(Response.json({ statut: 'EN_COURS' }), rapportImport(1))
 
       // WHEN
       await dupliquerUnInventaireRepository(nomEtablissement, nomInventaire, 'ma copie')
 
       // THEN
-      expect(urlsAppelees(fetchMock)).toStrictEqual(['/entrees/csv'])
-      expect(transaction.inventaireModel.updateMany).not.toHaveBeenCalled()
+      expect(urlsAppelees(fetchMock)).toStrictEqual(['/entrees/calculs/statut', '/entrees/csv'])
     })
   })
 
@@ -279,6 +280,66 @@ describe('inventairesRepository', () => {
 
       // THEN
       expect(prisma.inventaireModel.findMany).toHaveBeenCalledWith({ orderBy: { dateInventaire: 'desc' }, skip: 30, take: 15 })
+    })
+  })
+
+  describe('statut d’un inventaire', () => {
+    it.each([
+      ['TERMINE', 'TRAITE'],
+      ['EN_COURS', 'EN_ATTENTE'],
+    ])('quand NumEcoEval répond %s alors l’inventaire est %s', async (statutNumEcoEval, statut) => {
+      // GIVEN
+      const fetchMock = stubFetch(Response.json({ etat: '100%', statut: statutNumEcoEval }))
+
+      // WHEN
+      const resultat = await recupererLeStatutInventaireRepository(nomEtablissement, nomInventaire)
+
+      // THEN
+      expect(resultat).toBe(statut)
+      expect((fetchMock.mock.calls[0][0] as URL).toString()).toBe(
+        'http://numecoeval.test/entrees/calculs/statut?nomLot=mon+inventaire&nomOrganisation=Hopital+de+Paris',
+      )
+      expect(fetchMock.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal)
+    })
+
+    it('quand l’inventaire n’a aucun équipement alors NumEcoEval répond 404 et l’inventaire est en attente', async () => {
+      // GIVEN
+      stubFetch(Response.json({ code: '404' }, { status: 404 }))
+
+      // WHEN
+      const resultat = await recupererLeStatutInventaireRepository(nomEtablissement, nomInventaire)
+
+      // THEN
+      expect(resultat).toBe('EN_ATTENTE')
+    })
+
+    it('quand NumEcoEval plante alors l’erreur remonte', async () => {
+      // GIVEN
+      stubFetch(Response.json({ message: 'Erreur interne' }, { status: 500 }))
+
+      // WHEN
+      const statut = recupererLeStatutInventaireRepository(nomEtablissement, nomInventaire)
+
+      // THEN
+      await expect(statut).rejects.toThrow('Status: 500, Status text: Erreur interne')
+    })
+
+    it('quand je liste les inventaires alors chacun porte le statut que NumEcoEval lui donne', async () => {
+      // GIVEN
+      vi.mocked(prisma.inventaireModel.findMany).mockResolvedValueOnce([
+        inventaireModelFactory({ nomInventaire: 'calculé' }),
+        inventaireModelFactory({ nomInventaire: 'en attente' }),
+      ])
+      stubFetch(Response.json({ statut: 'TERMINE' }), Response.json({ statut: 'EN_COURS' }))
+
+      // WHEN
+      const inventaires = await recupererLesInventairesRepository(nomEtablissement)
+
+      // THEN
+      expect(inventaires.map(({ nomInventaire, statut }) => [nomInventaire, statut])).toStrictEqual([
+        ['calculé', 'TRAITE'],
+        ['en attente', 'EN_ATTENTE'],
+      ])
     })
   })
 })

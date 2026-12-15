@@ -6,9 +6,10 @@ import { Mock } from 'vitest'
 
 import * as authentification from './authentification'
 import { separator } from './configuration'
-import { indicateurImpactEquipementModel, inventaireModel, modeleModel } from './generated/prisma/client'
+import { indicateurImpactEquipementModel, modeleModel } from './generated/prisma/client'
 import { EtapesAcv } from './presenters/sharedPresenter'
 import { IndicateurImpactEquipementSommeModel } from './repositories/indicateursRepository'
+import { Inventaire } from './repositories/inventairesRepository'
 import { ReferentielTypeEquipementModel } from './repositories/typesEquipementsRepository'
 
 export function renderComponent(component: ReactElement): RenderResult & { user: UserEvent } {
@@ -78,7 +79,7 @@ export const spyPasrel = {
   },
 } as Record<'pasrel', ClientSafeProvider>
 
-export function inventaireModelFactory(override?: Partial<inventaireModel>): inventaireModel {
+export function inventaireModelFactory(override?: Partial<Inventaire>): Inventaire {
   const date = new Date()
 
   return {
@@ -186,7 +187,6 @@ export function fauxPrisma(): object {
     indicateurImpactEquipementModel: table(),
     inventaireModel: table(),
     modeleModel: table(),
-    referentielTypeEquipementModel: table(),
   })
   const transaction = client()
 

@@ -14,7 +14,6 @@ model inventaireModel {
   dateMiseAJour DateTime @map("date_update")
   nomEtablissement String @map("nom_organisation")
   nomInventaire String @map("nom_lot")
-  statut String @map("statut_traitement")
 
   @@map("en_donnees_entrees")
 }
@@ -70,8 +69,6 @@ model correspondanceTypeEquipementModeleModel {
 
   modeleId String @id @map("equipement_id")
 
-  relationTypesEquipement referentielTypeEquipementModel @relation(fields: [typeEquipementId], references: [type])
-
   typeEquipementId String @map("type_equipement_id")
 
   @@map("ref_correspondance_type_equipement")
@@ -85,15 +82,4 @@ model referentielModeleModel {
   typesEquipement correspondanceTypeEquipementModeleModel[]
 
   @@map("ref_correspondance_ref_eqp")
-}
-
-// En base, la clé primaire est (type, nom_organisation) : toujours filtrer sur nomOrganisation = '' (référentiel commun)
-model referentielTypeEquipementModel {
-  type String @unique
-  nomOrganisation String @map("nom_organisation")
-  dureeDeVie Float @map("duree_vie_defaut")
-
-  modeles correspondanceTypeEquipementModeleModel[]
-
-  @@map("ref_type_item")
 }

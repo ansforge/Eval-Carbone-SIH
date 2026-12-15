@@ -4,9 +4,6 @@ import { calculerEmpreinteRepository, enregistrerLesModelesRepository, Modele } 
 
 vi.mock('./database', async () => ({ default: (await import('../testShared')).fauxPrisma() }))
 
-// The client fauxPrisma hands to $transaction callbacks: a write expected inside a transaction is asserted here, never on `prisma`
-const { transaction } = prisma as unknown as { transaction: typeof prisma }
-
 // Réponses relevées sur un NumEcoEval 2.2.1 réel (POST /entrees/csv), avec un CSV construit comme le fait ce repository.
 describe('enregistrer les modèles dans NumEcoEval', () => {
   beforeEach(() => {
@@ -149,7 +146,7 @@ describe('lancer le calcul NumEcoEval', () => {
     vi.stubEnv('EXPOSITION_DONNEES_ENTREES_URL', 'http://numecoeval')
   })
 
-  it('quand le calcul réussit alors l’inventaire passe à TRAITE', async () => {
+  it('quand je lance le calcul alors NumEcoEval le reçoit et l’application n’écrit aucun statut', async () => {
     // GIVEN
     const fetchMock = stubFetch(new Response())
 
@@ -161,14 +158,10 @@ describe('lancer le calcul NumEcoEval', () => {
     expect(url.toString()).toBe('http://numecoeval/entrees/calculs/soumission?mode=SYNC&nomOrganisation=Hopital+de+Paris')
     expect(init.body).toBe(JSON.stringify({ nomLot: 'mon inventaire' }))
 
-    expect(prisma.$transaction).toHaveBeenCalledOnce()
-    expect(transaction.inventaireModel.updateMany).toHaveBeenCalledWith({
-      data: { statut: 'TRAITE' },
-      where: { nomEtablissement: nomEtablissementFake, nomInventaire: 'mon inventaire' },
-    })
+    expect(prisma.$transaction).not.toHaveBeenCalled()
   })
 
-  it('quand NumEcoEval refuse la requête alors l’erreur reprend le détail de son ProblemDetail et l’inventaire ne passe pas à TRAITE', async () => {
+  it('quand NumEcoEval refuse la requête alors l’erreur reprend le détail de son ProblemDetail', async () => {
     // GIVEN
     stubFetch(Response.json({ detail: 'Content type not supported', status: 415, title: 'Unsupported Media Type' }, { status: 415 }))
 
@@ -177,10 +170,9 @@ describe('lancer le calcul NumEcoEval', () => {
 
     // THEN
     await expect(calcul).rejects.toThrow('Status: 415, Status text: Content type not supported')
-    expect(transaction.inventaireModel.updateMany).not.toHaveBeenCalled()
   })
 
-  it('quand NumEcoEval plante alors l’erreur reprend le message de son ErreurRest et l’inventaire ne passe pas à TRAITE', async () => {
+  it('quand NumEcoEval plante alors l’erreur reprend le message de son ErreurRest', async () => {
     // GIVEN
     stubFetch(Response.json({ code: '500', message: 'Erreur interne', status: 500 }, { status: 500 }))
 
@@ -189,7 +181,6 @@ describe('lancer le calcul NumEcoEval', () => {
 
     // THEN
     await expect(calcul).rejects.toThrow('Status: 500, Status text: Erreur interne')
-    expect(transaction.inventaireModel.updateMany).not.toHaveBeenCalled()
   })
 })
 

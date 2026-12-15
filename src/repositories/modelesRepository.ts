@@ -1,6 +1,5 @@
 import { modeleModel } from '../generated/prisma/client'
 import prisma from './database'
-import { passerATraiteUnInventaireRepository } from './inventairesRepository'
 import { erreurNumEcoEval } from './sharedRepository'
 
 export type Modele = Readonly<{
@@ -87,6 +86,4 @@ export async function calculerEmpreinteRepository(nomEtablissement: string, nomI
   if (!responseCalculs.ok) {
     throw await erreurNumEcoEval(responseCalculs)
   }
-
-  await passerATraiteUnInventaireRepository(nomEtablissement, nomInventaire)
 }

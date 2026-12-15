@@ -1,27 +1,56 @@
-import { inventairesParPage } from '../configuration'
+import { delaiLectureNumEcoEval, inventairesParPage } from '../configuration'
 import { inventaireModel } from '../generated/prisma/client'
 import { calculerLaDureeDeVie, convertirLeTauxUtilisationEnHeureUtilisation } from '../presenters/sharedPresenter'
 import prisma from './database'
 import { Modele, calculerEmpreinteRepository, enregistrerLesModelesRepository, recupererLesModelesRepository } from './modelesRepository'
+import { erreurNumEcoEval } from './sharedRepository'
+
+type StatutInventaire = 'EN_ATTENTE' | 'TRAITE'
+
+export type Inventaire = inventaireModel & Readonly<{ statut: StatutInventaire }>
 
 export async function recupererLeTotalInventairesRepository(): Promise<number> {
   return prisma.inventaireModel.count()
 }
 
-export async function recupererLesInventairesRepository(nomEtablissement: string): Promise<ReadonlyArray<inventaireModel>> {
-  return prisma.inventaireModel.findMany({ orderBy: { dateInventaire: 'desc' }, where: { nomEtablissement } })
+export async function recupererLesInventairesRepository(nomEtablissement: string): Promise<ReadonlyArray<Inventaire>> {
+  return avecLeStatut(await prisma.inventaireModel.findMany({ orderBy: { dateInventaire: 'desc' }, where: { nomEtablissement } }))
 }
 
-export async function recupererLesInventairesPaginesRepository(pageCourante: number): Promise<ReadonlyArray<inventaireModel>> {
-  return prisma.inventaireModel.findMany({
-    orderBy: { dateInventaire: 'desc' },
-    skip: inventairesParPage * pageCourante,
-    take: inventairesParPage,
-  })
+export async function recupererLesInventairesPaginesRepository(pageCourante: number): Promise<ReadonlyArray<Inventaire>> {
+  return avecLeStatut(
+    await prisma.inventaireModel.findMany({
+      orderBy: { dateInventaire: 'desc' },
+      skip: inventairesParPage * pageCourante,
+      take: inventairesParPage,
+    }),
+  )
 }
 
-async function recupererUnInventaireRepository(nomEtablissement: string, nomInventaire: string): Promise<inventaireModel | null> {
-  return prisma.inventaireModel.findFirst({ where: { nomEtablissement, nomInventaire } })
+async function avecLeStatut(inventaires: ReadonlyArray<inventaireModel>): Promise<ReadonlyArray<Inventaire>> {
+  return Promise.all(
+    inventaires.map(async (inventaire): Promise<Inventaire> => ({
+      ...inventaire,
+      statut: await recupererLeStatutInventaireRepository(inventaire.nomEtablissement, inventaire.nomInventaire),
+    })),
+  )
+}
+
+// NumEcoEval passe chaque équipement à TRAITE une fois calculé, mais jamais le lot lui-même (en_donnees_entrees) : le statut du lot se
+// déduit de ses équipements. Sans équipement, NumEcoEval répond 404. Il met cette réponse en cache 10 s (caching.spring.statutDesCalculs).
+// ponytail: un appel par inventaire, une route qui liste les lots avec leur statut est à demander à NumEcoEval
+export async function recupererLeStatutInventaireRepository(nomEtablissement: string, nomInventaire: string): Promise<StatutInventaire> {
+  const url = new URL(`${process.env.EXPOSITION_DONNEES_ENTREES_URL}/entrees/calculs/statut`)
+  url.searchParams.append('nomLot', nomInventaire)
+  url.searchParams.append('nomOrganisation', nomEtablissement)
+
+  const response = await fetch(url, { signal: AbortSignal.timeout(delaiLectureNumEcoEval) })
+
+  if (response.status === 404) return 'EN_ATTENTE'
+  if (!response.ok) throw await erreurNumEcoEval(response)
+
+  const { statut } = (await response.json()) as Readonly<{ statut: 'EN_COURS' | 'TERMINE' }>
+  return statut === 'TERMINE' ? 'TRAITE' : 'EN_ATTENTE'
 }
 
 // NumEcoEval 2.x identifie un inventaire par son seul nom_lot (findByNomLot) : un nom doit être unique tous établissements confondus
@@ -79,27 +108,11 @@ export async function dupliquerUnInventaireRepository(nomEtablissement: string, 
     }
   })
 
-  const inventaire = await recupererUnInventaireRepository(nomEtablissement, ancienNomInventaire)
-
-  if (inventaire?.statut === 'EN_ATTENTE') {
+  if ((await recupererLeStatutInventaireRepository(nomEtablissement, ancienNomInventaire)) === 'EN_ATTENTE') {
     await enregistrerUnInventaireNonCalculeRepository(nomEtablissement, nouveauNomInventaire, modelesDupliques)
   } else {
     await creerUnInventaireRepository(nomEtablissement, nouveauNomInventaire, modelesDupliques)
   }
-}
-
-export async function passerATraiteUnInventaireRepository(nomEtablissement: string, nomInventaire: string): Promise<void> {
-  await prisma.$transaction(async (prisma) => {
-    await prisma.inventaireModel.updateMany({
-      data: {
-        statut: 'TRAITE',
-      },
-      where: {
-        nomEtablissement,
-        nomInventaire,
-      },
-    })
-  })
 }
 
 export async function modifierLeNomInventaireRepository(nomEtablissement: string, ancienNomInventaire: string, nouveauNomInventaire: string): Promise<void> {

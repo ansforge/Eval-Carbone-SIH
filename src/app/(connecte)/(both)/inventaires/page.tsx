@@ -3,9 +3,9 @@ import { ReactElement } from 'react'
 
 import { getProfilAtih } from '../../../../authentification'
 import InventairesLayout from '../../../../components/Inventaires/InventairesLayout'
-import { inventaireModel } from '../../../../generated/prisma/client'
 import { inventairesPresenter } from '../../../../presenters/inventairesPresenter'
 import {
+  Inventaire,
   recupererLeTotalInventairesRepository,
   recupererLesInventairesPaginesRepository,
   recupererLesInventairesRepository,
@@ -29,7 +29,7 @@ export default async function PageInventaires({ searchParams: searchParamsPromis
   const pageCourante = Number(searchParams.page ?? 0)
 
   // eslint-disable-next-line @typescript-eslint/init-declarations
-  let inventairesModel: ReadonlyArray<inventaireModel>
+  let inventairesModel: ReadonlyArray<Inventaire>
   let totalInventaires = 0
   if (profil.isAdmin) {
     inventairesModel = await recupererLesInventairesPaginesRepository(pageCourante)

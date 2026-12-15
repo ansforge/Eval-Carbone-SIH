@@ -1,5 +1,5 @@
 import { ProfilAtih } from '../authentification'
-import { inventaireModel } from '../generated/prisma/client'
+import { Inventaire } from '../repositories/inventairesRepository'
 import { StatutsInventaire, formaterLaDateEnFrancais } from './sharedPresenter'
 
 export type InventairePresenter = Readonly<{
@@ -21,13 +21,13 @@ export type InventairesPresenter = Readonly<{
 }>
 
 export function inventairesPresenter(
-  inventairesModel: ReadonlyArray<inventaireModel>,
+  inventairesModel: ReadonlyArray<Inventaire>,
   profil: ProfilAtih,
   pageCourante: number,
   totalInventaires: number,
 ): InventairesPresenter {
   const inventaires = inventairesModel.map((inventaireModel): InventairePresenter => {
-    const statut = StatutsInventaire[inventaireModel.statut as keyof typeof StatutsInventaire]
+    const statut = StatutsInventaire[inventaireModel.statut]
     const path = statut === StatutsInventaire.EN_ATTENTE ? '/inventaire' : '/indicateurs-cles'
     const statusParam = statut === StatutsInventaire.EN_ATTENTE ? `&statut=${StatutsInventaire.EN_ATTENTE}` : ''
     const lienDupliquer = profil.isAdmin ? '/' : encodeURI(`/dupliquer-un-inventaire?nomInventaire=${inventaireModel.nomInventaire}`)
