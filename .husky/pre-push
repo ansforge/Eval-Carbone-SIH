@@ -1,1 +1,3 @@
 pnpm amibroken
+# La stack NumEcoEval doit tourner (pnpm start:db, pnpm load_referentiels) : la CI ne peut pas pull ses images (blacklisting IP ?)
+pnpm test:e2e
