@@ -73,14 +73,14 @@ describe('page liste d’équipements', () => {
         'href',
         'indicateurs-cles?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
       )
-      expect(lienIndicateursCles).toHaveAttribute('aria-selected', 'false')
+      expect(lienIndicateursCles).not.toHaveAttribute('aria-current')
 
       const lienListeEquipements = screen.getByRole('link', { name: 'Liste d’équipements' })
       expect(lienListeEquipements).toHaveAttribute(
         'href',
         'liste-equipements?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
       )
-      expect(lienListeEquipements).toHaveAttribute('aria-selected', 'true')
+      expect(lienListeEquipements).toHaveAttribute('aria-current', 'page')
 
       const listeTypesEquipements = screen.getAllByRole('tab')
 

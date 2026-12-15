@@ -22,11 +22,11 @@ export default function Onglets({ isSelected, nomEtablissement, nomInventaire }:
   }
 
   return (
-    <nav className="mb-3">
+    <nav aria-label="Vues de l’inventaire" className="mb-3">
       <ul className="js-tablist">
         <li className="js-tablist__item">
           <Link
-            aria-selected={isSelected}
+            aria-current={isSelected ? 'page' : undefined}
             className={`js-tablist__link ${isSelected ? 'selected' : ''}`}
             href={encodeURI(`indicateurs-cles?nomEtablissement=${nomEtablissement}&nomInventaire=${nomInventaire}`)}
           >
@@ -35,7 +35,7 @@ export default function Onglets({ isSelected, nomEtablissement, nomInventaire }:
         </li>
         <li className="js-tablist__item">
           <Link
-            aria-selected={!isSelected}
+            aria-current={isSelected ? undefined : 'page'}
             className={`js-tablist__link ${isSelected ? '' : 'selected'}`}
             href={encodeURI(`liste-equipements?nomEtablissement=${nomEtablissement}&nomInventaire=${nomInventaire}`)}
           >

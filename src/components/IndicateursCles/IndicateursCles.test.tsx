@@ -84,13 +84,13 @@ describe('page des indicateurs clés', () => {
         'href',
         'liste-equipements?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
       )
-      expect(lienIndicateursCles).toHaveAttribute('aria-selected', 'true')
+      expect(lienIndicateursCles).toHaveAttribute('aria-current', 'page')
 
       const simulezVosReductions = screen.getByRole('heading', { level: 2, name: 'Simulez vos réductions d’empreinte' })
       expect(simulezVosReductions).toBeInTheDocument()
       const lienCreerUneSimulation = screen.getByRole('link', { name: 'Créer une simulation' })
       expect(lienCreerUneSimulation).toHaveAttribute('href', '/creer-une-simulation?nomInventaire=Centre%20hospitalier')
-      expect(lienListeEquipements).toHaveAttribute('aria-selected', 'false')
+      expect(lienListeEquipements).not.toHaveAttribute('aria-current')
     })
   })
 
