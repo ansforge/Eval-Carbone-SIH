@@ -35,6 +35,11 @@ export default defineConfig([
   importX.typescript,
   jsxA11y.flatConfigs.strict,
   {
+    settings: {
+      'jsx-a11y': {
+        components: { Image: 'img', Link: 'a' },
+      },
+    },
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.json'],
