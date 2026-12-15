@@ -4,6 +4,11 @@ next-env.d.ts
 coverage
 node_modules
 reports
+
+# Playwright
+e2e/.auth
+playwright-report
+test-results
 tsconfig.tsbuildinfo
 .env
 .env.local
