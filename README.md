@@ -81,6 +81,12 @@ Plage est le service d'authentification.
 - [Documentation pour créer un compte de test](https://atih.atlassian.net/wiki/spaces/PUBLIC/pages/2979692685/Plage)
 - [Documentation technique](https://atih.atlassian.net/wiki/external/YjE4MTQzOGU0YTNmNDFjNDg3MDcxMjY4NThkMzYzNGE)
 
+## NumEcoEval
+
+L'application parle à NumEcoEval par son API, et encore directement à sa base pour une partie des
+données : ce qui reste et les routes à demander sont dans [docs/numecoeval-api.md](docs/numecoeval-api.md).
+Le schéma de la base et sa vérification en CI : [migrations/README.md](migrations/README.md).
+
 ## Les référentiels
 
 Les CSV de `referentiels/` ne servent qu'au local (`pnpm load_referentiels`). En prod, les référentiels se mettent à jour depuis la page d'admin `/modifier-un-referentiel`.
