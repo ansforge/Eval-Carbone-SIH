@@ -75,12 +75,17 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           </section>
         </div>
         <div className="border rounded-sm top-left-radius-0 p-4 mb-4">
-          <p className="fw-bold">EMPREINTE CARBONE PAR TYPE D’ÉQUIPEMENT</p>
+          <h2 className="h6 fw-bold text-uppercase">Empreinte carbone par type d’équipement</h2>
           <p>
             L’empreinte est détaillée en <abbr title="kilogrammes en dioxyde de carbone">kgCO2</abbr> équivalent par phase du cycle de vie.
           </p>
           <hr />
-          <Bar data={donneesParTypeEquipement(presenter.indicateursImpactsEquipementsSommes)} options={optionsHistogramme} />
+          <Bar
+            aria-label="Histogramme de l’empreinte carbone par type d’équipement, en kgCO2 équivalent par phase du cycle de vie. Le détail des valeurs est dans la transcription des données en bas de page."
+            data={donneesParTypeEquipement(presenter.indicateursImpactsEquipementsSommes)}
+            options={optionsHistogramme}
+            role="img"
+          />
           <Astuce>
             Pour les équipements les plus impactants, pensez à réduire leur quantité et à privilégier l’utilisation d’appareils plus éco-responsables. Vous
             pouvez également choisir des appareils à double usage personnel et professionnel, ou encore réduire leur temps d’utilisation afin de diminuer leur
@@ -88,12 +93,14 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           </Astuce>
         </div>
         <div className="border rounded-sm top-left-radius-0 p-4 mb-4">
-          <p className="fw-bold">EMPREINTE CARBONE PAR PHASE DE CYCLE DE VIE</p>
+          <h2 className="h6 fw-bold text-uppercase">Empreinte carbone par phase de cycle de vie</h2>
           <p>L’empreinte est détaillée en kgCO2 équivalent par type d’équipement.</p>
           <hr />
           <Bar
+            aria-label="Histogramme de l’empreinte carbone par phase de cycle de vie, en kgCO2 équivalent par type d’équipement. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesParCycleDeVie(presenter.indicateursImpactsEquipementsSommes, presenter.referentielsTypesEquipements)}
             options={optionsHistogramme}
+            role="img"
           />
           <Astuce>
             Pour optimiser l’empreinte de votre inventaire, encouragez la prolongation de la durée de vie de vos équipements, privilégiez la réparation et
@@ -101,49 +108,57 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           </Astuce>
         </div>
         <div className="border rounded-sm top-left-radius-0 p-4 mb-4">
-          <p className="fw-bold">RÉPARTITION DE L’EMPREINTE CARBONE PAR TYPE D’ÉQUIPEMENT</p>
+          <h2 className="h6 fw-bold text-uppercase">Répartition de l’empreinte carbone par type d’équipement</h2>
           <p>L’empreinte est détaillée en kgCO2 équivalent selon la fabrication.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour la fabrication. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.fabrication,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <hr />
           <p>L’empreinte est détaillée en kgCO2 équivalent selon la distribution.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour la distribution. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.distribution,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <hr />
           <p>L’empreinte est détaillée en kgCO2 équivalent selon l’utilisation.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour l’utilisation. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.utilisation,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <hr />
           <p>L’empreinte est détaillée en kgCO2 équivalent selon la fin de vie.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour la fin de vie. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.finDeVie,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <Astuce>
             Selon la phase, plusieurs opportunités de réduction s’offre à vous :
