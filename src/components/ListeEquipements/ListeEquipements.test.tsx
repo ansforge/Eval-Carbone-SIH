@@ -82,7 +82,7 @@ describe('page liste d’équipements', () => {
       )
       expect(lienListeEquipements).toHaveAttribute('aria-current', 'page')
 
-      const listeTypesEquipements = screen.getAllByRole('tab')
+      const listeTypesEquipements = screen.getAllByRole('button', { expanded: false })
 
       expect(listeTypesEquipements[0]).toHaveTextContent('Ordinateur portable (1)')
       expect(listeTypesEquipements[1]).toHaveTextContent('Écran (1)')
@@ -101,7 +101,7 @@ describe('page liste d’équipements', () => {
       renderComponent(await PageListeEquipements(queryParams()))
 
       // WHEN
-      const boutonOrdinateurPortable = screen.getByRole('tab', { name: 'Ordinateur portable (1)' })
+      const boutonOrdinateurPortable = screen.getByRole('button', { name: 'Ordinateur portable (1)' })
       fireEvent.click(boutonOrdinateurPortable)
 
       // THEN
@@ -129,7 +129,7 @@ describe('page liste d’équipements', () => {
       renderComponent(await PageListeEquipements(queryParams()))
 
       // WHEN
-      const boutonOrdinateurPortable = screen.getByRole('tab', { name: 'Ordinateur portable (1)' })
+      const boutonOrdinateurPortable = screen.getByRole('button', { name: 'Ordinateur portable (1)' })
       fireEvent.click(boutonOrdinateurPortable)
 
       // THEN

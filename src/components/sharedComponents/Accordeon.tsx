@@ -19,13 +19,11 @@ export default function Accordeon({ children, idSection, idAccordion, label }: A
 
   return (
     <div
-      aria-multiselectable="false"
       className="js-accordion o-accordion"
       data-accordion-multiselectable="none"
       data-accordion-prefix-classes="o"
       data-hashaccordion-id={idAccordion}
       id={idSection}
-      role="tablist"
     >
       <div className="o-accordion__title">
         <button
@@ -35,7 +33,6 @@ export default function Accordeon({ children, idSection, idAccordion, label }: A
           data-hashaccordion-id={idAccordion}
           id={`accordion${idSection}_tab1`}
           onClick={toggle}
-          role="tab"
           type="button"
         >
           {label}
@@ -50,7 +47,7 @@ export default function Accordeon({ children, idSection, idAccordion, label }: A
         className="wysiwyg js-accordion__panel o-accordion__panel pt-3"
         data-hashaccordion-id={idAccordion}
         id={`accordion${idSection}_panel1`}
-        role="tabpanel"
+        role="region"
       >
         {children}
       </div>
