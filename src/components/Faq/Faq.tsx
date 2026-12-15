@@ -43,7 +43,8 @@ export default function Faq(): ReactElement {
           <li>intégrer du matériel reconditionné, dans le respect des besoins de performance et de cybersécurité lié aux établissements de santé ;</li>
           <li>augmenter la durée de vie du matériel pour acheter moins en ayant toujours autant ;</li>
           <li>
-            étudier les besoins de matériels et ajuster les quantités au juste nécessaire (⚠️ ne pas dégrader les conditions d’exercices des professionnels).
+            étudier les besoins de matériels et ajuster les quantités au juste nécessaire (attention : ne pas dégrader les conditions d’exercices des
+            professionnels).
           </li>
         </ul>
       </Accordeon>

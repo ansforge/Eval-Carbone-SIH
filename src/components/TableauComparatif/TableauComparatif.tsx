@@ -6,6 +6,20 @@ import { TableauComparatifPresenter } from '../../presenters/tableauComparatifPr
 import InfoBulle from '../sharedComponents/Infobulle'
 import styles from './TableauComparatif.module.css'
 
+function signeAvecFleche(difference: number): ReactElement {
+  return difference > 0 ? (
+    <>
+      <span aria-hidden>↗</span>
+      <span className="sr-only">hausse de</span> +
+    </>
+  ) : (
+    <>
+      <span aria-hidden>↘</span>
+      <span className="sr-only">baisse de</span>{' '}
+    </>
+  )
+}
+
 type TableauComparatifProps = Readonly<{
   presenterCompare: TableauComparatifPresenter
   presenterReference: TableauComparatifPresenter
@@ -31,19 +45,19 @@ export default function TableauComparatif({ presenterCompare, presenterReference
 
   const differenceFabrication = presenterCompare.indicateursImpactsEquipements.fabrication - presenterReference.indicateursImpactsEquipements.fabrication
   const classNameDifferenceFabrication = differenceFabrication <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceFabrication = differenceFabrication > 0 ? '↗ +' : '↘ '
+  const signeDifferenceFabrication = signeAvecFleche(differenceFabrication)
 
   const differenceDistribution = presenterCompare.indicateursImpactsEquipements.distribution - presenterReference.indicateursImpactsEquipements.distribution
   const classNameDifferenceDistribution = differenceDistribution <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceDistribution = differenceDistribution > 0 ? '↗ +' : '↘ '
+  const signeDifferenceDistribution = signeAvecFleche(differenceDistribution)
 
   const differenceUtilisation = presenterCompare.indicateursImpactsEquipements.utilisation - presenterReference.indicateursImpactsEquipements.utilisation
   const classNameDifferenceUtilisation = differenceUtilisation <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceUtilisation = differenceUtilisation > 0 ? '↗ +' : '↘ '
+  const signeDifferenceUtilisation = signeAvecFleche(differenceUtilisation)
 
   const differenceFinDeVie = presenterCompare.indicateursImpactsEquipements.finDeVie - presenterReference.indicateursImpactsEquipements.finDeVie
   const classNameDifferenceFinDeVie = differenceFinDeVie <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceFinDeVie = differenceFinDeVie > 0 ? '↗ +' : '↘ '
+  const signeDifferenceFinDeVie = signeAvecFleche(differenceFinDeVie)
 
   return (
     <>
@@ -126,7 +140,8 @@ export default function TableauComparatif({ presenterCompare, presenterReference
               <hr />
               <div className="h5">Soit autant d’émissions que :</div>
               <div>
-                🚗 <span className="fw-semiBold">{presenterReference.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en voiture
+                <span aria-hidden>🚗</span> <span className="fw-semiBold">{presenterReference.indicateursImpactsEquipements.kilometresEnVoiture}</span>{' '}
+                kilomètres en voiture
               </div>
             </div>
             <div className="border rounded-sm top-left-radius-0 p-2 mb-4">
@@ -263,7 +278,8 @@ export default function TableauComparatif({ presenterCompare, presenterReference
               <hr />
               <div className="h5">Soit autant d’émissions que :</div>
               <div>
-                🚗 <span className="fw-semiBold">{presenterCompare.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en voiture
+                <span aria-hidden>🚗</span> <span className="fw-semiBold">{presenterCompare.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres
+                en voiture
               </div>
             </div>
             <div className="border rounded-sm top-left-radius-0 p-2 mb-4">

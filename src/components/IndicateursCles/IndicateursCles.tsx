@@ -40,7 +40,8 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
             <hr />
             <div className="h5">Soit autant d’émissions que :</div>
             <div>
-              🚗 <span className="fw-semiBold">{presenter.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en voiture
+              <span aria-hidden>🚗</span> <span className="fw-semiBold">{presenter.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en
+              voiture
             </div>
           </section>
           <section className="col-md-7 border rounded-sm top-left-radius-0 p-2 ml-6">
