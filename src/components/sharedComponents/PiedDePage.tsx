@@ -21,6 +21,9 @@ export default function PiedDePage(): ReactElement {
                 <Link href="/cgu">CGU</Link>
               </li>
               <li className="footer-list__item">
+                <Link href="/plan-du-site">Plan du site</Link>
+              </li>
+              <li className="footer-list__item">
                 <Link className="external-link" href="mailto:eval-carbone-sih@esante.gouv.fr">
                   Nous contacter
                 </Link>
