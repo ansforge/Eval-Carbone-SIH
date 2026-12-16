@@ -20,7 +20,10 @@ export default function NomInventaire({
   return (
     <div className={`form-group text-left${isInvalid ? ' is-invalid' : ''}`}>
       <label htmlFor="nouveauNomInventaire">{`Nom de l’inventaire ${hasAsterisque ? '*' : ''} (minimum 4 caractères)`}</label>
-      <InfoBulle label="Le nom de l’inventaire permet de différencier facilement les différents inventaires au sein d’une organisation et peut être composé de plusieurs éléments (nom de l’entité, référence temporelle)." />
+      <InfoBulle
+        label="Le nom de l’inventaire permet de différencier facilement les différents inventaires au sein d’une organisation et peut être composé de plusieurs éléments (nom de l’entité, référence temporelle)."
+        sujet="Nom de l’inventaire"
+      />
       <input
         aria-describedby={isInvalid ? 'formInputError-error' : ''}
         aria-invalid={isInvalid}

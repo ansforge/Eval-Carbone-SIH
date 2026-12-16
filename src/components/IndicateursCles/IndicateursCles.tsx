@@ -31,7 +31,10 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           <section className="col-md-4 mr-1">
             <h2 className="h3">
               Empreinte carbone par an
-              <InfoBulle label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)." />
+              <InfoBulle
+                label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)."
+                sujet="Empreinte carbone par an"
+              />
             </h2>
             <div className="h1 fw-bold">{formaterDeuxChiffresApresLaVirgule(presenter.indicateursImpactsEquipements.empreinteCarbone)}</div>
             <div>
@@ -40,7 +43,8 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
             <hr />
             <div className="h5">Soit autant d’émissions que :</div>
             <div>
-              🚗 <span className="fw-semiBold">{presenter.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en voiture
+              <span aria-hidden>🚗</span> <span className="fw-semiBold">{presenter.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en
+              voiture
             </div>
           </section>
           <section className="col-md-7 border rounded-sm top-left-radius-0 p-2 ml-6">
@@ -75,12 +79,17 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           </section>
         </div>
         <div className="border rounded-sm top-left-radius-0 p-4 mb-4">
-          <p className="fw-bold">EMPREINTE CARBONE PAR TYPE D’ÉQUIPEMENT</p>
+          <h2 className="h6 fw-bold text-uppercase">Empreinte carbone par type d’équipement</h2>
           <p>
             L’empreinte est détaillée en <abbr title="kilogrammes en dioxyde de carbone">kgCO2</abbr> équivalent par phase du cycle de vie.
           </p>
           <hr />
-          <Bar data={donneesParTypeEquipement(presenter.indicateursImpactsEquipementsSommes)} options={optionsHistogramme} />
+          <Bar
+            aria-label="Histogramme de l’empreinte carbone par type d’équipement, en kgCO2 équivalent par phase du cycle de vie. Le détail des valeurs est dans la transcription des données en bas de page."
+            data={donneesParTypeEquipement(presenter.indicateursImpactsEquipementsSommes)}
+            options={optionsHistogramme}
+            role="img"
+          />
           <Astuce>
             Pour les équipements les plus impactants, pensez à réduire leur quantité et à privilégier l’utilisation d’appareils plus éco-responsables. Vous
             pouvez également choisir des appareils à double usage personnel et professionnel, ou encore réduire leur temps d’utilisation afin de diminuer leur
@@ -88,12 +97,14 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           </Astuce>
         </div>
         <div className="border rounded-sm top-left-radius-0 p-4 mb-4">
-          <p className="fw-bold">EMPREINTE CARBONE PAR PHASE DE CYCLE DE VIE</p>
+          <h2 className="h6 fw-bold text-uppercase">Empreinte carbone par phase de cycle de vie</h2>
           <p>L’empreinte est détaillée en kgCO2 équivalent par type d’équipement.</p>
           <hr />
           <Bar
+            aria-label="Histogramme de l’empreinte carbone par phase de cycle de vie, en kgCO2 équivalent par type d’équipement. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesParCycleDeVie(presenter.indicateursImpactsEquipementsSommes, presenter.referentielsTypesEquipements)}
             options={optionsHistogramme}
+            role="img"
           />
           <Astuce>
             Pour optimiser l’empreinte de votre inventaire, encouragez la prolongation de la durée de vie de vos équipements, privilégiez la réparation et
@@ -101,49 +112,57 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           </Astuce>
         </div>
         <div className="border rounded-sm top-left-radius-0 p-4 mb-4">
-          <p className="fw-bold">RÉPARTITION DE L’EMPREINTE CARBONE PAR TYPE D’ÉQUIPEMENT</p>
+          <h2 className="h6 fw-bold text-uppercase">Répartition de l’empreinte carbone par type d’équipement</h2>
           <p>L’empreinte est détaillée en kgCO2 équivalent selon la fabrication.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour la fabrication. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.fabrication,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <hr />
           <p>L’empreinte est détaillée en kgCO2 équivalent selon la distribution.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour la distribution. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.distribution,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <hr />
           <p>L’empreinte est détaillée en kgCO2 équivalent selon l’utilisation.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour l’utilisation. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.utilisation,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <hr />
           <p>L’empreinte est détaillée en kgCO2 équivalent selon la fin de vie.</p>
           <hr />
           <Pie
+            aria-label="Camembert de la répartition de l’empreinte carbone par type d’équipement pour la fin de vie. Le détail des valeurs est dans la transcription des données en bas de page."
             data={donneesRepartitionParTypeEquipement(
               presenter.indicateursImpactsEquipementsSommes,
               presenter.referentielsTypesEquipements,
               EtapesAcv.finDeVie,
             )}
             options={optionsCamembert}
+            role="img"
           />
           <Astuce>
             Selon la phase, plusieurs opportunités de réduction s’offre à vous :
@@ -182,7 +201,7 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
             </Link>
           </div>
           <div className="col-md-6 text-center">
-            <svg aria-hidden height="350" viewBox="0 0 120 120" width="350" xmlns="http://www.w3.org/2000/svg">
+            <svg aria-hidden className="illustration" height="350" viewBox="0 0 120 120" width="350" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M44.62 106.013h-.001c-21.523 0-38.971-17.166-38.971-38.34V22.957c3.047 3.337 9.164 6.18 21.584 6.372H44.62c21.523 0 38.97 17.165 38.97 38.342 0 21.175-17.447 38.341-38.97 38.341"
                 fill="#F2F3F7"
@@ -256,6 +275,7 @@ export default function IndicateursCles({ nomEtablissement, nomInventaire, prese
           href="https://esante.gouv.fr/strategie-nationale/ethique-et-numerique/ecoresponsabilite"
           rel="external noopener noreferrer"
           target="_blank"
+          title="Consultez la page dédiée à l’éco-responsabilité (nouvelle fenêtre)"
         >
           Consultez la page dédiée à l’éco-responsabilité
         </Link>

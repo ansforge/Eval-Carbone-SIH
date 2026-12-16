@@ -73,16 +73,16 @@ describe('page liste d’équipements', () => {
         'href',
         'indicateurs-cles?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
       )
-      expect(lienIndicateursCles).toHaveAttribute('aria-selected', 'false')
+      expect(lienIndicateursCles).not.toHaveAttribute('aria-current')
 
       const lienListeEquipements = screen.getByRole('link', { name: 'Liste d’équipements' })
       expect(lienListeEquipements).toHaveAttribute(
         'href',
         'liste-equipements?nomEtablissement=Hopital%20de%20Paris$$00000001K&nomInventaire=Centre%20hospitalier',
       )
-      expect(lienListeEquipements).toHaveAttribute('aria-selected', 'true')
+      expect(lienListeEquipements).toHaveAttribute('aria-current', 'page')
 
-      const listeTypesEquipements = screen.getAllByRole('tab')
+      const listeTypesEquipements = screen.getAllByRole('button', { expanded: false })
 
       expect(listeTypesEquipements[0]).toHaveTextContent('Ordinateur portable (1)')
       expect(listeTypesEquipements[1]).toHaveTextContent('Écran (1)')
@@ -101,7 +101,7 @@ describe('page liste d’équipements', () => {
       renderComponent(await PageListeEquipements(queryParams()))
 
       // WHEN
-      const boutonOrdinateurPortable = screen.getByRole('tab', { name: 'Ordinateur portable (1)' })
+      const boutonOrdinateurPortable = screen.getByRole('button', { name: 'Ordinateur portable (1)' })
       fireEvent.click(boutonOrdinateurPortable)
 
       // THEN
@@ -129,7 +129,7 @@ describe('page liste d’équipements', () => {
       renderComponent(await PageListeEquipements(queryParams()))
 
       // WHEN
-      const boutonOrdinateurPortable = screen.getByRole('tab', { name: 'Ordinateur portable (1)' })
+      const boutonOrdinateurPortable = screen.getByRole('button', { name: 'Ordinateur portable (1)' })
       fireEvent.click(boutonOrdinateurPortable)
 
       // THEN

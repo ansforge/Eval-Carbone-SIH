@@ -7,7 +7,7 @@ export default function PremierePage(): ReactElement {
       <svg aria-hidden="true" className="svg-icon svg-angle-left" focusable="false">
         <use xlinkHref="svg-icons/icon-sprite.svg#angle-left" />
       </svg>
-      <span className="sr-only">Page précédente</span>
+      <span className="sr-only">Première page</span>
     </Link>
   )
 }

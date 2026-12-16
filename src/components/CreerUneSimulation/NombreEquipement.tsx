@@ -12,7 +12,7 @@ export default function NombreEquipement(): ReactElement {
   return (
     <>
       <label htmlFor="nombreEquipement">Nombre d’équipements en %</label>
-      <InfoBulle label="Par exemple, en inscrivant le chiffre 10, chaque équipement verra son nombre augmenter de 10 %." />
+      <InfoBulle label="Par exemple, en inscrivant le chiffre 10, chaque équipement verra son nombre augmenter de 10 %." sujet="Nombre d’équipements" />
       <input
         aria-describedby="nombreEquipementDescription"
         className="form-control"

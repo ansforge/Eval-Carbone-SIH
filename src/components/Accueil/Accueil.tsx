@@ -46,7 +46,7 @@ export default function Accueil({ isAdmin, isConnected, providers }: AccueilProp
             {!isConnected && providers ? <Connexion providers={providers} styleDuBouton="bouton" /> : null}
           </div>
           <div className="col-md-5">
-            <svg aria-hidden height="500" viewBox="0 0 120 120" width="500" xmlns="http://www.w3.org/2000/svg">
+            <svg aria-hidden className="illustration" height="500" viewBox="0 0 120 120" width="500" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M44.435 87.852h-.002c-21.02 0-38.061-16.764-38.061-37.445V6.737c2.976 3.26 8.95 6.036 21.08 6.223h16.983c21.02 0 38.06 16.765 38.06 37.447 0 20.68-17.04 37.445-38.06 37.445"
                 fill="#F2F3F7"

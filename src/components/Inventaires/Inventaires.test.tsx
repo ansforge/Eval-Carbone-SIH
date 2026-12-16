@@ -157,9 +157,9 @@ describe('page inventaires', () => {
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
         // THEN
-        const checkboxInventaire1 = screen.getByLabelText('mon premier inventaire')
+        const checkboxInventaire1 = screen.getByLabelText('Comparer mon premier inventaire')
         expect(checkboxInventaire1).toBeInTheDocument()
-        const checkboxInventaire2 = screen.queryByLabelText('mon deuxième inventaire')
+        const checkboxInventaire2 = screen.queryByLabelText('Comparer mon deuxième inventaire')
         expect(checkboxInventaire2).not.toBeInTheDocument()
       })
 
@@ -174,7 +174,7 @@ describe('page inventaires', () => {
         ])
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
-        const checkboxInventaire1 = screen.getByLabelText('mon super inventaire')
+        const checkboxInventaire1 = screen.getByLabelText('Comparer mon super inventaire')
 
         // WHEN
         fireEvent.click(checkboxInventaire1)
@@ -212,9 +212,9 @@ describe('page inventaires', () => {
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
         // WHEN
-        const checkboxInventaire1 = screen.getByLabelText('mon premier inventaire')
+        const checkboxInventaire1 = screen.getByLabelText('Comparer mon premier inventaire')
         fireEvent.click(checkboxInventaire1)
-        const checkboxInventaire3 = screen.getByLabelText('mon troisième inventaire')
+        const checkboxInventaire3 = screen.getByLabelText('Comparer mon troisième inventaire')
         fireEvent.click(checkboxInventaire3)
 
         // THEN
@@ -243,9 +243,9 @@ describe('page inventaires', () => {
         vi.spyOn(navigation, 'useRouter').mockReturnValue(spyNextNavigation.useRouter)
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
-        const checkboxInventaire1 = screen.getByLabelText('mon premier inventaire')
+        const checkboxInventaire1 = screen.getByLabelText('Comparer mon premier inventaire')
         fireEvent.click(checkboxInventaire1)
-        const checkboxInventaire2 = screen.getByLabelText('mon deuxième inventaire')
+        const checkboxInventaire2 = screen.getByLabelText('Comparer mon deuxième inventaire')
         fireEvent.click(checkboxInventaire2)
         fireEvent.click(checkboxInventaire2)
         fireEvent.click(checkboxInventaire2)
@@ -414,7 +414,7 @@ describe('page inventaires', () => {
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
-        const aide = screen.getByRole('button', { name: 'Aide' })
+        const aide = screen.getByRole('button', { name: 'Aide : Inventaires' })
         expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
 
         // WHEN
@@ -440,7 +440,7 @@ describe('page inventaires', () => {
 
         renderComponent(await PageInventaires({ searchParams: Promise.resolve({}) }))
 
-        const aide = screen.getByRole('button', { name: 'Aide' })
+        const aide = screen.getByRole('button', { name: 'Aide : Inventaires' })
 
         // WHEN
         fireEvent.mouseEnter(aide)
@@ -537,11 +537,11 @@ describe('page inventaires', () => {
         const menu = within(navigation).getByRole('list')
         const menuItems = within(menu).getAllByRole('listitem')
         expect(menuItems).toHaveLength(3)
-        const lienPagePrecedente = within(menuItems[0]).getByRole('link', { name: 'Page précédente' })
+        const lienPagePrecedente = within(menuItems[0]).getByRole('link', { name: 'Première page' })
         expect(lienPagePrecedente).toHaveAttribute('href', '/inventaires')
         expect(menuItems[1]).toHaveTextContent('Page courante 1')
         expect(menuItems[1]).toHaveAttribute('aria-current', 'page')
-        const lienPageSuivante = within(menuItems[2]).getByRole('link', { name: 'Page suivante' })
+        const lienPageSuivante = within(menuItems[2]).getByRole('link', { name: 'Dernière page' })
         expect(lienPageSuivante).toHaveAttribute('href', '/inventaires?page=0')
       })
 
@@ -578,7 +578,7 @@ describe('page inventaires', () => {
         // THEN
         const buttonComparerDeuxInventaires = screen.queryByRole('button', { name: 'Comparer deux inventaires' })
         expect(buttonComparerDeuxInventaires).not.toBeInTheDocument()
-        const checkboxInventaire1 = screen.queryByLabelText('mon super inventaire')
+        const checkboxInventaire1 = screen.queryByLabelText('Comparer mon super inventaire')
         expect(checkboxInventaire1).not.toBeInTheDocument()
       })
 

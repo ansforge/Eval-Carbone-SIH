@@ -22,14 +22,22 @@ export default function Modele({ id, ligneModele, modifierUnModele, nomEquipemen
   return (
     <div className="row">
       <div className="form-group col-md-4">
-        <label htmlFor={`inventaire-${id}`}>Modèle</label>
-        <InfoBulle label="Un modèle d’équipement fait référence à un produit spécifique tel que MacBook Pro, Dell XPS, etc. La connaissance précise du nombre d’équipement de chaque modèle permet une estimation plus précise." />
+        <span className="d-inline-block mb-1">Modèle</span>
+        <InfoBulle
+          label="Un modèle d’équipement fait référence à un produit spécifique tel que MacBook Pro, Dell XPS, etc. La connaissance précise du nombre d’équipement de chaque modèle permet une estimation plus précise."
+          sujet="Modèle"
+        />
         <div className="ml-1">{nomModele}</div>
         <input data-nom-equipement={nomEquipement} id={`inventaire-${id}`} type="hidden" value={ligneModele.nomModele} />
       </div>
       <div className="form-group col-md-2">
-        <label htmlFor={`quantite-${id}`}>Quantité</label>
-        <InfoBulle label="La quantité correspond au nombre d’unités de chaque modèle d’équipement. Par exemple, renseignez 15 pour la ligne Dell XPS, si votre établissement possède 15 portables Dell XPS." />
+        <label htmlFor={`quantite-${id}`}>
+          Quantité *<span className="sr-only"> pour {nomModele}</span>
+        </label>
+        <InfoBulle
+          label="La quantité correspond au nombre d’unités de chaque modèle d’équipement. Par exemple, renseignez 15 pour la ligne Dell XPS, si votre établissement possède 15 portables Dell XPS."
+          sujet="Quantité"
+        />
         <input
           className="form-control"
           data-quantite={true}
@@ -42,8 +50,13 @@ export default function Modele({ id, ligneModele, modifierUnModele, nomEquipemen
         />
       </div>
       <div className="form-group col-md-3">
-        <label htmlFor={`duree-de-vie-${id}`}>Durée de vie en années</label>
-        <InfoBulle label="La durée de vie correspond à la période souhaitée pendant laquelle un équipement devrait être opérationnel et fonctionner de manière satisfaisante, exprimée en années." />
+        <label htmlFor={`duree-de-vie-${id}`}>
+          Durée de vie en années *<span className="sr-only"> pour {nomModele}</span>
+        </label>
+        <InfoBulle
+          label="La durée de vie correspond à la période souhaitée pendant laquelle un équipement devrait être opérationnel et fonctionner de manière satisfaisante, exprimée en années."
+          sujet="Durée de vie"
+        />
         <input
           className="form-control"
           data-duree-de-vie={true}
@@ -56,8 +69,13 @@ export default function Modele({ id, ligneModele, modifierUnModele, nomEquipemen
         />
       </div>
       <div className="form-group col-md-3">
-        <label htmlFor={`heure-${id}`}>Heures d’utilisation par jour</label>
-        <InfoBulle label="Le nombre d’heures d’utilisation quotidienne d’un équipement représente le temps moyen passé à utiliser cet appareil sur 24h, exprimé en heures." />
+        <label htmlFor={`heure-${id}`}>
+          Heures d’utilisation par jour *<span className="sr-only"> pour {nomModele}</span>
+        </label>
+        <InfoBulle
+          label="Le nombre d’heures d’utilisation quotidienne d’un équipement représente le temps moyen passé à utiliser cet appareil sur 24h, exprimé en heures."
+          sujet="Heures d’utilisation par jour"
+        />
         <input
           className="form-control"
           data-heure-utilisation={true}

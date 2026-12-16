@@ -104,7 +104,12 @@ export default function Cgu(): ReactElement {
       <p>
         Les catégories des données collectées et traitées par les Fournisseurs d’identité sont les données d’identification nécessaires à la création du compte
         de l’Utilisateur et à son accès au Service (nom, prénom, adresse mail professionnelle). Voir les mentions{' '}
-        <a href="https://sap.atih.sante.fr/plage2018/mentionsCNIL.html" rel="external noopener noreferrer" target="_blank">
+        <a
+          href="https://sap.atih.sante.fr/plage2018/mentionsCNIL.html"
+          rel="external noopener noreferrer"
+          target="_blank"
+          title="Protection des données personnelles (nouvelle fenêtre)"
+        >
           Protection des données personnelles
         </a>{' '}
         du Fournisseur d’identité.
@@ -129,36 +134,40 @@ export default function Cgu(): ReactElement {
         <br />
         Les cookies déposés par le Service sont les suivants :
       </p>
-      <table className="table table-bordered">
-        <thead>
-          <tr>
-            <th scope="col">Intitulé des cookies</th>
-            <th scope="col">Type</th>
-            <th scope="col">Finalité</th>
-            <th scope="col">Durée de conservation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>next-auth.callback-url</td>
-            <td>Fonctionnement du site</td>
-            <td>Authentification</td>
-            <td>Jusqu’à expiration de la session Utilisateur</td>
-          </tr>
-          <tr>
-            <td>next-auth.csrf-token</td>
-            <td>Fonctionnement du site</td>
-            <td>Authentification</td>
-            <td>Jusqu’à expiration de la session Utilisateur</td>
-          </tr>
-          <tr>
-            <td>next-auth.session-token</td>
-            <td>Fonctionnement du site</td>
-            <td>Mémoriser des informations liées à la session de l’utilisateur</td>
-            <td>Un mois</td>
-          </tr>
-        </tbody>
-      </table>
+      {/* Scrolls on its own on narrow screens instead of the whole page: focusable so the keyboard can scroll it */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable region must be focusable */}
+      <div aria-label="Cookies déposés par le Service" className="table-responsive" role="region" tabIndex={0}>
+        <table className="table table-bordered">
+          <thead>
+            <tr>
+              <th scope="col">Intitulé des cookies</th>
+              <th scope="col">Type</th>
+              <th scope="col">Finalité</th>
+              <th scope="col">Durée de conservation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>next-auth.callback-url</td>
+              <td>Fonctionnement du site</td>
+              <td>Authentification</td>
+              <td>Jusqu’à expiration de la session Utilisateur</td>
+            </tr>
+            <tr>
+              <td>next-auth.csrf-token</td>
+              <td>Fonctionnement du site</td>
+              <td>Authentification</td>
+              <td>Jusqu’à expiration de la session Utilisateur</td>
+            </tr>
+            <tr>
+              <td>next-auth.session-token</td>
+              <td>Fonctionnement du site</td>
+              <td>Mémoriser des informations liées à la session de l’utilisateur</td>
+              <td>Un mois</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h3>6.6 Droit des personnes concernées</h3>
       <p>
         Chaque Utilisateur est informé qu’il bénéficie, conformément au RGDP et à la Loi Informatique et Libertés modifiée, d’un droit d’opposition, d’accès, de
@@ -183,7 +192,7 @@ export default function Cgu(): ReactElement {
         préalable, la reproduction ainsi que toute utilisation des œuvres, autres que la consultation individuelle et privée sont interdites.
         <br />
         Le Service réutilise le code du produit NumEcoEval mis à disposition en open source par le Ministère de la Transition Ecologique et les facteurs
-        d’impact du « Starter kit » publiés par la société Résilio.
+        d’impact du « <span lang="en">Starter kit</span> » publiés par la société Résilio.
       </p>
       <h3>Article 8. Loi applicable et tribunaux compétents</h3>
       <p>

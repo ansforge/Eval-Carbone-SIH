@@ -27,7 +27,7 @@ describe('page modifier un référentiel', () => {
       renderComponent(await PageModifierUnReferentiel())
 
       // THEN
-      const fichierCsv = screen.getByLabelText('Fichier CSV')
+      const fichierCsv = screen.getByLabelText('Fichier CSV (obligatoire)')
       expect(fichierCsv).toBeRequired()
 
       const boutonModifier = screen.getByRole('button', { name: 'Modifier' })
@@ -43,7 +43,7 @@ describe('page modifier un référentiel', () => {
 
       const { user } = renderComponent(await PageModifierUnReferentiel())
 
-      const champFichierCsv = screen.getByText(textMatcher('Fichier CSV'), { selector: 'label' })
+      const champFichierCsv = screen.getByText(textMatcher('Fichier CSV (obligatoire)'), { selector: 'label' })
       const fichierReferentiel = new File(['cle;source;valeur\nPUEParDefaut;SSG;1.75\ndureeVieParDefaut;SSG;2'], 'hypotheses.csv', { type: 'text/csv' })
       await user.upload(champFichierCsv, fichierReferentiel)
 
@@ -75,7 +75,7 @@ describe('page modifier un référentiel', () => {
 
       renderComponent(await PageModifierUnReferentiel())
 
-      const champFichierCsv = screen.getByText(textMatcher('Fichier CSV'), { selector: 'label' })
+      const champFichierCsv = screen.getByText(textMatcher('Fichier CSV (obligatoire)'), { selector: 'label' })
       const fichierReferentiel = new File(['QuelqueChoseDeFaux'], 'hypotheses.csv', { type: 'text/csv' })
       await userEvent.upload(champFichierCsv, fichierReferentiel)
 

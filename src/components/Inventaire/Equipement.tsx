@@ -54,7 +54,7 @@ export default function Equipement({ equipementAvecSesModeles, idAccordion, idFi
         className="js-accordion__panel o-accordion__panel pt-3"
         data-hashaccordion-id={idAccordion}
         id={`accordion${idFieldset}_panel1`}
-        role="tabpanel"
+        role="region"
       >
         {lignesModele.map((ligneModele, index): ReactElement => (
           <div key={ligneModele.id}>

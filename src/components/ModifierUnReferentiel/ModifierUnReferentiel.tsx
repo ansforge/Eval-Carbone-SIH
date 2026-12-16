@@ -40,7 +40,7 @@ export default function ModifierUnReferentiel(): ReactElement {
         ) : null}
         <form onSubmit={modifierUnReferentiel}>
           <div className="form-group text-left">
-            <label htmlFor="fichierReferentiel">Fichier CSV</label>
+            <label htmlFor="fichierReferentiel">Fichier CSV (obligatoire)</label>
             <input
               accept=".csv"
               className="form-control"

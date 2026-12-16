@@ -6,6 +6,20 @@ import { TableauComparatifPresenter } from '../../presenters/tableauComparatifPr
 import InfoBulle from '../sharedComponents/Infobulle'
 import styles from './TableauComparatif.module.css'
 
+function signeAvecFleche(difference: number): ReactElement {
+  return difference > 0 ? (
+    <>
+      <span aria-hidden>↗</span>
+      <span className="sr-only">hausse de</span> +
+    </>
+  ) : (
+    <>
+      <span aria-hidden>↘</span>
+      <span className="sr-only">baisse de</span>{' '}
+    </>
+  )
+}
+
 type TableauComparatifProps = Readonly<{
   presenterCompare: TableauComparatifPresenter
   presenterReference: TableauComparatifPresenter
@@ -31,19 +45,19 @@ export default function TableauComparatif({ presenterCompare, presenterReference
 
   const differenceFabrication = presenterCompare.indicateursImpactsEquipements.fabrication - presenterReference.indicateursImpactsEquipements.fabrication
   const classNameDifferenceFabrication = differenceFabrication <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceFabrication = differenceFabrication > 0 ? '↗ +' : '↘ '
+  const signeDifferenceFabrication = signeAvecFleche(differenceFabrication)
 
   const differenceDistribution = presenterCompare.indicateursImpactsEquipements.distribution - presenterReference.indicateursImpactsEquipements.distribution
   const classNameDifferenceDistribution = differenceDistribution <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceDistribution = differenceDistribution > 0 ? '↗ +' : '↘ '
+  const signeDifferenceDistribution = signeAvecFleche(differenceDistribution)
 
   const differenceUtilisation = presenterCompare.indicateursImpactsEquipements.utilisation - presenterReference.indicateursImpactsEquipements.utilisation
   const classNameDifferenceUtilisation = differenceUtilisation <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceUtilisation = differenceUtilisation > 0 ? '↗ +' : '↘ '
+  const signeDifferenceUtilisation = signeAvecFleche(differenceUtilisation)
 
   const differenceFinDeVie = presenterCompare.indicateursImpactsEquipements.finDeVie - presenterReference.indicateursImpactsEquipements.finDeVie
   const classNameDifferenceFinDeVie = differenceFinDeVie <= 0 ? styles.differencePositive : styles.differenceNegative
-  const signeDifferenceFinDeVie = differenceFinDeVie > 0 ? '↗ +' : '↘ '
+  const signeDifferenceFinDeVie = signeAvecFleche(differenceFinDeVie)
 
   return (
     <>
@@ -55,13 +69,16 @@ export default function TableauComparatif({ presenterCompare, presenterReference
       <div className="border rounded-sm top-left-radius-0 p-5 mb-5 bg-white">
         <h2 className="h3 fw-bold">
           Empreinte carbone par an
-          <InfoBulle label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)." />
+          <InfoBulle
+            label="L’empreinte carbone mesure la quantité totale de gaz à effet de serre émise, directement ou indirectement, par une activité, un produit ou un service, exprimée en équivalent de dioxyde de carbone (CO2)."
+            sujet="Empreinte carbone par an"
+          />
         </h2>
         <div className="row">
           <div className="col-md-6 border-r pr-4">
             <div className="d-flex justify-content-between mb-4">
               <div className="col-md-3">
-                <svg aria-hidden height="120" width="120" xmlns="http://www.w3.org/2000/svg">
+                <svg aria-hidden className="illustration" height="120" width="120" xmlns="http://www.w3.org/2000/svg">
                   <g fillRule="evenodd">
                     <path
                       d="M55.31 95.511h-.002C34.703 95.511 18 79.078 18 58.806V16c2.917 3.195 8.774 5.916 20.663 6.1H55.31c20.605 0 37.308 16.433 37.308 36.706 0 20.272-16.703 36.705-37.308 36.705"
@@ -126,7 +143,8 @@ export default function TableauComparatif({ presenterCompare, presenterReference
               <hr />
               <div className="h5">Soit autant d’émissions que :</div>
               <div>
-                🚗 <span className="fw-semiBold">{presenterReference.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en voiture
+                <span aria-hidden>🚗</span> <span className="fw-semiBold">{presenterReference.indicateursImpactsEquipements.kilometresEnVoiture}</span>{' '}
+                kilomètres en voiture
               </div>
             </div>
             <div className="border rounded-sm top-left-radius-0 p-2 mb-4">
@@ -190,7 +208,7 @@ export default function TableauComparatif({ presenterCompare, presenterReference
           <div className="col-md-6 border-left pl-4">
             <div className="d-flex justify-content-between mb-4">
               <div className="col-md-3">
-                <svg aria-hidden height="120" width="120" xmlns="http://www.w3.org/2000/svg">
+                <svg aria-hidden className="illustration" height="120" width="120" xmlns="http://www.w3.org/2000/svg">
                   <g fillRule="evenodd">
                     <path
                       d="M55.31 95.511h-.002C34.703 95.511 18 79.078 18 58.806V16c2.917 3.195 8.774 5.916 20.663 6.1H55.31c20.605 0 37.308 16.433 37.308 36.706 0 20.272-16.703 36.705-37.308 36.705"
@@ -263,7 +281,8 @@ export default function TableauComparatif({ presenterCompare, presenterReference
               <hr />
               <div className="h5">Soit autant d’émissions que :</div>
               <div>
-                🚗 <span className="fw-semiBold">{presenterCompare.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres en voiture
+                <span aria-hidden>🚗</span> <span className="fw-semiBold">{presenterCompare.indicateursImpactsEquipements.kilometresEnVoiture}</span> kilomètres
+                en voiture
               </div>
             </div>
             <div className="border rounded-sm top-left-radius-0 p-2 mb-4">

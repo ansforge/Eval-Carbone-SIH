@@ -6,7 +6,7 @@ import { getToken } from 'next-auth/jwt'
 // vérifient dans chaque server action et chaque page, via src/autorisations.ts. Une page publique ne l'est qu'en
 // lecture (GET, HEAD) : un POST y est refusé sans session, qu'il porte l'en-tête next-action ou soit un envoi de
 // formulaire que Next peut aussi traiter comme une server action.
-export const routesPubliques: ReadonlySet<string> = new Set(['/', '/accessibilite', '/cgu', '/eco-conception', '/faq', '/mentions-legales'])
+export const routesPubliques: ReadonlySet<string> = new Set(['/', '/accessibilite', '/cgu', '/eco-conception', '/faq', '/mentions-legales', '/plan-du-site'])
 
 // Le flux de connexion OIDC de next-auth : public pour toutes les méthodes, il reçoit des POST (signin, callback).
 const prefixesPublicsToutesMethodes: ReadonlyArray<string> = ['/api/auth/']

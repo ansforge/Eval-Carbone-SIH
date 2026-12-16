@@ -1,7 +1,12 @@
+import { Metadata } from 'next'
 import { PropsWithChildren, ReactElement } from 'react'
 
 import '../../public/style/style-ans.css'
 import '../components/override.css'
+
+export const metadata: Metadata = {
+  title: { default: 'EvalCarbone SIH', template: '%s - EvalCarbone SIH' },
+}
 
 export default function Layout({ children }: PropsWithChildren): ReactElement {
   return (

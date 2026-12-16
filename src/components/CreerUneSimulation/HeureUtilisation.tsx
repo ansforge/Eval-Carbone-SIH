@@ -12,7 +12,10 @@ export default function HeureUtilisation(): ReactElement {
   return (
     <>
       <label htmlFor="heureUtilisation">Heures d’utilisation par jour</label>
-      <InfoBulle label="Par exemple, en inscrivant le chiffre -5, le nombre d'heures d'utilisation par équipement sera réduit de 5 heures." />
+      <InfoBulle
+        label="Par exemple, en inscrivant le chiffre -5, le nombre d'heures d'utilisation par équipement sera réduit de 5 heures."
+        sujet="Heures d’utilisation par jour"
+      />
       <input
         aria-describedby="heureUtilisationDescription"
         className="form-control"
