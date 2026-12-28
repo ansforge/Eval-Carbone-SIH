@@ -1,9 +1,14 @@
 import { PropsWithChildren, ReactElement } from 'react'
 
+import { recupererConfigurationMatomo } from '../components/Matomo/configurationMatomo'
+import MesureAudience from '../components/Matomo/MesureAudience'
+
 import '../../public/style/style-ans.css'
 import '../components/override.css'
 
-export default function Layout({ children }: PropsWithChildren): ReactElement {
+export default async function Layout({ children }: PropsWithChildren): Promise<ReactElement> {
+  const configurationMatomo = await recupererConfigurationMatomo()
+
   return (
     <html dir="ltr" lang="fr">
       <head>
@@ -13,6 +18,7 @@ export default function Layout({ children }: PropsWithChildren): ReactElement {
       </head>
       <body>
         <div className="body-wrapper">{children}</div>
+        {configurationMatomo ? <MesureAudience configuration={configurationMatomo} /> : null}
       </body>
     </html>
   )
