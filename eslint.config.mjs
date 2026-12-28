@@ -52,6 +52,10 @@ export default defineConfig([
       'id-match': 'error',
       'no-console': 'error',
       'no-param-reassign': 'error',
+      'no-restricted-imports': [
+        'error',
+        { message: 'Go through src/components/Matomo/matomo.ts, which strips the query strings.', name: '@socialgouv/matomo-next' },
+      ],
       'prefer-const': 'error',
       yoda: 'error',
 
@@ -173,6 +177,10 @@ export default defineConfig([
       '@eslint-react/naming-convention-ref-name': 'off',
       'react-hooks/set-state-in-effect': 'off',
     },
+  },
+  {
+    files: ['src/components/Matomo/matomo.ts', 'src/components/Matomo/Matomo.test.tsx'],
+    rules: { 'no-restricted-imports': 'off' },
   },
   {
     extends: [vitest.configs.all],

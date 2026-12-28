@@ -28,6 +28,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@socialgouv/matomo-next": "1.15.1",
     "chart.js": "^4.4.2",
     "next": "^16.4.6",
     "next-auth": "^4.24.15",

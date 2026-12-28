@@ -33,6 +33,7 @@ Les variables d'environnement du frontend se règlent dans ce chart :
 
 - Debugger Next-Auth : passer `frontend.env.NODE_ENV` à `development`.
 - Certificats non vérifiés : le chart positionne `NODE_TLS_REJECT_UNAUTHORIZED=0`, NodeJS ne vérifie donc pas les certificats SSL lors des appels API.
+- Mesure d'audience Matomo : renseigner `MATOMO_URL` et `MATOMO_SITE_ID` (un site Matomo par environnement). Sans ces deux variables, rien n'est mesuré. Avant la prod : accord du DPO et validation des textes (CGU 6.5 et 6.7, éco-conception).
 
 ### Schéma de la production
 

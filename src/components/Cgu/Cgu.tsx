@@ -1,5 +1,7 @@
 import { ReactElement } from 'react'
 
+import ChoixMesureAudience from '../Matomo/ChoixMesureAudience'
+
 export default function Cgu(): ReactElement {
   return (
     <>
@@ -157,6 +159,24 @@ export default function Cgu(): ReactElement {
             <td>Mémoriser des informations liées à la session de l’utilisateur</td>
             <td>Un mois</td>
           </tr>
+          <tr>
+            <td>_pk_id</td>
+            <td>Mesure d’audience (Matomo)</td>
+            <td>Distinguer les visiteurs, sans les identifier</td>
+            <td>13 mois</td>
+          </tr>
+          <tr>
+            <td>_pk_ref</td>
+            <td>Mesure d’audience (Matomo)</td>
+            <td>Mémoriser le site de provenance</td>
+            <td>6 mois</td>
+          </tr>
+          <tr>
+            <td>_pk_ses</td>
+            <td>Mesure d’audience (Matomo)</td>
+            <td>Regrouper les pages vues d’une même visite</td>
+            <td>30 minutes</td>
+          </tr>
         </tbody>
       </table>
       <h3>6.6 Droit des personnes concernées</h3>
@@ -177,6 +197,13 @@ export default function Cgu(): ReactElement {
         </a>{' '}
         — Service des plaintes — 3 place Fontenoy — TSA 80715 - 75334 PARIS CEDEX 07.
       </p>
+      <h3>6.7 Cookies de mesure d’audience</h3>
+      <p>
+        Par exception aux articles 6.2 à 6.4, le Service utilise des cookies Matomo pour mesurer sa fréquentation (pages vues, site de provenance, informations
+        techniques sur le navigateur, adresse IP tronquée). Ces données sont conservées 25 mois au maximum et ne sont pas cédées à des tiers. Vous pouvez vous y
+        opposer en décochant cette case.
+      </p>
+      <ChoixMesureAudience />
       <h2>Article 7. Propriété intellectuelle</h2>
       <p>
         Pour tous les contenus, textes et logos présentés sur le Service, tous droits d’auteur des œuvres sont réservés. Sauf autorisation formelle écrite
