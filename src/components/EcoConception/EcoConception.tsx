@@ -25,7 +25,7 @@ export default function EcoConception(): ReactElement {
           <ul>
             <li>veiller à la sobriété des pages et du parcours principal ;</li>
             <li>privilégier les médias légers comme les pictos et illustrations ;</li>
-            <li>aucun tracking n’est utilisé ;</li>
+            <li>mesurer l’audience avec Matomo, limitée aux pages vues et à leur provenance, sans publicité ni suivi entre sites ;</li>
             <li>utilisation du Système de Design de l’ANS.</li>
           </ul>
         </li>
