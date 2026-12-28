@@ -24,6 +24,8 @@ export default defineConfig({
   // output: standalone). Build de production : MOCK_AUTH n'y est pas actif, la session vient de auth.setup.ts
   webServer: {
     command: 'pnpm build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/ && node .next/standalone/server.js',
+    // Hôte fictif, intercepté par e2e/matomo.spec.ts. Arrêter pnpm dev avant : un serveur déjà lancé est réutilisé sans ces variables
+    env: { MATOMO_SITE_ID: '1', MATOMO_URL: 'https://matomo.test' },
     reuseExistingServer: !isCI,
     timeout: 300_000,
     url: baseURL,
